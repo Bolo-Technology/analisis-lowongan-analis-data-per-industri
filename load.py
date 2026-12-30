@@ -477,6 +477,85 @@ def sync_scrape_log(engine) -> int:
     return inserted
 
 
+SOURCE_ENUM = {
+    "override": "manual",
+    "company_name": "dictionary",
+    "rule": "rule",
+    "rule:staffing": "rule",
+    "unknown": "unknown",
+}
+
+
+def apply_clean(engine) -> dict[str, int]:
+    """Terapkan hasil Hari 3 (industri, lokasi, dedup) dari `data/clean` ke MySQL.
+
+    Idempoten: dijalankan setelah `load_rows` untuk memperbarui baris yang sama.
+    """
+    import pandas as pd
+
+    clean_dir = ROOT_DIR / "data" / "clean"
+    companies = pd.read_csv(clean_dir / "company_industry.csv")
+    postings = pd.read_parquet(clean_dir / "postings.parquet")
+
+    tables = reflect_tables(engine)
+    t_company = tables["dim_company"]
+    t_industry = tables["dim_industry"]
+    t_location = tables["dim_location"]
+    t_fact = tables["fact_job_posting"]
+
+    counters = {"companies": 0, "locations": 0, "postings": 0}
+
+    with engine.begin() as conn:
+        industry_map = {
+            name: iid
+            for name, iid in conn.execute(
+                select(t_industry.c.industry_name, t_industry.c.industry_id)
+            )
+        }
+        for row in companies.itertuples(index=False):
+            normalized = normalize_company(row.company_name)[:255]
+            confidence = row.industry_confidence
+            conn.execute(
+                t_company.update()
+                .where(t_company.c.company_name_normalized == normalized)
+                .values(
+                    industry_id=industry_map.get(row.industry_name),
+                    industry_raw=(str(row.industry_raw)[:150] if pd.notna(row.industry_raw) else None),
+                    industry_source=SOURCE_ENUM.get(row.industry_source, "unknown"),
+                    industry_confidence=(float(confidence) if pd.notna(confidence) else None),
+                )
+            )
+            counters["companies"] += 1
+
+        for row in postings.itertuples(index=False):
+            key = normalize_location(row.location_raw)[:255] or "unknown"
+            conn.execute(
+                t_location.update()
+                .where(t_location.c.location_key == key)
+                .values(
+                    city=(str(row.city)[:120] if pd.notna(row.city) else None),
+                    country=(str(row.country)[:80] if pd.notna(row.country) else None),
+                    country_code=(str(row.country_code)[:2] if pd.notna(row.country_code) else None),
+                    continent=(str(row.continent)[:30] if pd.notna(row.continent) else None),
+                    region_group=(str(row.region_group)[:30] if pd.notna(row.region_group) else None),
+                )
+            )
+            counters["locations"] += 1
+
+            group_id = row.dedup_group_id
+            conn.execute(
+                t_fact.update()
+                .where(t_fact.c.record_id == row.record_id)
+                .values(
+                    dedup_group_id=(int(group_id) if pd.notna(group_id) else None),
+                    is_duplicate=bool(row.is_duplicate),
+                )
+            )
+            counters["postings"] += 1
+
+    return counters
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Muat JSONL hasil scraping ke MySQL.")
     parser.add_argument("--init", action="store_true", help="Jalankan sql/schema.sql (DESTRUKTIF)")
@@ -485,6 +564,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, help="Batasi jumlah baris (debug)")
     parser.add_argument("--dry-run", action="store_true", help="Baca file saja, tanpa database")
     parser.add_argument("--sync-scrape-log", action="store_true", help="Sinkronkan scrape log")
+    parser.add_argument("--apply-clean", action="store_true", help="Terapkan industri/lokasi/dedup dari data/clean")
     args = parser.parse_args(argv)
 
     files = discover_files(args.source, args.run_id)
@@ -525,6 +605,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.sync_scrape_log:
         synced = sync_scrape_log(engine)
         print(f"Scrape log disinkronkan: {synced} entri.")
+
+    if args.apply_clean:
+        applied = apply_clean(engine)
+        print(
+            "Hasil hari 3 diterapkan: "
+            f"{applied['companies']} perusahaan, "
+            f"{applied['locations']} lokasi, "
+            f"{applied['postings']} posting."
+        )
 
     return 0
 

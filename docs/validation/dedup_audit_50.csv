@@ -1,0 +1,51 @@
+n,kind,score,company_a,title_a,company_b,title_b,source_a,source_b,location_a,location_b,posted_a,posted_b,day_gap,verdict
+1,exact,100.0,Description Ciklum,Senior Business Analyst,Description Ciklum,Senior Business Analyst,himalayas,himalayas,Canada,United States,2026-11-19,2026-11-19,0,C
+2,exact,100.0,TheHiveCareers,Business Analyst – Agile,TheHiveCareers,Business Analyst – Agile,himalayas,himalayas,Jamaica,Barbados,2026-10-24,2026-10-24,0,C
+3,exact,100.0,Fusemachines,Senior Data Analyst,Fusemachines,Senior Data Analyst,himalayas,himalayas,Canada,Colombia,2026-11-19,2026-11-12,7,C
+4,exact,100.0,Coduct Solutions GmbH,Mid/Senior Business Analyst / Requirements Engineer / IT Consultant (w/m/d),Coduct Solutions GmbH,Mid/Senior Business Analyst / Requirements Engineer / IT Consultant (w/m/d),arbeitnow,arbeitnow,Cologne,Berlin,2026-11-24,2026-11-24,0,C
+5,exact,100.0,Elevenlabs,Data Scientist - Product Analytics,Elevenlabs,Data Scientist - Product Analytics,arbeitnow,jobicy,United Kingdom,"Bulgaria,  France,  Germany,  Hungary,  Italy,  Poland,  Spain,  UK",2026-11-20,2026-11-20,0,C
+6,exact,100.0,Penn Interactive,Senior Data Engineer,Penn Interactive,Senior Data Engineer,himalayas,himalayas,Canada,United States,2026-11-19,2026-11-19,0,C
+7,exact,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Brazil,Peru,2026-11-23,2026-11-23,0,C
+8,exact,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Brazil,Mexico,2026-11-23,2026-11-23,0,C
+9,exact,100.0,Pavago,Data Analyst / Data Engineer,Pavago,Data Analyst / Data Engineer,himalayas,himalayas,Argentina,Egypt,2026-11-19,2026-11-20,1,C
+10,exact,100.0,Pavago,Financial & Data Analyst,Pavago,Financial & Data Analyst,himalayas,himalayas,United States,United States,2026-11-19,2026-11-20,1,C
+11,exact,100.0,Pavago,Financial & Data Analyst,Pavago,Financial & Data Analyst,himalayas,himalayas,United States,United States,2026-11-19,2026-11-19,0,C
+12,exact,100.0,intercom,Senior Machine Learning Scientist,intercom,Senior Machine Learning Scientist,arbeitnow,arbeitnow,London,Berlin,2026-11-21,2026-11-21,0,C
+13,exact,100.0,Monzo,"Lead Machine Learning Scientist, FinCrime",Monzo,"Lead Machine Learning Scientist, FinCrime",jobicy,arbeitnow,UK,Cardiff,2026-11-20,2026-11-18,2,C
+14,exact,100.0,TheHiveCareers,Business Analyst – Agile,TheHiveCareers,Business Analyst – Agile,himalayas,himalayas,Jamaica,Saint Kitts and Nevis,2026-10-24,2026-10-27,3,C
+15,exact,100.0,TheHiveCareers,Business Analyst – Agile,TheHiveCareers,Business Analyst – Agile,himalayas,himalayas,Jamaica,"Anguilla, Antigua and Barbuda, Aruba, Bahamas, Barbados, Bonaire, Sint Eustatius and Saba, Cayman Islands, Cuba, Curaçao, Dominica, Dominican Republic, Grenada, Guadeloupe, Haiti, Jamaica, Martinique, Montserrat, Puerto Rico, Saint Barthélemy, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Vincent and the Grenadines, Sint Maarten (Dutch part), Trinidad and Tobago, Turks and Caicos Islands, Virgin Islands, British, Virgin Islands, U.S.",2026-10-24,2026-11-01,8,C
+16,exact,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Brazil,Spain,2026-11-23,2026-11-23,0,C
+17,exact,100.0,Fusemachines,Senior Analytics Engineer,Fusemachines,Senior Analytics Engineer,himalayas,himalayas,Canada,Mexico,2026-11-16,2026-11-16,0,C
+18,exact,100.0,Monzo,"Lead Machine Learning Scientist, Search",Monzo,"Lead Machine Learning Scientist, Search",jobicy,arbeitnow,UK,Cardiff,2026-11-20,2026-11-18,2,C
+19,exact,100.0,Flix,Senior Data Scientist (m/f/d),Flix,Senior Data Scientist (m/f/d),arbeitnow,arbeitnow,"Berlin, Germany","München, Bayern, Germany",2026-11-20,2026-11-20,0,C
+20,exact,100.0,Fusemachines,Senior Data Analyst,Fusemachines,Senior Data Analyst,himalayas,himalayas,Canada,Brazil,2026-11-19,2026-11-11,8,C
+21,exact,100.0,Fusemachines,Senior Data Analyst,Fusemachines,Senior Data Analyst,himalayas,himalayas,Canada,United States,2026-11-19,2026-11-19,0,C
+22,exact,100.0,Nebius,"Senior Applied Scientist, Efficient LLM Inference & Model Optimization",Nebius,"Senior Applied Scientist, Efficient LLM Inference & Model Optimization",arbeitnow,arbeitnow,Berlin,Zurich,2026-11-19,2026-11-19,0,C
+23,exact,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Brazil,Ecuador,2026-11-23,2026-11-23,0,C
+24,exact,100.0,Talan,Senior Business Analyst – Fixed Income / Interest Rate Swaps,Talan,Senior Business Analyst – Fixed Income / Interest Rate Swaps,himalayas,himalayas,Chile,Mexico,2026-11-21,2026-11-21,0,C
+25,exact,100.0,Nebius,"Senior Applied Scientist, Efficient LLM Inference & Model Optimization",Nebius,"Senior Applied Scientist, Efficient LLM Inference & Model Optimization",arbeitnow,arbeitnow,Berlin,London,2026-11-19,2026-11-19,0,C
+26,fuzzy,100.0,mercor,Data Engineer - Fully Remote | Upto $80/hr,mercor,Data Engineer - Fully Remote | Upto $80/hr,himalayas,himalayas,United States,Germany,2026-11-10,2026-11-09,1,C
+27,fuzzy,92.0,Artefact,CDI - Senior Context & Analytics Engineer - Paris,Artefactjobs,CDI - Senior Context & Analytics Engineer - Paris,arbeitnow,arbeitnow,"9th arrondissement of Paris, 75009, Paris","9th arrondissement of Paris, 75009, Paris",2026-11-20,2026-11-20,0,C
+28,fuzzy,93.3,Quantum Strides LLC,Business Analyst,Quantum Strides LLC,Business Analyst (USA),himalayas,himalayas,United States,United States,2026-10-11,2026-10-11,0,C
+29,fuzzy,100.0,TheHiveCareers,Business Analyst – Agile,TheHiveCareers,Business Analyst – Agile,himalayas,himalayas,Barbados,Saint Kitts and Nevis,2026-10-24,2026-10-27,3,C
+30,fuzzy,95.6,Photon Interactive UK Limited,Business Analyst(Mid) | Offshore,Photon Interactive UK Limited,Business Analyst | Offshore,himalayas,himalayas,India,India,2026-11-19,2026-11-19,0,C
+31,fuzzy,98.8,Capitex,US - Financial Crime Data Analyst (SQL & Large Data Sets),Capitex,UK - Financial Crime Data Analyst (SQL & Large data sets),himalayas,himalayas,United States,United Kingdom,2026-11-19,2026-11-19,0,C
+32,fuzzy,90.5,TheHiveCareers,Business Analyst – Agile,TheHiveCareers,Business Analyst,himalayas,himalayas,Barbados,Jamaica,2026-10-24,2026-10-10,14,C
+33,fuzzy,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Ecuador,Spain,2026-11-23,2026-11-23,0,C
+34,fuzzy,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Mexico,Peru,2026-11-23,2026-11-23,0,C
+35,fuzzy,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Mexico,Spain,2026-11-23,2026-11-23,0,C
+36,fuzzy,92.7,much. GmbH,Junior IT Consultant / IT Business Analyst (m/w/d),much. GmbH,IT Consultant / Business Analyst (m/w/d),arbeitnow,arbeitnow,Munich,Munich,2026-11-24,2026-11-24,0,C
+37,fuzzy,90.5,TheHiveCareers,Business Analyst,TheHiveCareers,Business Analyst – Agile,himalayas,himalayas,Barbados,Barbados,2026-10-10,2026-10-24,14,C
+38,fuzzy,90.9,Mutt Data,Data Scientist,Mutt Data,Data Scientist Lead,himalayas,himalayas,Argentina,Argentina,2026-11-19,2026-11-20,1,W
+39,fuzzy,100.0,Fusemachines,Senior Data Analyst,Fusemachines,Senior Data Analyst,himalayas,himalayas,United States,Colombia,2026-11-19,2026-11-12,7,C
+40,fuzzy,100.0,mercor,Data Engineer - Fully Remote | Upto $80/hr,mercor,Data Engineer - Fully Remote | Upto $80/hr,himalayas,himalayas,United Kingdom,Germany,2026-10-29,2026-11-09,11,C
+41,fuzzy,91.3,agileDSS,Data Engineer Databricks (Azure) - Recrutement international (Montréal),agileDSS,Data Engineer AWS - Recrutement international (Montréal),arbeitnow,arbeitnow,"France, Île-de-France, France","France, Île-de-France, France",2026-11-18,2026-11-18,0,W
+42,fuzzy,100.0,mercor,Data Engineer - Fully Remote | Upto $80/hr,mercor,Data Engineer - Fully Remote | Upto $80/hr,himalayas,himalayas,United States,United Kingdom,2026-11-10,2026-10-29,12,C
+43,fuzzy,100.0,Pavago,Financial & Data Analyst,Pavago,Financial & Data Analyst,himalayas,himalayas,United States,United States,2026-11-19,2026-11-20,1,C
+44,fuzzy,91.9,The Hanover Insurance Group,CL Performance Innovation - Sr Business Analyst,The Hanover Insurance Group,Commercial Lines Performance Innovation - Sr Business Analyst,himalayas,himalayas,United States,United States,2026-11-19,2026-11-21,2,C
+45,fuzzy,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Spain,Argentina,2026-11-23,2026-11-19,4,C
+46,fuzzy,97.1,Sutherland,Sr. BI & Data Analyst | Remote | Canada,Sutherland,Sr. Data Analyst | Canada | Remote,himalayas,himalayas,Canada,Canada,2026-11-19,2026-11-19,0,C
+47,fuzzy,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Ecuador,Peru,2026-11-23,2026-11-23,0,C
+48,fuzzy,90.5,TheHiveCareers,Business Analyst – Agile,TheHiveCareers,Business Analyst,himalayas,himalayas,Antigua and Barbuda,Trinidad and Tobago,2026-10-17,2026-10-09,8,C
+49,fuzzy,100.0,Power Digital Marketing,"Data Engineer, AI & Analytics",Power Digital Marketing,"Data Engineer, AI & Analytics",himalayas,himalayas,Argentina,Peru,2026-11-19,2026-11-23,4,C
+50,fuzzy,100.0,Fusemachines,Senior Data Analyst,Fusemachines,Senior Data Analyst,himalayas,himalayas,Colombia,Mexico,2026-11-12,2026-11-12,0,C

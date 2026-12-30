@@ -5,113 +5,102 @@ Ada dua jalur setup; pilih salah satu.
 
 ---
 
-## Opsi A — MySQL terpasang sebagai service (disarankan untuk mesin sendiri)
+## Opsi A — MySQL terpasang sebagai service (dipakai di mesin ini)
 
-1. Pasang **MySQL Community Server 8.4 LTS** (installer MSI atau `winget install Oracle.MySQL`).
-   Catatan: MSI `winget` hanya memasang binary; instance + service tetap harus
-   dikonfigurasi (MySQL Configurator atau `mysqld --install` sebagai admin).
-2. Pastikan service berjalan:
+Mesin ini sudah menjalankan service `MySQL2610` di port **3306**
+(MYSQL Community Server 8.4 LTS).
 
-   ```powershell
-   Get-Service *mysql*
-   ```
-
-3. Buat database & tabel:
-
-   ```powershell
-   .\.venv\Scripts\python.exe load.py --init
-   ```
-
-4. Isi `.env`:
-
-   ```dotenv
-   MYSQL_HOST=127.0.0.1
-   MYSQL_PORT=3306
-   MYSQL_USER=root
-   MYSQL_PASSWORD=isi_password_anda
-   MYSQL_DATABASE=da_industry_analysis
-   ```
-
----
-
-## Opsi B — MySQL portable tanpa admin (dipakai di mesin pengembangan ini)
-
-Installer MSI memerlukan prompt administrator. Bila itu tidak tersedia, gunakan
-arsip ZIP resmi dan jalankan server di port **3307**.
-
-### 1. Unduh & ekstrak
+### 1. Pastikan service berjalan
 
 ```powershell
-New-Item -ItemType Directory -Force .tools | Out-Null
-curl.exe -L --fail -o .tools\mysql.zip `
-  "https://dev.mysql.com/get/Downloads/MySQL-8.4/mysql-8.4.9-winx64.zip"
-Expand-Archive .tools\mysql.zip -DestinationPath .tools\mysql -Force
+Get-Service MySQL2610
 ```
 
-### 2. Inisialisasi data directory (sekali saja)
+### 2. Tambahkan client ke PATH (sekali per sesi PowerShell)
 
 ```powershell
-$base = (Resolve-Path ".tools\mysql\mysql-8.4.9-winx64").Path
-& "$base\bin\mysqld.exe" --initialize-insecure --basedir="$base" --datadir="$base\..\..\mysql-data" --console
+$env:PATH += ";C:\Program Files\MySQL\MySQL Server 8.4\bin"
+mysql -u root -p
 ```
 
-> `--initialize-insecure` membuat `root@localhost` **tanpa password**. Ini hanya
-> untuk database lokal di laptop; jangan dipakai di server yang dapat diakses publik.
+### 3. Buat database dan user aplikasi
 
-### 3. Jalankan / hentikan server
+Jalankan di prompt `mysql>` (ganti `GANTI_PASSWORD_INI`):
 
-```powershell
-.\scripts\mysql.ps1 start
-.\scripts\mysql.ps1 status
-.\scripts\mysql.ps1 stop
+```sql
+CREATE DATABASE IF NOT EXISTS da_industry_analysis
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'da_app'@'localhost'
+  IDENTIFIED BY 'GANTI_PASSWORD_INI';
+
+GRANT ALL PRIVILEGES ON da_industry_analysis.*
+  TO 'da_app'@'localhost';
+
+FLUSH PRIVILEGES;
 ```
-
-Skrip menjalankan `mysqld` di `127.0.0.1:3307` dengan data di `.tools\mysql-data`
-(keduanya di-`.gitignore`).
 
 ### 4. Isi `.env`
 
 ```dotenv
 MYSQL_HOST=127.0.0.1
-MYSQL_PORT=3307
-MYSQL_USER=root
-MYSQL_PASSWORD=
+MYSQL_PORT=3306
+MYSQL_USER=da_app
+MYSQL_PASSWORD=GANTI_PASSWORD_INI
 MYSQL_DATABASE=da_industry_analysis
 ```
 
-### 5. Buat skema & muat data
+### 5. Muat skema dan data
 
 ```powershell
 .\.venv\Scripts\python.exe load.py --init
+.\.venv\Scripts\python.exe load.py
 .\.venv\Scripts\python.exe load.py --sync-scrape-log
+.\.venv\Scripts\python.exe load.py --apply-clean
 ```
 
----
+Urutan ini idempoten: menjalankan ulang tidak menduplikasi baris.
+`--apply-clean` mengisi industri, lokasi, dan penanda dedup dari
+`data/clean/` (hasil Hari 3).
 
-## Verifikasi
+### 6. Verifikasi
 
 ```powershell
-.\.venv\Scripts\python.exe -c @"
+& ".\.venv\Scripts\python.exe" -c @"
 import pymysql
-c = pymysql.connect(host='127.0.0.1', port=3307, user='root', password='', database='da_industry_analysis')
+c = pymysql.connect(host='127.0.0.1', port=3306, user='da_app',
+                    password='GANTI_PASSWORD_INI', database='da_industry_analysis')
 cur = c.cursor()
 cur.execute('SELECT COUNT(*) FROM fact_job_posting')
 print('postings:', cur.fetchone()[0])
-cur.execute('SELECT source, COUNT(*) FROM fact_job_posting GROUP BY source')
-print(cur.fetchall())
+cur.execute('SELECT COUNT(*) FROM fact_job_posting WHERE is_duplicate = FALSE')
+print('unique:', cur.fetchone()[0])
 "@
 ```
 
-Hasil yang diharapkan setelah Hari 2: **1.029** baris, terdiri dari
-Himalayas 831, Arbeitnow 163, Jobicy 33, RemoteOK 2.
+Hasil yang diharapkan: `postings: 1029`, `unique: 959`.
 
 ---
 
-## Catatan idempotensi
+## Opsi B — MySQL portable tanpa admin (port 3307)
 
-- `load.py --init` bersifat **destruktif** (DROP + CREATE). Jalankan hanya saat
-  ingin membangun ulang database dari nol.
-- `load.py` tanpa `--init` melakukan upsert pada kunci
-  `(portal_id, external_job_id)`. Menjalankannya dua kali tidak menambah baris.
-- `load.py --sync-scrape-log` menyalin `data/raw/_logs/scrape_log.jsonl` ke tabel
-  `raw_scrape_log` (10 run pada Hari 2).
+Installer MSI memerlukan prompt administrator. Bila itu tidak tersedia, gunakan
+arsip ZIP resmi dan jalankan server di port **3307**.
+
+```powershell
+.\scripts\mysql.ps1 start
+.\scripts\mysql.ps1 status
+```
+
+Lalu isi `.env` dengan `MYSQL_PORT=3307` dan jalankan langkah 5 di atas.
+Data portable lama tersimpan di `.tools/mysql-data` (gitignored).
+
+---
+
+## Tabel lain yang berguna
+
+| Kebutuhan | Perintah |
+|-----------|----------|
+| Reset total (DESTRUKTIF) | `.\.venv\Scripts\python.exe load.py --init` |
+| Muat ulang hasil hari 3 saja | `.\.venv\Scripts\python.exe load.py --apply-clean` |
+| Cek koneksi tanpa menulis | `.\.venv\Scripts\python.exe load.py --dry-run` |

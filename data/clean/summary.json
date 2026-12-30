@@ -1,0 +1,83 @@
+{
+  "n_postings": 1029,
+  "n_companies": 728,
+  "n_duplicates": 70,
+  "n_groups": 47,
+  "dedup_threshold": 90,
+  "dedup_window_days": 14,
+  "dedup_sensitivity": {
+    "85": {
+      "pairs": 143,
+      "duplicate_rows": 93,
+      "groups": 59
+    },
+    "90": {
+      "pairs": 109,
+      "duplicate_rows": 70,
+      "groups": 47
+    },
+    "95": {
+      "pairs": 86,
+      "duplicate_rows": 54,
+      "groups": 35
+    }
+  },
+  "unknown_industry_postings": 113,
+  "unknown_industry_share": 0.1098,
+  "industry_source_counts": {
+    "rule": 322,
+    "override": 547,
+    "company_name": 47,
+    "unknown": 113
+  },
+  "industry_counts": {
+    "Technology": 298,
+    "Consulting & Professional Services": 151,
+    "Healthcare & Pharma": 123,
+    "Other / Unknown": 113,
+    "Finance & Banking": 107,
+    "Media & Entertainment": 49,
+    "E-commerce & Retail": 46,
+    "Government & Public Sector": 40,
+    "Manufacturing & Industrial": 28,
+    "Logistics & Transportation": 23,
+    "Education": 17,
+    "Energy & Mining": 13,
+    "FMCG & F&B": 13,
+    "Telecommunications": 8
+  },
+  "region_counts": {
+    "North America": 461,
+    "Europe": 301,
+    "Latin America": 79,
+    "South Asia": 53,
+    "Global": 51,
+    "Southeast Asia": 38,
+    "Sub-Saharan Africa": 19,
+    "Middle East": 10,
+    "Unknown": 7,
+    "Oceania": 7,
+    "East Asia": 3
+  },
+  "country_counts": {
+    "United States": 408,
+    "Multiple countries": 92,
+    "Germany": 67,
+    "United Kingdom": 62,
+    "India": 46,
+    "Canada": 46,
+    "France": 29,
+    "Philippines": 20,
+    "Brazil": 17,
+    "Portugal": 17,
+    "South Africa": 17,
+    "Mexico": 17,
+    "Poland": 17,
+    "Unknown": 15,
+    "Netherlands": 14
+  },
+  "salary_coverage": 0.3508,
+  "date_min": "2026-09-30",
+  "date_max": "2026-11-25",
+  "stale_over_30d": 127
+}

@@ -118,3 +118,66 @@
   tanda baca, dan aksen; `dim_company.company_name_normalized` unik.
 - **Hasil:** 728 nama tampilan → **727** perusahaan unik (1 tabrakan nama wajar).
 - **Status:** selesai untuk level perusahaan; belum memengaruhi industri.
+
+---
+
+## CL-010 — Pemetaan industri perusahaan (Hari 3)
+
+- **Masalah:** tidak satu pun portal menyediakan industri perusahaan (D-017);
+  728 perusahaan harus dipetakan ke 14 kategori taksonomi.
+- **Tindakan:** 4 lapis berurutan — (1) override manual
+  `mapping/company_overrides.csv`, (2) aturan nama perusahaan presisi tinggi,
+  (3) skor kata kunci pada 800 karakter pertama deskripsi (bobot 2) dan sisa
+  deskripsi (bobot 1), (4) `Other / Unknown`.
+- **Normalisasi:** tag HTML dibuang, aksen diseragamkan, pencocokan memakai
+  *stem* + akhiran (bank → banking, entertain → entertainment).
+- **Agregasi:** industri ditetapkan **per perusahaan** (skor dijumlahkan lintas
+  posting), bukan per posting, karena `dim_company.industry_id` hanya satu.
+- **Hasil:** 1.029 posting → 728 perusahaan. `Unknown` **113 posting (11,0%)**,
+  88 perusahaan (12,1%). Sumber label: override 547, aturan 322, nama 47,
+  unknown 113.
+- **Validasi:** 50 perusahaan sampel acak berstrata → precision **84%**
+  (override 100%, nama perusahaan 90%, aturan teks 72%). Kelemahan utama lapisan
+  aturan adalah perusahaan jasa TI/konsultan yang teksnya mirip Technology.
+- **Status:** selesai. Gate 3 `Unknown` < 15% **PASS**.
+
+---
+
+## CL-011 — Parsing lokasi (Hari 3)
+
+- **Masalah:** 192 string lokasi mentah, termasuk daftar puluhan negara,
+  nama kota, "Worldwide", "Remote", dan string kosong.
+- **Tindakan:** kamus 164 negara (nama + alias) dan 90 kota; pencocokan kota
+  lebih dulu, lalu negara; daftar multi-negara dipisah sebelum normalisasi.
+- **Hasil:** 92 baris multi-negara → `country = "Multiple countries"`,
+  `region_group = "Global"` bila lintas benua; 15 lokasi kosong →
+  `country = "Unknown"`; hanya **7 baris (0,7%)** benar-benar tak dikenali.
+- **Distribusi:** North America 492, Europe 307, Latin America 83,
+  South Asia 54, Southeast Asia 38, Sub-Saharan Africa 19, Middle East 11.
+- **Status:** selesai.
+
+---
+
+## CL-012 — Deduplikasi lintas portal (Hari 3)
+
+- **Tindakan:** kunci eksak `company + title` (D-020) digabung dengan fuzzy
+  `token_sort_ratio` (bobot perusahaan 40%, judul 60%), jendela ±14 hari.
+- **Guard (menekan false positive):** level senioritas portal berbeda, kata
+  level pada judul berbeda (Senior vs Lead vs Staff), atau nomor requisition
+  berbeda → bukan duplikat.
+- **Hasil ambang 90:** 109 pasangan, **70 baris duplikat (6,8%)**, 47 grup.
+- **Sensitivitas:** 85 → 93 duplikat; 90 → 70; 95 → 54.
+- **Validasi:** 50 pasangan acak (25 eksak + 25 fuzzy) → precision **96%**
+  (2 false positive: beda level Senior vs Lead, dan beda teknologi Databricks
+  vs AWS).
+- **Status:** selesai. Baris **tidak dihapus**; `dedup_group_id` dan
+  `is_duplicate` disimpan. 959 lowongan unik dipakai untuk analisis.
+
+---
+
+## CL-013 — Snapshot bersih (Hari 3)
+
+- **Output:** `data/clean/postings.parquet` (1.029 baris), `company_industry.csv`
+  (728 baris), `dedup_pairs.csv` (109 pasangan), `summary.json`.
+- **Isi:** kolom turunan industri, lokasi, dedup, gaji, dan peran.
+- **Status:** selesai; dashboard Hari 6 membaca Parquet ini (bukan MySQL).

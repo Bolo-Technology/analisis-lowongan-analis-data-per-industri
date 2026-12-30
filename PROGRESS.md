@@ -161,3 +161,45 @@ publik (ditandai `portal_name = 'public_dataset'`).
    dijelaskan sebelum dijalankan.
 5. Commit Git pertama (repo lokal).
 
+---
+
+## Sesi 3 — Hari 3: kualitas data (2026-11-25)
+
+### Yang dikerjakan
+- `mapping/industry_rules.py`: pemetaan 4 lapis (override → nama → aturan teks →
+  Unknown), normalisasi HTML/aksen, pencocokan stem + akhiran, aturan nama
+  perusahaan berurutan, kamus Jerman/Spanyol.
+- `mapping/company_overrides.csv`: **355 override manual** (nama → industri + alasan).
+- `mapping/location_rules.py`: kamus 164 negara + 90 kota, alias, multi-negara,
+  region_group (North America, Europe, Latin America, dst.).
+- `pipeline/`: `dataset.py` (loader + normalisasi), `industry.py` (agregasi per
+  perusahaan), `dedup.py` (eksak + fuzzy + guard + union-find + sensitivitas),
+  `build_dataset.py` (Parquet + CSV audit + summary).
+- `data/clean/`: `postings.parquet` (1.029 baris), `company_industry.csv`,
+  `dedup_pairs.csv`, `summary.json`.
+- `docs/validation/`: audit 50 industri + 50 dedup + `validation_summary.json`.
+- Unit test: **64 lolos** (industry, location, dedup, industry aggregation).
+
+### Hasil
+1. **Industri:** `Unknown` 113/1.029 = **11,0%** (Gate 3 <15% PASS).
+   Distribusi: Technology 298, Consulting 151, Healthcare 123, Finance 107,
+   Media 49, E-commerce 46, Government 40, Manufacturing 28, Logistics 23.
+2. **Lokasi:** 0,7% tak dikenali; 92 baris multi-negara; US 444, UK 85,
+   Germany 68, Canada 48, India 47.
+3. **Dedup:** 70 baris duplikat (6,8%) dalam 47 grup; precision **0,96**.
+   Sensitivitas 85/90/95 → 93/70/54 duplikat.
+4. **Snapshot:** 959 lowongan unik siap dianalisis (1.029 − 70 duplikat).
+
+### Kendala
+- Lapisan aturan industri hanya 72% precision; perusahaan jasa TI/konsultan
+  sering terbaca sebagai Technology. Override manual menutup sebagian besar
+  kasus penting (precision 100%).
+- Dedup fuzzy menghasilkan false positive saat level senioritas berbeda;
+  ditambahkan guard level/req-id.
+- MySQL native (port 3306) belum punya database `da_industry_analysis`;
+  `load.py` belum dijalankan ulang.
+
+### Langkah berikut (Hari 4)
+1. Notebook EDA deskriptif D1–D5 + figur.
+2. Cek bias portal (industri × portal) wajib.
+3. Cross-check 3 angka SQL vs pandas.

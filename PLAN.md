@@ -81,16 +81,18 @@ Asumsi kapasitas: 1 orang, 7–8 jam/hari, dibantu AI. Total ±50 jam.
 
 **Gate 2:** ✅ **PASS** — 1.029 unik (>800 minimum, >1.000 stretch); Plan B tidak diaktifkan.
 
-### Hari 3 — Kualitas data (hari terpadat)
-| Task | Output |
-|------|--------|
-| T3.1 Normalisasi company/title/city/tanggal/gaji | kolom bantu di `data/interim` |
-| T3.2 Pemetaan industri 4 lapis | `dim_company.industry_source` terisi |
-| T3.3 Dedup + sensitivity 85/90/95 | `dedup_group_id`, `is_duplicate` |
-| T3.4 Validasi manual 50 pasang | precision dilaporkan |
-| T3.5 `data/clean/*.parquet` + `cleaning_log.md` | data siap analisis |
+### Hari 3 — Kualitas data (hari terpadat) — ✅ SELESAI
+| Task | Output | Status |
+|------|--------|--------|
+| T3.1 Normalisasi company/title/city/tanggal/gaji | kolom bantu di `pipeline/dataset.py` | ✅ |
+| T3.2 Pemetaan industri 4 lapis | `mapping/`, `data/clean/company_industry.csv` | ✅ 355 override, `Unknown` 11,0% |
+| T3.3 Dedup + sensitivity 85/90/95 | `pipeline/dedup.py`, `dedup_pairs.csv` | ✅ 70 duplikat; 93/70/54 |
+| T3.4 Validasi manual 50 pasang | `docs/validation/` | ✅ precision 0,96 |
+| T3.5 `data/clean/*.parquet` + `cleaning_log.md` | `postings.parquet` 1.029 baris | ✅ |
 
-**Gate 3:** `Unknown` industri <15%, precision dedup ≥0.90.
+**Gate 3:** `Unknown` industri <15% → **11,0% PASS**; precision dedup ≥0.90 →
+**0,96 PASS**. Deviasi kecil: precision industri 84% (lapisan aturan 72%),
+dicatat di CL-010 dan dibahas di README.
 
 ### Hari 4 — EDA deskriptif
 | Task | Output |

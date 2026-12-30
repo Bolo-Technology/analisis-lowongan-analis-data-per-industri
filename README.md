@@ -6,9 +6,9 @@ interactive Streamlit dashboard.
 
 **North Star question:** *Which industries hire the most Data Analysts?*
 
-> Status: **Day 2 of 7** — 1,029 unique postings collected from four sources,
-> profiled, and loaded into MySQL (idempotent ETL). Industry mapping and the
-> analysis/dashboard layers are next.
+> Status: **Day 3 of 7** — 1,029 postings collected, industry-mapped
+> (`Unknown` 11%), de-duplicated (70 duplicates flagged, precision 0.96), and
+> exported to `data/clean/postings.parquet`. EDA and the dashboard are next.
 
 ## Documents
 
@@ -23,6 +23,7 @@ interactive Streamlit dashboard.
 | [`docs/setup_mysql.md`](docs/setup_mysql.md) | MySQL setup (installed service or portable) |
 | [`docs/ERD/erd.mmd`](docs/ERD/erd.mmd) | Mermaid ER diagram of the star schema |
 | [`notebooks/01_profiling.ipynb`](notebooks/01_profiling.ipynb) | Field completeness, role mix, duplicates, PII scan |
+| [`docs/validation/`](docs/validation/) | Manual audit of 50 industry labels and 50 dedup pairs |
 
 ## Data sources
 
@@ -42,8 +43,9 @@ See [`docs/data_sourcing.md`](docs/data_sourcing.md) for the full review.
 scraper/  →  data/raw (immutable payloads + manifest)
           →  data/interim/*.jsonl (normalised, PII-redacted)
           →  load.py  →  MySQL star schema
-          →  notebooks/ + data/clean/*.parquet  (analysis snapshot)
-          →  dashboard/ (Streamlit, reads Parquet)
+          →  load.py  →  MySQL star schema
+          →  pipeline/build_dataset.py  →  data/clean/*.parquet
+          →  notebooks/ + dashboard/ (Streamlit, reads Parquet)
 ```
 
 The dashboard never queries MySQL directly (PRD §3.3).
@@ -92,12 +94,35 @@ data/interim/<source>/<date>/postings_<run_id>.jsonl      # normalised, PII-reda
 data/raw/_logs/scrape_log.jsonl                          # one line per run
 ```
 
+## Clean dataset (Day 3)
+
+```powershell
+.\.venv\Scripts\python.exe -m pipeline.build_dataset
+```
+
+Writes `data/clean/postings.parquet` (1,029 rows), `company_industry.csv`,
+`dedup_pairs.csv`, and `summary.json`. Industry mapping is four layers
+(manual override → company-name rules → keyword scoring → `Other / Unknown`);
+dedup combines an exact company+title key with fuzzy matching at threshold 90
+(±14-day window) plus seniority/requisition guards.
+
+| Metric | Value |
+|--------|-------|
+| Postings | 1,029 |
+| Companies | 728 |
+| Industry `Unknown` | 113 (11.0%) |
+| Duplicates flagged | 70 (6.8%) in 47 groups |
+| Unique postings for analysis | 959 |
+| Dedup precision (50-pair audit) | 0.96 |
+| Industry precision (50-company audit) | 0.84 |
+
 ## Load into MySQL
 
 ```powershell
 .\.venv\Scripts\python.exe load.py --init          # destructive: rebuild schema + seeds
-.\.venv\Scripts\python.exe load.py --sync-scrape-log
 .\.venv\Scripts\python.exe load.py                 # idempotent upsert; safe to re-run
+.\.venv\Scripts\python.exe load.py --sync-scrape-log
+.\.venv\Scripts\python.exe load.py --apply-clean   # industry, location, dedup flags
 ```
 
 The schema is a small star model (`sql/schema.sql`): `fact_job_posting` plus

@@ -1,0 +1,356 @@
+company_name,industry_name,note
+Monzo,Finance & Banking,neobank
+GENO Broker GmbH,Finance & Banking,insurance brokerage
+Mutual Of Omaha,Finance & Banking,insurance
+The Hanover Insurance Group,Finance & Banking,insurance
+GEICO,Finance & Banking,insurance
+Mercury Insurance,Finance & Banking,insurance
+Brown & Brown Insurance,Finance & Banking,insurance
+Great American Insurance Group,Finance & Banking,insurance
+Frontline Insurance (First Protective Insurance Company),Finance & Banking,insurance
+Arrowhead General Insurance Agency,Finance & Banking,insurance
+Connexus Credit Union,Finance & Banking,credit union
+Municipal Credit Union,Finance & Banking,credit union
+NASA Federal Credit Union,Finance & Banking,credit union
+Lendable,Finance & Banking,consumer lending
+LendingPoint,Finance & Banking,consumer lending
+Progressive Leasing,Finance & Banking,leasing
+iwoca,Finance & Banking,business lending
+Fundingcircle,Finance & Banking,business lending
+Rocket Money,Finance & Banking,fintech
+NerdWallet,Finance & Banking,fintech
+Seeking Alpha,Finance & Banking,financial media and data
+Point72,Finance & Banking,hedge fund
+Teoh Capital,Finance & Banking,investment
+Apex Capital Group,Finance & Banking,investment
+Attain Finance,Finance & Banking,financial services
+Nucleus Financial,Finance & Banking,financial technology
+Lukka,Finance & Banking,digital asset data
+Mercuryo,Finance & Banking,crypto payments
+Shakepay,Finance & Banking,crypto exchange
+Circle,Finance & Banking,stablecoin issuer
+Tether Operations Limited,Finance & Banking,stablecoin issuer
+Ondo Finance,Finance & Banking,digital asset finance
+Airwallex,Finance & Banking,payments
+Payrails,Finance & Banking,payments
+Peakflo,Finance & Banking,fintech
+Pennylane SAS,Finance & Banking,fintech
+fino digital GmbH,Finance & Banking,fintech
+Ryt Bank,Finance & Banking,banking
+Vexcash AG,Finance & Banking,lending
+Wisetack,Finance & Banking,consumer financing
+Step,Finance & Banking,fintech
+Empower,Finance & Banking,fintech
+Branch,Finance & Banking,fintech
+Stripe,Finance & Banking,payments
+Banco Plata S.A.,Finance & Banking,bank
+CareSource,Healthcare & Pharma,health insurer
+Blue Cross & Blue Shield of Rhode Island,Healthcare & Pharma,health insurer
+Oscar,Healthcare & Pharma,health insurer
+Healthpilot,Healthcare & Pharma,Medicare brokerage
+ParetoHealth,Healthcare & Pharma,health benefits
+Quantum Health,Healthcare & Pharma,healthcare navigation
+Privia Health,Healthcare & Pharma,physician practice
+HarmonyCares,Healthcare & Pharma,home health
+Modivcare,Healthcare & Pharma,healthcare services
+Navitus Health Solutions,Healthcare & Pharma,pharmacy benefit
+Community Health Systems,Healthcare & Pharma,hospital
+Northeast Georgia Health System,Healthcare & Pharma,hospital
+Boston Medical Center,Healthcare & Pharma,hospital
+Geisinger,Healthcare & Pharma,hospital
+Vanderbilt University Medical Center,Healthcare & Pharma,hospital
+BetterHelp,Healthcare & Pharma,telehealth
+Talkspace,Healthcare & Pharma,telehealth
+Lyra Health,Healthcare & Pharma,health benefits
+Brightside Health,Healthcare & Pharma,telehealth
+LifeStance Health,Healthcare & Pharma,mental health
+Alignment Health,Healthcare & Pharma,health plan
+Clover Health,Healthcare & Pharma,health plan
+CareMore Health,Healthcare & Pharma,health plan
+Hello Heart,Healthcare & Pharma,digital health
+Tandem Diabetes Care,Healthcare & Pharma,medical device
+Tendo,Healthcare & Pharma,healthcare software
+Qventus,Healthcare & Pharma,healthcare software
+PerfectServe,Healthcare & Pharma,healthcare software
+Icon Health,Healthcare & Pharma,healthcare services
+Hawthorne Health Inc.,Healthcare & Pharma,healthcare services
+Vantive Health LLC,Healthcare & Pharma,healthcare
+Bausch Health US LLC,Healthcare & Pharma,pharmaceutical
+Amgen,Healthcare & Pharma,biopharmaceutical
+Eurofins,Healthcare & Pharma,laboratory services
+IQVIA,Healthcare & Pharma,health data
+Veeva Systems,Healthcare & Pharma,healthcare software
+Doximity,Healthcare & Pharma,healthcare platform
+Datavant,Healthcare & Pharma,health data
+Verantos,Healthcare & Pharma,health data
+Deciphex,Healthcare & Pharma,medical device
+iLoF,Healthcare & Pharma,healthtech
+MEDvidi,Healthcare & Pharma,telehealth
+Valo Health,Healthcare & Pharma,healthtech
+Altera Digital Health,Healthcare & Pharma,healthcare software
+Precision Medicine Group,Healthcare & Pharma,healthcare
+Rancho BioSciences,Healthcare & Pharma,healthcare
+Vetsource,Healthcare & Pharma,veterinary
+Redcare Pharmacy,Healthcare & Pharma,online pharmacy
+Netflix,Media & Entertainment,streaming
+Pinterest,Media & Entertainment,social media
+Reddit,Media & Entertainment,social media
+sonyinteractiveentertainmentglobal,Media & Entertainment,gaming
+PlayStation Global,Media & Entertainment,gaming
+Tripledot Studios,Media & Entertainment,gaming
+Kwalee,Media & Entertainment,gaming
+Voodoo,Media & Entertainment,gaming
+Entity Games,Media & Entertainment,gaming
+Create Music Group,Media & Entertainment,music
+Little Dot Studios Deutschland,Media & Entertainment,media
+Red Stamp Media,Media & Entertainment,media
+MGID,Media & Entertainment,advertising
+Almedia,Media & Entertainment,media
+Movable Ink,Media & Entertainment,advertising technology
+Influ2,Media & Entertainment,advertising technology
+Scale Media,Media & Entertainment,media
+Yonder Media Mobile,Media & Entertainment,media
+Project Blackbook,Media & Entertainment,creative agency
+comscore,Media & Entertainment,media measurement
+Walmart - Internal,E-commerce & Retail,retail
+HOME DEPOT U.S.A. INC.,E-commerce & Retail,retail
+Tailored Brands Inc.,E-commerce & Retail,retail
+Vestiairecollective,E-commerce & Retail,fashion marketplace
+Farfetch,E-commerce & Retail,fashion marketplace
+Lovehoney Group,E-commerce & Retail,online retailer
+BaubleBar Inc.,E-commerce & Retail,online retailer
+Backmarket,E-commerce & Retail,refurbished device marketplace
+autoscout24,E-commerce & Retail,vehicle marketplace
+ACV Auctions,E-commerce & Retail,vehicle marketplace
+Printful,E-commerce & Retail,print on demand
+DOZR,E-commerce & Retail,equipment marketplace
+SeatGeek,E-commerce & Retail,ticketing marketplace
+Hipcamp,E-commerce & Retail,travel marketplace
+Neptune Retail Solutions,E-commerce & Retail,retail technology
+Pizza Hut,FMCG & F&B,restaurant
+Yum! Brands,FMCG & F&B,restaurant
+KFC Global Careers,FMCG & F&B,restaurant
+CookUnity,FMCG & F&B,prepared meals
+Mom's Meals,FMCG & F&B,prepared meals
+NUTRISENS,FMCG & F&B,food
+AB InBev,FMCG & F&B,beverage
+Reyes Holdings,FMCG & F&B,food distribution
+US Foods Inc.,FMCG & F&B,food distribution
+Ingredion,FMCG & F&B,food ingredients
+Kyivstar,Telecommunications,telecom
+TELUS Digital,Telecommunications,telecom
+Radcom,Telecommunications,telecom
+Motorola Solutions,Telecommunications,network equipment
+Talk360,Telecommunications,telecom
+Lockheed Martin Corporation,Manufacturing & Industrial,defense
+ProMach,Manufacturing & Industrial,packaging machinery
+MKS Instruments,Manufacturing & Industrial,semiconductor equipment
+Oshkosh Corporation,Manufacturing & Industrial,industrial vehicles
+Genuine Parts Company,Manufacturing & Industrial,industrial distribution
+Intertape Polymer Group,Manufacturing & Industrial,industrial materials
+Trimble,Manufacturing & Industrial,industrial technology
+Aperia Technologies Inc,Manufacturing & Industrial,industrial technology
+Baltimore Aircoil Company,Manufacturing & Industrial,industrial equipment
+Draslovka,Manufacturing & Industrial,chemicals
+Kanadevia Inova North America,Manufacturing & Industrial,industrial
+Technimark,Manufacturing & Industrial,industrial
+Sarnova,Manufacturing & Industrial,industrial distribution
+Builders FirstSource,Manufacturing & Industrial,building materials
+Waldemar Link GmbH & Co. KG,Manufacturing & Industrial,medical devices
+C.H. Robinson,Logistics & Transportation,freight
+Royal Den Hartogh Logistics,Logistics & Transportation,logistics
+Stord,Logistics & Transportation,logistics
+Mrsool,Logistics & Transportation,delivery
+Yassir,Logistics & Transportation,ride-hailing and delivery
+Nimber,Logistics & Transportation,delivery
+Wheely,Logistics & Transportation,ride-hailing
+Flix,Logistics & Transportation,mobility
+PortPro,Logistics & Transportation,logistics software
+Portcast,Logistics & Transportation,logistics software
+EQT Corporation,Energy & Mining,oil and gas
+KoBold Metals,Energy & Mining,mining
+Unravel Carbon Pte Ltd,Energy & Mining,carbon
+Agoro Carbon Alliance,Energy & Mining,carbon and agriculture
+Beo Energy,Energy & Mining,energy
+True Zero Technologies,Energy & Mining,energy
+Republic Services,Energy & Mining,waste and recycling
+North American Electric Reliability Corporation,Energy & Mining,electric reliability
+The CE Shop,Education,real estate education
+Cambium Learning Group,Education,education
+360Learning,Education,edtech
+ConnectPrep,Education,education
+LeTueLezioni,Education,edtech
+Huzzle,Education,career education
+Turnitin LLC,Education,edtech
+Liberty University,Education,university
+Vanderbilt University,Education,university
+New Meridian,Education,assessment
+Academic Partnerships,Education,education
+CACI International Inc,Government & Public Sector,government contractor
+Leidos,Government & Public Sector,government contractor
+General Dynamics Information Technology,Government & Public Sector,government contractor
+ManTech,Government & Public Sector,government contractor
+SOSi,Government & Public Sector,government contractor
+ICF,Government & Public Sector,government contractor
+Steampunk,Government & Public Sector,government contractor
+DecisionPoint Corporation,Government & Public Sector,government contractor
+Koniag Government Services,Government & Public Sector,government contractor
+Goldbelt,Government & Public Sector,government contractor
+OSC Global,Government & Public Sector,government contractor
+MSF International,Government & Public Sector,NGO
+Stand Together,Government & Public Sector,nonprofit
+Talan,Consulting & Professional Services,consulting
+capco,Consulting & Professional Services,consulting
+Kearney Italia Inc.,Consulting & Professional Services,consulting
+Wavestone Germany AG,Consulting & Professional Services,consulting
+Berenschot Groep B.V.,Consulting & Professional Services,consulting
+QAVION SALES & RECRUITING GmbH,Consulting & Professional Services,recruitment
+Sagan Recruitment,Consulting & Professional Services,recruitment
+AIDA Recruitment,Consulting & Professional Services,recruitment
+Boardroom Appointments,Consulting & Professional Services,recruitment
+HumanIT Digital Consulting,Consulting & Professional Services,consulting
+P@thlion Staffing Inc.,Consulting & Professional Services,staffing
+twomynds,Consulting & Professional Services,staffing
+Mackin Talent,Consulting & Professional Services,recruitment
+Inizio Partners Corp,Consulting & Professional Services,consulting
+Valce Talent Solutions,Consulting & Professional Services,recruitment
+People Profilers Vietnam,Consulting & Professional Services,recruitment
+Cobalto Talent,Consulting & Professional Services,recruitment
+Prometeo Talent,Consulting & Professional Services,recruitment
+Talent Sam,Consulting & Professional Services,recruitment
+Higher Good Talent,Consulting & Professional Services,recruitment
+The HR Ally,Consulting & Professional Services,HR consulting
+Real HR Hero - Thompson HR Consulting,Consulting & Professional Services,HR consulting
+Siegen HR Solutions Inc.,Consulting & Professional Services,HR consulting
+CC Staffing International,Consulting & Professional Services,staffing
+C9 Staff,Consulting & Professional Services,staffing
+Allshore Talent,Consulting & Professional Services,staffing
+BigTalent,Consulting & Professional Services,staffing
+InTalent Asia,Consulting & Professional Services,recruitment
+Global Placement Firm,Consulting & Professional Services,recruitment
+InterManagement Manpower Services Limited,Consulting & Professional Services,staffing
+CompuTracts Pty Ltd (Business Name: Connect One Recruitment),Consulting & Professional Services,recruitment
+skillreveal,Consulting & Professional Services,recruitment
+Hire Hangar,Consulting & Professional Services,staffing
+AlphaHire,Consulting & Professional Services,recruitment
+micro1,Consulting & Professional Services,recruitment
+The Contingent Plan,Consulting & Professional Services,consulting
+Dexian Inc,Consulting & Professional Services,staffing
+ModSquad,Consulting & Professional Services,outsourcing
+Helpware,Consulting & Professional Services,outsourcing
+Sourcefit,Consulting & Professional Services,outsourcing
+InMarket,Consulting & Professional Services,retail marketing
+TransPerfect,Consulting & Professional Services,professional services
+Sutherland,Consulting & Professional Services,outsourcing
+GitLab,Technology,software
+HubSpot,Technology,software
+Mozilla,Technology,software
+Anaplan,Technology,software
+Alteryx,Technology,data software
+DXC Technology,Technology,IT services
+Capgemini Technology Services,Technology,IT services
+Encora,Technology,IT services
+Exadel,Technology,IT services
+Intetics 2,Technology,IT services
+Sigma Software,Technology,IT services
+Mirantis,Technology,IT services
+Parallels,Technology,software
+WP Engine,Technology,hosting
+Backblaze,Technology,cloud storage
+Sonarsource,Technology,software
+KnowBe4 Inc.,Technology,cybersecurity
+GuidePoint Security LLC,Technology,cybersecurity
+SoSafe,Technology,cybersecurity
+TeamWorx Security,Technology,cybersecurity
+Key Cyber Solutions,Technology,cybersecurity
+DeepSource,Technology,software
+Thunkable,Technology,software
+6sense,Technology,software
+6sense Insights Inc.,Technology,software
+ZoomInfo,Technology,data software
+DemandMatrix,Technology,data software
+J.D. Power,Technology,data and research
+Northbeam,Technology,software
+Swish Analytics,Technology,data software
+Lightcast,Technology,labour market data
+Mutt Data,Technology,data consultancy
+Tiger Analytics,Technology,data consultancy
+Artefact,Technology,data consultancy
+Artefactjobs,Technology,data consultancy
+Artefactlinkedin,Technology,data consultancy
+Nebius,Technology,cloud
+Nexgencloud,Technology,cloud
+Elevenlabs,Technology,AI
+Entefy,Technology,AI
+Satalia,Technology,AI
+Faculty,Technology,AI
+Fractile,Technology,AI
+DEFCON AI,Technology,AI
+Hivex,Technology,AI
+Flowai,Technology,AI
+Cyferd,Technology,AI
+V4C.ai,Technology,AI
+John Snow Labs,Technology,AI
+A5 Labs,Technology,AI
+1Nebula,Technology,software
+99brightminds,Technology,software
+Airbnb,E-commerce & Retail,travel marketplace
+Trainline,Technology,travel technology
+intercom,Technology,customer service software
+SGS,Consulting & Professional Services,inspection and certification
+TTEC Digital,Consulting & Professional Services,outsourcing
+Consilio LLC,Consulting & Professional Services,legal data services
+Paradigm Information Services Inc.,Consulting & Professional Services,legal data services
+Customertimes,Consulting & Professional Services,BPO
+Quantum Strides LLC,Government & Public Sector,government services
+Kooku,Technology,HR software
+Photon Interactive UK Limited,Technology,digital agency
+Photon,Technology,digital agency
+Coduct Solutions GmbH,Technology,IT services
+knowmad mood,Consulting & Professional Services,digital consultancy
+Seeq,Technology,industrial analytics software
+Reactive Markets,Technology,trading technology
+Acturis,Technology,insurance software
+Dymatrix,Technology,data consultancy
+AVISIA,Technology,IT services
+Perk,Technology,travel and spend platform
+Infomedics,Healthcare & Pharma,healthcare market research
+Veepee,E-commerce & Retail,flash-sale retail
+Makersite GmbH,Technology,manufacturing data
+Alan,Healthcare & Pharma,health insurance
+ocadogroup,E-commerce & Retail,online grocery
+The Helmsman Group LLC,Consulting & Professional Services,consulting
+Creative Chaos,Technology,design and development agency
+ConnexR Solutions,Consulting & Professional Services,consulting
+HRTx Inc.,Consulting & Professional Services,HR consulting
+BukuWarung,Finance & Banking,fintech
+Phase2,Technology,digital agency
+Sajix Software Solution Private Limited,Technology,software
+Alter Solutions,Consulting & Professional Services,consulting
+Affinity International,Consulting & Professional Services,recruitment
+TISTA Science and Technology Corporation,Government & Public Sector,government contractor
+KnowWay GmbH,Technology,AI software
+Five Sigma,Technology,insurance technology
+Recidiviz,Technology,justice technologyCoinbase,Finance & Banking,crypto exchange
+UNIK AND CO,Consulting & Professional Services,recruitment
+Logistics Management Institute,Consulting & Professional Services,consulting
+Talent Shore,Consulting & Professional Services,IT staffing and training
+Power Digital Marketing,Media & Entertainment,digital marketing agency
+Fusemachines,Technology,AI
+AE Studio,Technology,software studio
+PingWind,Technology,software
+StructureIt,Technology,software
+Xideral,Technology,IT services
+TheHiveCareers,Consulting & Professional Services,staffing
+Coretek Services,Technology,IT services
+Belmont Lavan Ltd,Consulting & Professional Services,recruitment
+The Wilson Group LLC,Consulting & Professional Services,consulting
+Matrix Global,Consulting & Professional Services,consulting
+Wellhub,Healthcare & Pharma,workplace wellness
+Alcor,Healthcare & Pharma,healthtech wearables
+Full Scale,Technology,software development
+Toplent,Consulting & Professional Services,staffing
+Rubicon Path,Consulting & Professional Services,IT consulting
+UtiliSave,Energy & Mining,utility cost recovery
+Machine Learning Reply,Technology,AI consulting
+Technatomy,Government & Public Sector,government IT contractor

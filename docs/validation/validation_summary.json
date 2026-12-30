@@ -1,0 +1,18 @@
+{
+  "industry_audit": {
+    "n": 50,
+    "correct": 42,
+    "precision": 0.84,
+    "by_layer": {
+      "rule": 0.72,
+      "override": 1.0,
+      "company_name": 0.9
+    }
+  },
+  "dedup_audit": {
+    "n": 50,
+    "correct": 48,
+    "precision": 0.96
+  },
+  "note": "C = label benar, W = label salah menurut pemeriksaan deskripsi."
+}

@@ -39,8 +39,13 @@
 | O-002 | Apakah `git` dipasang dan repo diinisialisasi? | Hari 2 | **Selesai** — Git 2.56.1 + repo lokal |
 | O-003 | G5 (gaji) layak dianalisis? | Hari 5 | Terbuka — cakupan 29,2%, 9 mata uang |
 | O-004 | ML dikerjakan? | Hari 7 | Terbuka (D-006) |
-| O-005 | Berapa cakupan pemetaan industri yang dapat diterima? | Hari 3 | Terbuka — target `Unknown` <15%, batas 25% (D-003) |
+| O-005 | Berapa cakupan pemetaan industri yang dapat diterima? | Hari 3 | **Selesai** — `Unknown` 11,0% (D-023/D-027) |
 | O-006 | Apakah Business Analyst masuk analisis utama atau tetap pembanding? | Hari 3 | Terbuka — saat ini pembanding |
 | O-007 | Sumber kurs & tanggal kurs untuk `salary_usd_est`? | Hari 5 | Terbuka |
-| O-008 | Bagaimana menangani 12,3% lowongan >30 hari? | Hari 3 | Terbuka — usulan: pertahankan + laporkan subset 14 hari |
+| O-008 | Bagaimana menangani 12,3% lowongan >30 hari? | Hari 3 | **Keputusan sementara** — pertahankan + laporkan subset 14 hari (CL-008); final di Hari 4 |
 
+| D-023 | 2026-11-25 | Pemetaan industri **4 lapis**: override manual → aturan nama → skor kata kunci (lead 800 char bobot 2, body bobot 1) → `Other / Unknown`; ambang skor 3,0 dan margin 0,25 | Konservatif: lebih baik `Unknown` daripada salah industri | `Unknown` 11,0% (Gate 3 <15% PASS); precision 84% (lapisan aturan 72%) |
+| D-024 | 2026-11-25 | Industri ditetapkan **per perusahaan** (skor dijumlahkan lintas posting), bukan per posting | `dim_company.industry_id` tunggal; mencegah satu perusahaan muncul di dua industri | 728 perusahaan; 355 entri override manual |
+| D-025 | 2026-11-25 | Dedup final: kunci eksak **company + title**, fuzzy 90, jendela ±14 hari, plus guard level/req-id | Validasi 50 pasangan memberi precision 96% | 70 baris ditandai duplikat (tidak dihapus); sensitivity 85/90/95 dicatat |
+| D-026 | 2026-11-25 | Lokasi diparse dengan **kamus deterministik** (164 negara, 90 kota) + aturan multi-negara | Data lokasi sangat heterogen; kamus dapat diaudit dan diuji | `Unknown` 0,7%; 92 baris multi-negara |
+| D-027 | 2026-11-25 | **Gate G3 PASS** — lanjut Hari 4 | `Unknown` 11,0% (<15%) dan precision dedup 0,96 (≥0,90) | O-005 ditutup; O-008 tetap: laporkan semua vs 14 hari terakhir |
