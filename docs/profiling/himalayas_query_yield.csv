@@ -1,0 +1,7 @@
+run_id,query,fetched,data_analyst,new_unique,overlap,overlap_pct,cumulative_unique
+20261125T043311Z,data analyst,312,286,312,0,0.0,312
+20261125T043342Z,data engineer,116,2,116,0,0.0,428
+20261125T043406Z,data scientist,160,0,160,0,0.0,588
+20261125T043419Z,business analyst,144,4,137,7,4.9,725
+20261125T043432Z,business intelligence analyst,55,6,45,10,18.2,770
+20261125T043437Z,analytics engineer,73,4,61,12,16.4,831

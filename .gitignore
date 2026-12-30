@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & config lokal
+.env
+.streamlit/secrets.toml
+
+# Data mentah: payload penuh tidak di-commit (ukuran + potensi PII).
+# Sampel teredaksi dan log run tetap di-commit sebagai bukti metodologi.
+data/raw/*
+!data/raw/samples/
+!data/raw/_logs/
+data/interim/*
+!data/interim/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Tool & runtime lokal (MySQL portable, arsip, skrip generator)
+.tools/

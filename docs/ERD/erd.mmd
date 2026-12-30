@@ -1,0 +1,128 @@
+erDiagram
+    dim_industry ||--o{ dim_company : "industry_id"
+    dim_role ||--o{ fact_job_posting : "role_id"
+    dim_portal ||--o{ fact_job_posting : "portal_id"
+    dim_company ||--o{ fact_job_posting : "company_id"
+    dim_location ||--o{ fact_job_posting : "location_id"
+    dim_work_mode ||--o{ fact_job_posting : "work_mode_id"
+    dim_seniority ||--o{ fact_job_posting : "seniority_id"
+    fact_job_posting ||--o{ bridge_posting_skill : "posting_id"
+    dim_skill ||--o{ bridge_posting_skill : "skill_id"
+
+    dim_industry {
+        tinyint industry_id PK
+        varchar industry_name UK
+        varchar industry_group
+        boolean is_active
+    }
+
+    dim_company {
+        int company_id PK
+        varchar company_name
+        varchar company_name_normalized UK
+        tinyint industry_id FK
+        varchar industry_raw
+        enum industry_source
+        decimal industry_confidence
+        varchar company_size
+    }
+
+    dim_role {
+        tinyint role_id PK
+        varchar role_name UK
+        varchar role_family
+        boolean is_primary
+    }
+
+    dim_portal {
+        tinyint portal_id PK
+        varchar portal_name UK
+        varchar base_url
+        varchar attribution
+    }
+
+    dim_location {
+        int location_id PK
+        varchar location_key UK
+        varchar city
+        varchar country
+        char country_code
+        varchar continent
+        varchar region_group
+    }
+
+    dim_work_mode {
+        tinyint work_mode_id PK
+        varchar work_mode_name UK
+    }
+
+    dim_seniority {
+        tinyint seniority_id PK
+        varchar seniority_name UK
+    }
+
+    dim_skill {
+        smallint skill_id PK
+        varchar skill_name UK
+        varchar skill_category
+        text aliases
+    }
+
+    fact_job_posting {
+        bigint posting_id PK
+        char record_id UK
+        varchar source
+        tinyint role_id FK
+        tinyint portal_id FK
+        int company_id FK
+        int location_id FK
+        tinyint work_mode_id FK
+        tinyint seniority_id FK
+        varchar job_title_raw
+        varchar job_url
+        varchar external_job_id
+        varchar location_raw
+        date posted_date
+        datetime scraped_at
+        decimal salary_min
+        decimal salary_max
+        char salary_currency
+        varchar salary_period
+        decimal salary_usd_est
+        mediumtext description_text
+        int description_chars
+        varchar portal_category_raw
+        varchar portal_level_raw
+        json portal_tags
+        varchar dedup_key
+        int dedup_group_id
+        boolean is_duplicate
+    }
+
+    bridge_posting_skill {
+        bigint posting_id PK_FK
+        smallint skill_id PK_FK
+    }
+
+    raw_scrape_log {
+        bigint log_id PK
+        varchar source
+        varchar run_id
+        int pages
+        int fetched
+        int kept
+        int rejected
+        datetime started_at
+        datetime finished_at
+        enum status
+    }
+
+    load_log {
+        bigint load_id PK
+        varchar source
+        varchar run_id
+        int rows_read
+        int rows_inserted
+        int rows_updated
+        datetime loaded_at
+    }

@@ -1,0 +1,15 @@
+industry_id,industry_name,industry_group,examples,is_active
+1,Technology,Technology,"software, SaaS, cloud, AI, IT services",TRUE
+2,Finance & Banking,Financial Services,"bank, fintech, insurance, investment, payments",TRUE
+3,E-commerce & Retail,Consumer,"marketplace, online retail, D2C, grocery retail",TRUE
+4,FMCG & F&B,Consumer,"food, beverage, consumer goods, tobacco",TRUE
+5,Healthcare & Pharma,Health,"hospital, clinic, healthtech, pharmacy, biotech",TRUE
+6,Telecommunications,Infrastructure,"telco, ISP, network operator",TRUE
+7,Consulting & Professional Services,Professional Services,"management consulting, IT consulting, audit, legal services",TRUE
+8,Manufacturing & Industrial,Industrial,"automotive, electronics, machinery, chemicals",TRUE
+9,Logistics & Transportation,Industrial,"freight, shipping, courier, ride-hailing, airlines",TRUE
+10,Education,Public & Social,"university, edtech, school, training",TRUE
+11,Government & Public Sector,Public & Social,"government agency, public service, NGO",TRUE
+12,Energy & Mining,Industrial,"oil & gas, mining, utilities, renewable energy",TRUE
+13,Media & Entertainment,Media,"media, advertising, gaming, streaming, publishing",TRUE
+14,Other / Unknown,Other,"tidak dapat dipetakan dengan bukti yang cukup",TRUE

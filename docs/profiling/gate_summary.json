@@ -1,0 +1,12 @@
+{
+  "total_unique": 1029,
+  "data_analyst": 317,
+  "data_analyst_share_pct": 30.8,
+  "sources": 4,
+  "companies": 728,
+  "posted_window": "2026-09-30 \u2192 2026-11-25",
+  "salary_coverage_pct": 29.2,
+  "exact_cross_portal_dup_groups": 7,
+  "gate_800": "PASS",
+  "stretch_1000": "PASS"
+}

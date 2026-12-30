@@ -1,0 +1,5 @@
+source,job_url,company,location,posted_date,description ≥500 chars,salary (min or max),seniority (portal),job category (portal)
+himalayas,100.0,100.0,100.0,100.0,99.8,33.6,100.0,100.0
+arbeitnow,100.0,100.0,95.7,100.0,100.0,0.0,0.0,95.7
+jobicy,100.0,100.0,100.0,100.0,100.0,63.6,100.0,100.0
+remoteok,100.0,100.0,100.0,100.0,100.0,0.0,0.0,0.0

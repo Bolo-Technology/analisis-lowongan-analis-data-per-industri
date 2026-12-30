@@ -1,0 +1,21 @@
+# Dependensi langsung proyek (tanpa versi terkunci).
+# Versi terkunci hasil instalasi ada di `requirements.txt`.
+requests
+beautifulsoup4
+playwright
+pandas
+numpy
+sqlalchemy
+pymysql
+python-dotenv
+rapidfuzz
+scikit-learn
+scipy
+statsmodels
+matplotlib
+seaborn
+plotly
+streamlit
+pyarrow
+jupyterlab
+ipykernel
