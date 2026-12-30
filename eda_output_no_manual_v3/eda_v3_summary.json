@@ -1,0 +1,826 @@
+{
+  "scope": {
+    "source_file": "data\\clean\\postings.parquet",
+    "manual_rows_excluded": 0,
+    "total_non_manual_postings": 24919,
+    "unique_non_manual_postings": 21255,
+    "duplicate_postings": 3664,
+    "known_industry": 20563,
+    "unknown_industry": 4356,
+    "unknown_industry_share": 17.48,
+    "stapply_share": 95.87
+  },
+  "charts": [
+    {
+      "file": "01_data_analyst_industry_distribution.png",
+      "title": "Industry Distribution (Data Analyst roles)",
+      "n": 4822,
+      "note": "Other / Unknown excluded from bars: 924"
+    },
+    {
+      "file": "02_all_vs_unique_industry_ranking.png",
+      "title": "Industry Ranking: All vs Unique Postings",
+      "n_all": 24919,
+      "n_unique": 21255
+    },
+    {
+      "file": "03_volume_vs_employer_breadth.png",
+      "title": "Posting Volume vs Employer Breadth",
+      "n": 20563
+    },
+    {
+      "file": "04_employer_concentration.png",
+      "title": "Employer Concentration by Industry",
+      "n": 20563,
+      "overall_top5_share_pct": 6.36
+    },
+    {
+      "file": "05_role_mix_by_industry.png",
+      "title": "Role Mix by Industry",
+      "n": 20071
+    },
+    {
+      "file": "06_role_lift_heatmap.png",
+      "title": "Role Over-Representation by Industry",
+      "n": 20071,
+      "min_cell_n": 25
+    },
+    {
+      "file": "07_source_sensitivity.png",
+      "title": "Industry Mix by Source Group",
+      "n_all": 24919,
+      "n_excluding_stapply": 1029
+    },
+    {
+      "file": "08_country_industry_heatmap.png",
+      "title": "Industry Mix by Country",
+      "n": 11437,
+      "countries": [
+        "United States",
+        "India",
+        "France",
+        "Singapore",
+        "United Kingdom",
+        "Canada",
+        "Germany",
+        "Poland",
+        "Mexico"
+      ]
+    },
+    {
+      "file": "09_data_completeness_by_source.png",
+      "title": "Data Completeness by Source",
+      "n": 24919
+    }
+  ],
+  "data_analyst_industry": {
+    "n": 4822,
+    "unknown_industry": 924,
+    "counts": {
+      "Technology": 1319,
+      "Consulting & Professional Services": 455,
+      "Finance & Banking": 455,
+      "Healthcare & Pharma": 426,
+      "Logistics & Transportation": 303,
+      "Education": 238,
+      "E-commerce & Retail": 152,
+      "Government & Public Sector": 151,
+      "Media & Entertainment": 138,
+      "Manufacturing & Industrial": 110,
+      "Energy & Mining": 74,
+      "FMCG & F&B": 54,
+      "Telecommunications": 23
+    },
+    "shares_pct": {
+      "Technology": 27.35,
+      "Consulting & Professional Services": 9.44,
+      "Finance & Banking": 9.44,
+      "Healthcare & Pharma": 8.83,
+      "Logistics & Transportation": 6.28,
+      "Education": 4.94,
+      "E-commerce & Retail": 3.15,
+      "Government & Public Sector": 3.13,
+      "Media & Entertainment": 2.86,
+      "Manufacturing & Industrial": 2.28,
+      "Energy & Mining": 1.53,
+      "FMCG & F&B": 1.12,
+      "Telecommunications": 0.48
+    }
+  },
+  "industry_stats": [
+    {
+      "industry": "Technology",
+      "postings": 10481,
+      "unique_companies": 2772,
+      "postings_per_company": 3.78
+    },
+    {
+      "industry": "Finance & Banking",
+      "postings": 2314,
+      "unique_companies": 889,
+      "postings_per_company": 2.6
+    },
+    {
+      "industry": "Consulting & Professional Services",
+      "postings": 2133,
+      "unique_companies": 626,
+      "postings_per_company": 3.41
+    },
+    {
+      "industry": "Healthcare & Pharma",
+      "postings": 1530,
+      "unique_companies": 674,
+      "postings_per_company": 2.27
+    },
+    {
+      "industry": "Logistics & Transportation",
+      "postings": 969,
+      "unique_companies": 379,
+      "postings_per_company": 2.56
+    },
+    {
+      "industry": "Government & Public Sector",
+      "postings": 732,
+      "unique_companies": 191,
+      "postings_per_company": 3.83
+    },
+    {
+      "industry": "E-commerce & Retail",
+      "postings": 499,
+      "unique_companies": 208,
+      "postings_per_company": 2.4
+    },
+    {
+      "industry": "Media & Entertainment",
+      "postings": 497,
+      "unique_companies": 211,
+      "postings_per_company": 2.36
+    },
+    {
+      "industry": "Manufacturing & Industrial",
+      "postings": 463,
+      "unique_companies": 241,
+      "postings_per_company": 1.92
+    },
+    {
+      "industry": "Education",
+      "postings": 453,
+      "unique_companies": 231,
+      "postings_per_company": 1.96
+    },
+    {
+      "industry": "Energy & Mining",
+      "postings": 283,
+      "unique_companies": 156,
+      "postings_per_company": 1.81
+    },
+    {
+      "industry": "FMCG & F&B",
+      "postings": 163,
+      "unique_companies": 76,
+      "postings_per_company": 2.14
+    },
+    {
+      "industry": "Telecommunications",
+      "postings": 46,
+      "unique_companies": 19,
+      "postings_per_company": 2.42
+    }
+  ],
+  "employer_concentration": [
+    {
+      "industry": "Telecommunications",
+      "postings": 46,
+      "companies": 19,
+      "top5_share_pct": 67.39
+    },
+    {
+      "industry": "Government & Public Sector",
+      "postings": 732,
+      "companies": 191,
+      "top5_share_pct": 30.74
+    },
+    {
+      "industry": "FMCG & F&B",
+      "postings": 163,
+      "companies": 76,
+      "top5_share_pct": 28.83
+    },
+    {
+      "industry": "Logistics & Transportation",
+      "postings": 969,
+      "companies": 379,
+      "top5_share_pct": 24.56
+    },
+    {
+      "industry": "Consulting & Professional Services",
+      "postings": 2133,
+      "companies": 626,
+      "top5_share_pct": 21.38
+    },
+    {
+      "industry": "Education",
+      "postings": 453,
+      "companies": 231,
+      "top5_share_pct": 21.19
+    },
+    {
+      "industry": "E-commerce & Retail",
+      "postings": 499,
+      "companies": 208,
+      "top5_share_pct": 19.84
+    },
+    {
+      "industry": "Energy & Mining",
+      "postings": 283,
+      "companies": 156,
+      "top5_share_pct": 19.08
+    },
+    {
+      "industry": "Media & Entertainment",
+      "postings": 497,
+      "companies": 211,
+      "top5_share_pct": 18.71
+    },
+    {
+      "industry": "Manufacturing & Industrial",
+      "postings": 463,
+      "companies": 241,
+      "top5_share_pct": 17.93
+    },
+    {
+      "industry": "Technology",
+      "postings": 10481,
+      "companies": 2772,
+      "top5_share_pct": 11.99
+    },
+    {
+      "industry": "Healthcare & Pharma",
+      "postings": 1530,
+      "companies": 674,
+      "top5_share_pct": 11.63
+    },
+    {
+      "industry": "Finance & Banking",
+      "postings": 2314,
+      "companies": 889,
+      "top5_share_pct": 10.07
+    }
+  ],
+  "role_lift": {
+    "industries": [
+      "Technology",
+      "Finance & Banking",
+      "Consulting & Professional Services",
+      "Healthcare & Pharma",
+      "Logistics & Transportation",
+      "Government & Public Sector",
+      "E-commerce & Retail",
+      "Media & Entertainment",
+      "Manufacturing & Industrial",
+      "Education"
+    ],
+    "roles": [
+      "Data Engineer",
+      "Business Analyst",
+      "Data Scientist",
+      "Data Analyst",
+      "Analytics Engineer",
+      "Business Intelligence Analyst"
+    ],
+    "values": {
+      "Data Engineer": {
+        "Technology": {
+          "lift": 1.3,
+          "n": 3812,
+          "shown": true
+        },
+        "Finance & Banking": {
+          "lift": 0.63,
+          "n": 408,
+          "shown": true
+        },
+        "Consulting & Professional Services": {
+          "lift": 0.82,
+          "n": 491,
+          "shown": true
+        },
+        "Healthcare & Pharma": {
+          "lift": 0.72,
+          "n": 310,
+          "shown": true
+        },
+        "Logistics & Transportation": {
+          "lift": 0.57,
+          "n": 155,
+          "shown": true
+        },
+        "Government & Public Sector": {
+          "lift": 0.69,
+          "n": 141,
+          "shown": true
+        },
+        "E-commerce & Retail": {
+          "lift": 0.47,
+          "n": 65,
+          "shown": true
+        },
+        "Media & Entertainment": {
+          "lift": 0.88,
+          "n": 122,
+          "shown": true
+        },
+        "Manufacturing & Industrial": {
+          "lift": 0.97,
+          "n": 126,
+          "shown": true
+        },
+        "Education": {
+          "lift": 0.28,
+          "n": 35,
+          "shown": true
+        }
+      },
+      "Business Analyst": {
+        "Technology": {
+          "lift": 0.76,
+          "n": 1984,
+          "shown": true
+        },
+        "Finance & Banking": {
+          "lift": 1.57,
+          "n": 910,
+          "shown": true
+        },
+        "Consulting & Professional Services": {
+          "lift": 1.65,
+          "n": 878,
+          "shown": true
+        },
+        "Healthcare & Pharma": {
+          "lift": 0.8,
+          "n": 307,
+          "shown": true
+        },
+        "Logistics & Transportation": {
+          "lift": 1.45,
+          "n": 351,
+          "shown": true
+        },
+        "Government & Public Sector": {
+          "lift": 1.25,
+          "n": 228,
+          "shown": true
+        },
+        "E-commerce & Retail": {
+          "lift": 0.86,
+          "n": 107,
+          "shown": true
+        },
+        "Media & Entertainment": {
+          "lift": 0.39,
+          "n": 48,
+          "shown": true
+        },
+        "Manufacturing & Industrial": {
+          "lift": 1.06,
+          "n": 123,
+          "shown": true
+        },
+        "Education": {
+          "lift": 0.77,
+          "n": 87,
+          "shown": true
+        }
+      },
+      "Data Scientist": {
+        "Technology": {
+          "lift": 1.21,
+          "n": 2751,
+          "shown": true
+        },
+        "Finance & Banking": {
+          "lift": 0.82,
+          "n": 413,
+          "shown": true
+        },
+        "Consulting & Professional Services": {
+          "lift": 0.46,
+          "n": 213,
+          "shown": true
+        },
+        "Healthcare & Pharma": {
+          "lift": 1.04,
+          "n": 346,
+          "shown": true
+        },
+        "Logistics & Transportation": {
+          "lift": 0.45,
+          "n": 95,
+          "shown": true
+        },
+        "Government & Public Sector": {
+          "lift": 1.08,
+          "n": 171,
+          "shown": true
+        },
+        "E-commerce & Retail": {
+          "lift": 1.14,
+          "n": 124,
+          "shown": true
+        },
+        "Media & Entertainment": {
+          "lift": 1.15,
+          "n": 124,
+          "shown": true
+        },
+        "Manufacturing & Industrial": {
+          "lift": 0.85,
+          "n": 86,
+          "shown": true
+        },
+        "Education": {
+          "lift": 0.54,
+          "n": 53,
+          "shown": true
+        }
+      },
+      "Data Analyst": {
+        "Technology": {
+          "lift": 0.66,
+          "n": 1319,
+          "shown": true
+        },
+        "Finance & Banking": {
+          "lift": 1.04,
+          "n": 455,
+          "shown": true
+        },
+        "Consulting & Professional Services": {
+          "lift": 1.13,
+          "n": 455,
+          "shown": true
+        },
+        "Healthcare & Pharma": {
+          "lift": 1.47,
+          "n": 426,
+          "shown": true
+        },
+        "Logistics & Transportation": {
+          "lift": 1.65,
+          "n": 303,
+          "shown": true
+        },
+        "Government & Public Sector": {
+          "lift": 1.09,
+          "n": 151,
+          "shown": true
+        },
+        "E-commerce & Retail": {
+          "lift": 1.61,
+          "n": 152,
+          "shown": true
+        },
+        "Media & Entertainment": {
+          "lift": 1.46,
+          "n": 138,
+          "shown": true
+        },
+        "Manufacturing & Industrial": {
+          "lift": 1.25,
+          "n": 110,
+          "shown": true
+        },
+        "Education": {
+          "lift": 2.77,
+          "n": 238,
+          "shown": true
+        }
+      },
+      "Analytics Engineer": {
+        "Technology": {
+          "lift": 1.03,
+          "n": 410,
+          "shown": true
+        },
+        "Finance & Banking": {
+          "lift": 0.88,
+          "n": 77,
+          "shown": true
+        },
+        "Consulting & Professional Services": {
+          "lift": 0.46,
+          "n": 37,
+          "shown": true
+        },
+        "Healthcare & Pharma": {
+          "lift": 1.21,
+          "n": 70,
+          "shown": true
+        },
+        "Logistics & Transportation": {
+          "lift": 1.09,
+          "n": 40,
+          "shown": true
+        },
+        "Government & Public Sector": {
+          "lift": 0.5,
+          "n": 14,
+          "shown": false
+        },
+        "E-commerce & Retail": {
+          "lift": 2.27,
+          "n": 43,
+          "shown": true
+        },
+        "Media & Entertainment": {
+          "lift": 2.23,
+          "n": 42,
+          "shown": true
+        },
+        "Manufacturing & Industrial": {
+          "lift": 0.34,
+          "n": 6,
+          "shown": false
+        },
+        "Education": {
+          "lift": 1.05,
+          "n": 18,
+          "shown": false
+        }
+      },
+      "Business Intelligence Analyst": {
+        "Technology": {
+          "lift": 0.77,
+          "n": 205,
+          "shown": true
+        },
+        "Finance & Banking": {
+          "lift": 0.87,
+          "n": 51,
+          "shown": true
+        },
+        "Consulting & Professional Services": {
+          "lift": 1.09,
+          "n": 59,
+          "shown": true
+        },
+        "Healthcare & Pharma": {
+          "lift": 1.82,
+          "n": 71,
+          "shown": true
+        },
+        "Logistics & Transportation": {
+          "lift": 1.01,
+          "n": 25,
+          "shown": true
+        },
+        "Government & Public Sector": {
+          "lift": 1.45,
+          "n": 27,
+          "shown": true
+        },
+        "E-commerce & Retail": {
+          "lift": 0.63,
+          "n": 8,
+          "shown": false
+        },
+        "Media & Entertainment": {
+          "lift": 1.82,
+          "n": 23,
+          "shown": false
+        },
+        "Manufacturing & Industrial": {
+          "lift": 1.02,
+          "n": 12,
+          "shown": false
+        },
+        "Education": {
+          "lift": 1.91,
+          "n": 22,
+          "shown": false
+        }
+      }
+    }
+  },
+  "source_sensitivity": {
+    "all_non_manual": {
+      "Technology": 42.06,
+      "Finance & Banking": 9.29,
+      "Consulting & Professional Services": 8.56,
+      "Healthcare & Pharma": 6.14,
+      "Logistics & Transportation": 3.89,
+      "Government & Public Sector": 2.94,
+      "E-commerce & Retail": 2.0,
+      "Media & Entertainment": 1.99,
+      "Manufacturing & Industrial": 1.86,
+      "Education": 1.82
+    },
+    "excluding_stapply": {
+      "Technology": 31.0,
+      "Finance & Banking": 10.59,
+      "Consulting & Professional Services": 14.97,
+      "Healthcare & Pharma": 12.05,
+      "Logistics & Transportation": 1.65,
+      "Government & Public Sector": 3.89,
+      "E-commerce & Retail": 4.57,
+      "Media & Entertainment": 4.66,
+      "Manufacturing & Industrial": 2.72,
+      "Education": 1.65
+    },
+    "unknown_industry_share_all": 17.48,
+    "unknown_industry_share_excluding_stapply": 8.84
+  },
+  "country_industry": {
+    "countries": [
+      "United States",
+      "India",
+      "France",
+      "Singapore",
+      "United Kingdom",
+      "Canada",
+      "Germany",
+      "Poland",
+      "Mexico"
+    ],
+    "industries": [
+      "Technology",
+      "Finance & Banking",
+      "Consulting & Professional Services",
+      "Healthcare & Pharma",
+      "Logistics & Transportation",
+      "Government & Public Sector",
+      "E-commerce & Retail",
+      "Media & Entertainment",
+      "Education",
+      "Manufacturing & Industrial",
+      "Other industries"
+    ],
+    "shares_pct": {
+      "United States": {
+        "Technology": 43.89,
+        "Finance & Banking": 11.02,
+        "Consulting & Professional Services": 5.74,
+        "Healthcare & Pharma": 14.09,
+        "Logistics & Transportation": 3.81,
+        "Government & Public Sector": 9.15,
+        "E-commerce & Retail": 1.9,
+        "Media & Entertainment": 2.55,
+        "Education": 2.88,
+        "Manufacturing & Industrial": 2.65,
+        "Other industries": 2.32
+      },
+      "India": {
+        "Technology": 68.88,
+        "Finance & Banking": 8.62,
+        "Consulting & Professional Services": 7.24,
+        "Healthcare & Pharma": 5.91,
+        "Logistics & Transportation": 3.43,
+        "Government & Public Sector": 0.28,
+        "E-commerce & Retail": 1.05,
+        "Media & Entertainment": 0.94,
+        "Education": 1.05,
+        "Manufacturing & Industrial": 0.72,
+        "Other industries": 1.88
+      },
+      "France": {
+        "Technology": 56.28,
+        "Finance & Banking": 15.74,
+        "Consulting & Professional Services": 8.09,
+        "Healthcare & Pharma": 4.47,
+        "Logistics & Transportation": 2.02,
+        "Government & Public Sector": 0.96,
+        "E-commerce & Retail": 5.11,
+        "Media & Entertainment": 2.23,
+        "Education": 1.28,
+        "Manufacturing & Industrial": 1.6,
+        "Other industries": 2.23
+      },
+      "Singapore": {
+        "Technology": 38.2,
+        "Finance & Banking": 16.18,
+        "Consulting & Professional Services": 28.59,
+        "Healthcare & Pharma": 1.82,
+        "Logistics & Transportation": 3.41,
+        "Government & Public Sector": 1.95,
+        "E-commerce & Retail": 3.65,
+        "Media & Entertainment": 0.49,
+        "Education": 0.97,
+        "Manufacturing & Industrial": 3.77,
+        "Other industries": 0.97
+      },
+      "United Kingdom": {
+        "Technology": 50.06,
+        "Finance & Banking": 16.36,
+        "Consulting & Professional Services": 9.42,
+        "Healthcare & Pharma": 4.46,
+        "Logistics & Transportation": 4.09,
+        "Government & Public Sector": 0.25,
+        "E-commerce & Retail": 3.22,
+        "Media & Entertainment": 4.83,
+        "Education": 4.34,
+        "Manufacturing & Industrial": 0.74,
+        "Other industries": 2.23
+      },
+      "Canada": {
+        "Technology": 47.93,
+        "Finance & Banking": 16.57,
+        "Consulting & Professional Services": 8.48,
+        "Healthcare & Pharma": 6.71,
+        "Logistics & Transportation": 7.3,
+        "Government & Public Sector": 0.59,
+        "E-commerce & Retail": 2.37,
+        "Media & Entertainment": 5.52,
+        "Education": 0.99,
+        "Manufacturing & Industrial": 0.39,
+        "Other industries": 3.16
+      },
+      "Germany": {
+        "Technology": 44.52,
+        "Finance & Banking": 9.56,
+        "Consulting & Professional Services": 17.72,
+        "Healthcare & Pharma": 3.73,
+        "Logistics & Transportation": 6.53,
+        "Government & Public Sector": 0.7,
+        "E-commerce & Retail": 5.36,
+        "Media & Entertainment": 3.96,
+        "Education": 1.4,
+        "Manufacturing & Industrial": 1.86,
+        "Other industries": 4.66
+      },
+      "Poland": {
+        "Technology": 50.0,
+        "Finance & Banking": 7.62,
+        "Consulting & Professional Services": 14.76,
+        "Healthcare & Pharma": 8.57,
+        "Logistics & Transportation": 6.67,
+        "Government & Public Sector": 0.48,
+        "E-commerce & Retail": 0.95,
+        "Media & Entertainment": 3.81,
+        "Education": 2.38,
+        "Manufacturing & Industrial": 0.0,
+        "Other industries": 4.76
+      },
+      "Mexico": {
+        "Technology": 60.0,
+        "Finance & Banking": 4.32,
+        "Consulting & Professional Services": 8.11,
+        "Healthcare & Pharma": 5.95,
+        "Logistics & Transportation": 12.43,
+        "Government & Public Sector": 0.0,
+        "E-commerce & Retail": 1.62,
+        "Media & Entertainment": 1.08,
+        "Education": 0.54,
+        "Manufacturing & Industrial": 2.7,
+        "Other industries": 3.24
+      }
+    }
+  },
+  "data_completeness": {
+    "stapply": {
+      "n": 23890,
+      "Industry": 82.15,
+      "Country": 69.54,
+      "Work mode": 25.72,
+      "Seniority": 0.0,
+      "Salary": 10.32,
+      "Posted date": 100.0
+    },
+    "himalayas": {
+      "n": 831,
+      "Industry": 90.97,
+      "Country": 99.64,
+      "Work mode": 100.0,
+      "Seniority": 100.0,
+      "Salary": 33.57,
+      "Posted date": 100.0
+    },
+    "arbeitnow": {
+      "n": 163,
+      "Industry": 90.8,
+      "Country": 93.87,
+      "Work mode": 11.66,
+      "Seniority": 0.0,
+      "Salary": 0.0,
+      "Posted date": 100.0
+    },
+    "jobicy": {
+      "n": 33,
+      "Industry": 96.97,
+      "Country": 93.94,
+      "Work mode": 100.0,
+      "Seniority": 84.85,
+      "Salary": 63.64,
+      "Posted date": 100.0
+    },
+    "remoteok": {
+      "n": 2,
+      "Industry": 100.0,
+      "Country": 100.0,
+      "Work mode": 100.0,
+      "Seniority": 0.0,
+      "Salary": 0.0,
+      "Posted date": 100.0
+    }
+  }
+}

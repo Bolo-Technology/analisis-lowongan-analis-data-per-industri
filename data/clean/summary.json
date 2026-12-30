@@ -1,83 +1,247 @@
 {
-  "n_postings": 1029,
-  "n_companies": 728,
-  "n_duplicates": 70,
-  "n_groups": 47,
+  "n_postings": 24919,
+  "n_companies": 9057,
+  "n_duplicates": 3664,
+  "n_unique_for_analysis": 21255,
+  "n_groups": 2001,
   "dedup_threshold": 90,
   "dedup_window_days": 14,
+  "dedup_blocked_by_company": true,
   "dedup_sensitivity": {
     "85": {
-      "pairs": 143,
-      "duplicate_rows": 93,
-      "groups": 59
+      "pairs": 16380,
+      "duplicate_rows": 5081,
+      "groups": 2400
     },
     "90": {
-      "pairs": 109,
-      "duplicate_rows": 70,
-      "groups": 47
+      "pairs": 12856,
+      "duplicate_rows": 3664,
+      "groups": 2001
     },
     "95": {
-      "pairs": 86,
-      "duplicate_rows": 54,
-      "groups": 35
+      "pairs": 10735,
+      "duplicate_rows": 2630,
+      "groups": 1524
     }
   },
-  "unknown_industry_postings": 113,
-  "unknown_industry_share": 0.1098,
+  "unknown_industry_postings": 4356,
+  "unknown_industry_share": 0.1748,
   "industry_source_counts": {
-    "rule": 322,
-    "override": 547,
-    "company_name": 47,
-    "unknown": 113
+    "company_name": 3100,
+    "rule": 14554,
+    "unknown": 4356,
+    "override": 2897,
+    "rule:staffing": 12
   },
   "industry_counts": {
-    "Technology": 298,
-    "Consulting & Professional Services": 151,
-    "Healthcare & Pharma": 123,
-    "Other / Unknown": 113,
-    "Finance & Banking": 107,
-    "Media & Entertainment": 49,
-    "E-commerce & Retail": 46,
-    "Government & Public Sector": 40,
-    "Manufacturing & Industrial": 28,
-    "Logistics & Transportation": 23,
-    "Education": 17,
-    "Energy & Mining": 13,
-    "FMCG & F&B": 13,
-    "Telecommunications": 8
+    "Technology": 10481,
+    "Other / Unknown": 4356,
+    "Finance & Banking": 2314,
+    "Consulting & Professional Services": 2133,
+    "Healthcare & Pharma": 1530,
+    "Logistics & Transportation": 969,
+    "Government & Public Sector": 732,
+    "E-commerce & Retail": 499,
+    "Media & Entertainment": 497,
+    "Manufacturing & Industrial": 463,
+    "Education": 453,
+    "Energy & Mining": 283,
+    "FMCG & F&B": 163,
+    "Telecommunications": 46
+  },
+  "source_counts": {
+    "stapply": 23890,
+    "himalayas": 831,
+    "arbeitnow": 163,
+    "jobicy": 33,
+    "remoteok": 2
+  },
+  "role_counts": {
+    "Data Engineer": 6819,
+    "Business Analyst": 6583,
+    "Data Scientist": 5103,
+    "Data Analyst": 4822,
+    "Analytics Engineer": 934,
+    "Business Intelligence Analyst": 658
   },
   "region_counts": {
-    "North America": 461,
-    "Europe": 301,
-    "Latin America": 79,
-    "South Asia": 53,
-    "Global": 51,
-    "Southeast Asia": 38,
-    "Sub-Saharan Africa": 19,
-    "Middle East": 10,
-    "Unknown": 7,
-    "Oceania": 7,
-    "East Asia": 3
+    "North America": 7253,
+    "Unknown": 6770,
+    "Europe": 4697,
+    "South Asia": 2094,
+    "Southeast Asia": 1456,
+    "Latin America": 937,
+    "Global": 650,
+    "East Asia": 310,
+    "Middle East": 283,
+    "Sub-Saharan Africa": 280,
+    "Oceania": 187,
+    "Asia-Pacific": 2
   },
   "country_counts": {
-    "United States": 408,
-    "Multiple countries": 92,
-    "Germany": 67,
-    "United Kingdom": 62,
-    "India": 46,
-    "Canada": 46,
-    "France": 29,
-    "Philippines": 20,
-    "Brazil": 17,
-    "Portugal": 17,
-    "South Africa": 17,
-    "Mexico": 17,
-    "Poland": 17,
-    "Unknown": 15,
-    "Netherlands": 14
+    "Unknown": 7293,
+    "United States": 6640,
+    "India": 2054,
+    "France": 1196,
+    "Singapore": 985,
+    "United Kingdom": 946,
+    "Canada": 596,
+    "Germany": 574,
+    "Multiple countries": 326,
+    "Poland": 232,
+    "Switzerland": 232,
+    "Netherlands": 223,
+    "Mexico": 209,
+    "Brazil": 200,
+    "Spain": 179
   },
-  "salary_coverage": 0.3508,
-  "date_min": "2026-09-30",
+  "salary_coverage": 0.1129,
+  "date_min": "2026-01-01",
   "date_max": "2026-11-25",
-  "stale_over_30d": 127
+  "stale_over_30d": 13463,
+  "by_source": {
+    "arbeitnow": {
+      "n_postings": 163,
+      "n_companies": 115,
+      "date_min": "2026-11-18",
+      "date_max": "2026-11-25",
+      "unknown_industry_share": 0.092,
+      "industry_counts": {
+        "Technology": 68,
+        "Finance & Banking": 23,
+        "Consulting & Professional Services": 17,
+        "Other / Unknown": 15,
+        "E-commerce & Retail": 15,
+        "Media & Entertainment": 7,
+        "Healthcare & Pharma": 7,
+        "Logistics & Transportation": 5
+      },
+      "role_counts": {
+        "Data Scientist": 49,
+        "Data Engineer": 40,
+        "Business Analyst": 37,
+        "Data Analyst": 22,
+        "Analytics Engineer": 13,
+        "Business Intelligence Analyst": 2
+      }
+    },
+    "himalayas": {
+      "n_postings": 831,
+      "n_companies": 593,
+      "date_min": "2026-09-30",
+      "date_max": "2026-11-24",
+      "unknown_industry_share": 0.0903,
+      "industry_counts": {
+        "Technology": 236,
+        "Consulting & Professional Services": 136,
+        "Healthcare & Pharma": 113,
+        "Finance & Banking": 78,
+        "Other / Unknown": 75,
+        "Media & Entertainment": 40,
+        "Government & Public Sector": 39,
+        "E-commerce & Retail": 30
+      },
+      "role_counts": {
+        "Data Analyst": 290,
+        "Data Scientist": 161,
+        "Business Analyst": 159,
+        "Data Engineer": 112,
+        "Analytics Engineer": 63,
+        "Business Intelligence Analyst": 46
+      }
+    },
+    "jobicy": {
+      "n_postings": 33,
+      "n_companies": 26,
+      "date_min": "2026-11-18",
+      "date_max": "2026-11-24",
+      "unknown_industry_share": 0.0303,
+      "industry_counts": {
+        "Technology": 15,
+        "Finance & Banking": 8,
+        "Healthcare & Pharma": 3,
+        "Manufacturing & Industrial": 2,
+        "E-commerce & Retail": 1,
+        "FMCG & F&B": 1,
+        "Media & Entertainment": 1,
+        "Other / Unknown": 1
+      },
+      "role_counts": {
+        "Data Scientist": 13,
+        "Data Engineer": 12,
+        "Data Analyst": 5,
+        "Analytics Engineer": 3
+      }
+    },
+    "remoteok": {
+      "n_postings": 2,
+      "n_companies": 2,
+      "date_min": "2026-11-21",
+      "date_max": "2026-11-22",
+      "unknown_industry_share": 0.0,
+      "industry_counts": {
+        "Healthcare & Pharma": 1,
+        "E-commerce & Retail": 1
+      },
+      "role_counts": {
+        "Data Engineer": 1,
+        "Data Scientist": 1
+      }
+    },
+    "stapply": {
+      "n_postings": 23890,
+      "n_companies": 8682,
+      "date_min": "2026-01-01",
+      "date_max": "2026-11-23",
+      "unknown_industry_share": 0.1785,
+      "industry_counts": {
+        "Technology": 10162,
+        "Other / Unknown": 4265,
+        "Finance & Banking": 2205,
+        "Consulting & Professional Services": 1979,
+        "Healthcare & Pharma": 1406,
+        "Logistics & Transportation": 952,
+        "Government & Public Sector": 692,
+        "E-commerce & Retail": 452
+      },
+      "role_counts": {
+        "Data Engineer": 6654,
+        "Business Analyst": 6387,
+        "Data Scientist": 4879,
+        "Data Analyst": 4505,
+        "Analytics Engineer": 855,
+        "Business Intelligence Analyst": 610
+      }
+    }
+  },
+  "last_30d": {
+    "cutoff": "2026-10-27",
+    "n_postings": 11456,
+    "unknown_industry_share": 0.1889,
+    "industry_counts": {
+      "Technology": 4429,
+      "Other / Unknown": 2164,
+      "Finance & Banking": 1183,
+      "Consulting & Professional Services": 1059,
+      "Healthcare & Pharma": 758,
+      "Logistics & Transportation": 465,
+      "Government & Public Sector": 308,
+      "Manufacturing & Industrial": 231
+    },
+    "role_counts": {
+      "Business Analyst": 3285,
+      "Data Engineer": 2943,
+      "Data Analyst": 2429,
+      "Data Scientist": 2065,
+      "Analytics Engineer": 437,
+      "Business Intelligence Analyst": 297
+    },
+    "source_counts": {
+      "stapply": 10557,
+      "himalayas": 701,
+      "arbeitnow": 163,
+      "jobicy": 33,
+      "remoteok": 2
+    }
+  }
 }

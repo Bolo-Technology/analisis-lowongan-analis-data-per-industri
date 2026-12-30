@@ -1,5 +1,11 @@
 # Rencana Implementasi — Analisis Lowongan Data Analyst per Industri
 
+> **Dokumen perencanaan historis.** Rencana 7 hari ini dipertahankan sebagai jejak
+> proses. Delivery final (2026-12-30) memakai **Streamlit + Plotly**
+> (`dashboard/app.py`) dan dataset bersih non-manual 24.919 posting; lihat
+> [`README.md`](README.md) dan [`PROGRESS.md`](PROGRESS.md) Sesi 7 untuk status
+> akhir. Rencana Power BI di dokumen ini sudah dibatalkan (D-033).
+>
 > Dokumen turunan dari `PRD.md`. PRD tetap menjadi sumber kebenaran tunggal untuk
 > definisi pertanyaan, aturan kualitas data, dan larangan. Dokumen ini mengatur
 > **urutan eksekusi, milestone, dan keputusan yang sudah disetujui pemilik**.

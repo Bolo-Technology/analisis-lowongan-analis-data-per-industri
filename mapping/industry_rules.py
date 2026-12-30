@@ -152,7 +152,7 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "technolog", "software", "systems", "labs", "cloud",
             "cyber", "saas", "informatic", "computing", "data", "tech",
-            "analytic", "insight",
+            "analytic", "insight", "informatique", "tecnologia", "oprogramowanie",
         ),
         lead=(
             "software company", "technology company", "tech company",
@@ -164,6 +164,10 @@ RULES: tuple[IndustryRule, ...] = (
             "it service", "product engineering", "custom software",
             "digital agency", "ai infrastructure", "gpu", "ai-powered",
             "ai platform", "technology platform", "software platform",
+            "editeur de logiciels", "entreprise informatique",
+            "societe de logiciels", "desenvolvimento de software",
+            "softwarebedrijf", "produzione di software",
+            "tworzenie oprogramowania",
         ),
         body=(
             "our platform", "our software", "our app", "saas", "api",
@@ -177,6 +181,9 @@ RULES: tuple[IndustryRule, ...] = (
             "bank", "financ", "capital", "invest", "insur", "credit",
             "fund", "asset", "wealth", "trading", "ledger", "tax", "audit",
             "pay", "fintech", "neobank", "equity", "securit", "broker",
+            "banque", "assurance", "mutuelle", "banco", "seguros",
+            "verzekering", "banca", "assicurazione", "krediet",
+            "ubezpieczeni",
         ),
         lead=(
             "bank", "banking", "financial services", "financial institution",
@@ -189,6 +196,11 @@ RULES: tuple[IndustryRule, ...] = (
             "market intelligence", "stablecoin", "digital asset", "crypto",
             "banco", "banca", "sparkasse", "volksbank", "versicherung",
             "finanz", "kyc", "aml", "credit risk",
+            "banque", "bancaire", "assurance", "mutuelle", "investissement",
+            "comptabilite", "fiscalite", "bourse", "seguros", "credito",
+            "investimento", "contabilidade", "financeiro", "financiering",
+            "belegging", "boekhouding", "assicurazione", "finanza",
+            "contabilita", "kredyt", "ubezpieczenie",
         ),
         body=(
             "banking", "financial services", "insurance", "payments",
@@ -202,7 +214,9 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "health", "medical", "pharma", "biotech", "bio", "therapeutic",
             "clinic", "hospital", "dental", "genomic", "diagnos", "veterinar",
-            "life science", "care",
+            "life science", "care", "sante", "hopital", "clinique",
+            "pharmaceutique", "saude", "clinica", "farmaceutica",
+            "ziekenhuis", "gezondheid", "ospedale", "szpital",
         ),
         lead=(
             "healthcare", "health care", "hospital", "clinic", "patient",
@@ -213,6 +227,10 @@ RULES: tuple[IndustryRule, ...] = (
             "payer", "provider", "klinik", "krankenhaus", "gesundheit",
             "salud", "hospital", "medical device", "nhs", "oncology",
             "genomic", "women's health", "womenas health",
+            "sante", "soins de sante", "hopital", "clinique",
+            "pharmaceutique", "laboratoire", "saude", "atendimento",
+            "farmaceutica", "gezondheidszorg", "kliniek", "farmacie",
+            "salute", "casa di cura", "zdrowie", "opieka zdrowotna",
         ),
         body=(
             "patients", "clinical", "healthcare", "pharmaceutical",
@@ -225,7 +243,8 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "retail", "shop", "store", "market", "commerce", "fashion",
             "apparel", "beauty", "furniture", "grocery", "marketplace",
-            "brand",
+            "brand", "magasin", "boutique", "varejo", "loja", "winkel",
+            "negozio", "sklep",
         ),
         lead=(
             "retailer", "retail", "e-commerce", "ecommerce", "marketplace",
@@ -234,6 +253,11 @@ RULES: tuple[IndustryRule, ...] = (
             "d2c", "brick and mortar", "point of sale", "checkout",
             "online retailer", "e-tailer", "omnichannel", "omni-channel",
             "refurbished", "store", "shop", "seller",
+            "commerce de detail", "magasin", "boutique", "pret-a-porter",
+            "cosmetique", "varejo", "varejista", "loja",
+            "comercio varejista", "detailhandel", "winkel",
+            "commercio al dettaglio", "negozio", "handel detaliczny",
+            "sklep",
         ),
         body=(
             "retail", "e-commerce", "ecommerce", "marketplace", "shoppers",
@@ -245,12 +269,18 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "food", "beverage", "kitchen", "coffee", "restaurant", "brew",
             "nutrition", "snack", "farm", "fmcg", "consumer goods",
+            "alimentaire", "agroalimentaire", "alimentos", "bebidas",
+            "voedingsmiddelen", "alimentare", "spozywcz",
         ),
         lead=(
             "food and beverage", "food & beverage", "restaurant", "coffee",
             "beverage", "fmcg", "consumer packaged goods", "meal",
             "kitchen", "nutrition", "food delivery", "grocery delivery",
             "food production", "brewery", "dairy", "agriculture",
+            "agroalimentaire", "industrie alimentaire", "boisson",
+            "restauration", "alimentos e bebidas", "restaurante",
+            "nutricao", "voedingsmiddelen", "dranken", "ristorazione",
+            "zywnosc", "napoje",
         ),
         body=(
             "food", "beverage", "restaurant", "coffee", "nutrition",
@@ -260,12 +290,16 @@ RULES: tuple[IndustryRule, ...] = (
     IndustryRule(
         industry="Telecommunications",
         name=("telecom", "wireless", "broadband", "fiber", "mobile network",
-              "network", "connect"),
+              "network", "connect", "telecomunicacoes", "telecommunicatie",
+              "telecomunicazioni", "telekomunikac"),
         lead=(
             "telecommunications", "telecom", "mobile network", "broadband",
             "wireless", "5g", "fiber", "internet service provider", "isp",
             "network operator", "carrier", "mobile operator",
-            "festnetz", "mobilfunk",
+            "festnetz", "mobilfunk", "operateur telecom", "reseau mobile",
+            "fournisseur d'acces", "operadora de telecomunicacoes",
+            "rede movel", "netwerkoperator", "operatore telefonico",
+            "rete mobile", "operator telekomunikacyjny", "siec komorkowa",
         ),
         body=("telecom", "broadband", "wireless", "mobile network", "5g",
               "subscriber", "roaming"),
@@ -275,7 +309,8 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "consult", "advisory", "staffing", "recruit", "talent",
             "appointments", "outsourc", "partners",
-            "beratung", "unternehmensberat",
+            "beratung", "unternehmensberat", "conseil", "consultoria",
+            "advies", "consulenza", "doradztwo",
         ),
         lead=(
             "consulting", "consultancy", "advisory", "professional services",
@@ -287,6 +322,10 @@ RULES: tuple[IndustryRule, ...] = (
             "business consulting", "unternehmensberatung", "beratung",
             "personalberatung", "consultoría", "bpo", "staff augmentation",
             "body shop", "professional services firm",
+            "cabinet de conseil", "conseil en management",
+            "societe de conseil", "expertise comptable",
+            "consultoria empresarial", "assessoria", "adviesbureau",
+            "societa di consulenza", "firma konsultingowa",
         ),
         body=(
             "consulting", "consultancy", "advisory", "staffing",
@@ -299,7 +338,8 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "manufactur", "industrial", "motor", "auto", "aerospace", "steel",
             "chemical", "machine", "semiconductor", "defense", "defence",
-            "engineering", "fertig", "technik",
+            "engineering", "fertig", "technik", "industrie", "usine",
+            "fabrica", "fabriek", "fabbrica", "przemysl", "produkcj",
         ),
         lead=(
             "manufacturing", "manufacturer", "factory", "industrial",
@@ -308,6 +348,11 @@ RULES: tuple[IndustryRule, ...] = (
             "production plant", "plant", "assembly", "oem", "tier 1",
             "fertigung", "produktion", "werk", "polymer", "ingredient",
             "industrial automation", "contract manufacturer",
+            "industrie manufacturiere", "usine", "fabrication",
+            "construction automobile", "aeronautique", "mecanique",
+            "fabricacao", "automotivo", "metalurgia", "machinebouw",
+            "productiebedrijf", "produzione industriale", "meccanica",
+            "produkcja", "fabryka", "motoryzacja",
         ),
         body=(
             "manufacturing", "factory", "industrial", "automotive",
@@ -319,12 +364,18 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "logistic", "transport", "shipping", "freight", "delivery",
             "fleet", "cargo", "express", "supply chain", "spedition",
+            "logistique", "logistica", "logistiek", "spedycja",
         ),
         lead=(
             "logistics", "supply chain", "freight", "shipping", "delivery",
             "last mile", "warehouse", "fleet", "transportation", "courier",
             "fulfilment", "fulfillment", "3pl", "trucking", "rail",
             "airline", "aviation", "port", "spedition", "logística",
+            "logistique", "fret", "livraison",
+            "chaine d'approvisionnement", "entrepot", "transporte",
+            "entrega", "frete", "armazem", "logistiek", "levering",
+            "magazijn", "vracht", "trasporto", "consegna", "magazzino",
+            "logistyka", "dostawa", "magazyn",
         ),
         body=(
             "logistics", "supply chain", "freight", "shipping", "warehouse",
@@ -334,11 +385,17 @@ RULES: tuple[IndustryRule, ...] = (
     IndustryRule(
         industry="Education",
         name=("education", "university", "school", "academy", "learning",
-              "edtech", "bildung", "universit"),
+              "edtech", "bildung", "universit", "universite", "ecole",
+              "ensino", "universidade", "onderwijs", "universita",
+              "szkola"),
         lead=(
             "education", "university", "school", "students", "learning platform",
             "edtech", "curriculum", "academy", "e-learning", "higher education",
             "student", "campus", "faculty", "k-12", "mooc", "universität",
+            "enseignement", "universite", "ecole",
+            "formation professionnelle", "ensino", "educacao", "onderwijs",
+            "universiteit", "hogeschool", "istruzione", "formazione",
+            "edukacja", "uczelnia",
         ),
         body=("education", "students", "curriculum", "university", "school",
               "learner"),
@@ -348,6 +405,8 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "government", "ministry", "municipal", "council", "federal",
             "public sector", "defense", "defence", "behörd", "verwaltung",
+            "gouvernement", "prefeitura", "gemeente", "overheid", "comune",
+            "gmina",
         ),
         lead=(
             "government", "public sector", "federal agency", "municipal",
@@ -356,6 +415,10 @@ RULES: tuple[IndustryRule, ...] = (
             "city of", "county", "state of", "department of",
             "bundesagentur", "behörde", "security clearance",
             "public trust", "federal government", "local government",
+            "gouvernement", "secteur public", "administration publique",
+            "fonction publique", "mairie", "governo", "setor publico",
+            "administracao publica", "rijksoverheid",
+            "amministrazione pubblica", "administracja publiczna", "rzad",
         ),
         body=(
             "government", "public sector", "federal", "municipal",
@@ -367,7 +430,8 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "energy", "oil", "gas", "mining", "solar", "wind", "power",
             "utility", "petroleum", "nuclear", "battery", "metals",
-            "energie", "bergbau",
+            "energie", "bergbau", "electricite", "petrole", "petroleo",
+            "mijnbouw", "gornictwo",
         ),
         lead=(
             "energy", "oil and gas", "oil & gas", "mining", "renewable",
@@ -377,6 +441,11 @@ RULES: tuple[IndustryRule, ...] = (
             "energiewende", "carbon market", "carbon credit", "emissions",
             "climate tech", "renewable energy", "solar farm", "wind energy",
             "agriculture", "soil", "grid operator",
+            "petrole", "electricite", "energies renouvelables", "mines",
+            "petroleo", "mineracao", "energia eletrica", "renovavel",
+            "mijnbouw", "elektriciteit", "duurzame energie", "petrolio",
+            "energia elettrica", "rinnovabile", "gornictwo",
+            "energia odnawialna", "elektrownia",
         ),
         body=(
             "energy", "oil and gas", "mining", "renewable", "solar",
@@ -388,7 +457,8 @@ RULES: tuple[IndustryRule, ...] = (
         name=(
             "media", "entertainment", "film", "music", "game",
             "gaming", "publish", "news", "sport", "stream", "broadcast",
-            "advertis", "medien",
+            "advertis", "medien", "medias", "divertissement",
+            "entretenimento", "uitgeverij", "intrattenimento", "rozrywka",
         ),
         lead=(
             "media company", "entertainment", "streaming", "film", "music",
@@ -397,6 +467,9 @@ RULES: tuple[IndustryRule, ...] = (
             "advertisement", "advertising", "creative agency", "hollywood",
             "movie", "series", "audience", "igaming", "betting", "casino",
             "publisher", "creator", "influencer", "news", "magazine",
+            "medias", "divertissement", "cinema", "musique", "jeu video",
+            "presse", "midia", "entretenimento", "musica", "publicacao",
+            "omroep", "muziek", "casa editrice", "muzyka", "wydawnictwo",
         ),
         body=(
             "entertainment", "streaming", "gaming", "film", "music",
@@ -420,6 +493,11 @@ def normalize_text(value: str | None) -> str:
 def _count(term: str, text: str) -> int:
     if not term or not text:
         return 0
+    # Terms may be written with accents (e.g. "logística", "behörd") while the
+    # text is accent-stripped by normalize_text. Fold the term the same way so
+    # those entries actually match.
+    if not term.isascii():
+        term = unicodedata.normalize("NFKD", term).encode("ascii", "ignore").decode("ascii")
     if " " in term:
         return text.count(term)
     pattern = rf"\b{re.escape(term)}(?:{_SUFFIX})?\b"

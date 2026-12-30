@@ -65,7 +65,7 @@ def parse_datetime(value: Any) -> datetime | None:
 
 
 def discover_files(source: str | None = None) -> list[Path]:
-    files = sorted(INTERIM_DIR.glob("*/*/postings_*.jsonl"))
+    files = sorted(INTERIM_DIR.glob("**/postings_*.jsonl"))
     if source:
         files = [p for p in files if p.parts[-3] == source]
     return files

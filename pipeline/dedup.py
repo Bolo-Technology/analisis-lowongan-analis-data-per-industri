@@ -19,6 +19,7 @@ Strategi:
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -90,6 +91,26 @@ def _company_key(record: dict) -> str:
     return str(record.get("company_key") or record.get("company_name_normalized") or "").lower().strip()
 
 
+LEGAL_SUFFIXES = {
+    "inc", "incorporated", "llc", "ltd", "limited", "corp", "corporation",
+    "co", "company", "gmbh", "sa", "sas", "sarl", "bv", "nv", "plc", "ag",
+    "spa", "srl", "pty", "pvt", "private", "group", "holdings", "international",
+}
+
+
+def _company_block_key(record: dict) -> str:
+    """Company key prefix used only for blocking.
+
+    An 8-character prefix catches variants such as "Artefact" vs
+    "Artefactjobs" and "People Profilers" vs "People Profilers Vietnam"
+    without comparing every pair in the dataset.
+    """
+    key = _company_key(record)
+    tokens = [token for token in key.split() if token not in LEGAL_SUFFIXES]
+    key = " ".join(tokens) or key
+    return key[:8]
+
+
 def _date(record: dict) -> date | None:
     value = record.get("posted_date_parsed") or record.get("posted_date")
     if isinstance(value, date):
@@ -129,8 +150,15 @@ def find_duplicates(
     records: list[dict],
     threshold: int = DEFAULT_THRESHOLD,
     window_days: int = WINDOW_DAYS,
+    block_by_company: bool = False,
 ) -> DedupResult:
-    """Kembalikan pasangan, grup, dan penanda duplikat."""
+    """Kembalikan pasangan, grup, dan penanda duplikat.
+
+    `block_by_company=True` hanya membandingkan pasangan fuzzy di dalam blok
+    perusahaan yang sama (setelah suffix legal dibuang). Ini menjaga biaya
+    O(n^2) tetap terkendali untuk snapshot besar; duplikat lintas nama
+    perusahaan yang sangat berbeda tidak akan tertangkap.
+    """
     ids = [str(r["record_id"]) for r in records]
     companies = [_company_key(r) for r in records]
     titles = [_title_key(r) for r in records]
@@ -149,7 +177,12 @@ def find_duplicates(
         if len(members) < 2:
             continue
         for other in members[1:]:
-            gap = abs((dates[index_of[members[0]]] - dates[index_of[other]]).days)
+            d1 = dates[index_of[members[0]]]
+            d2 = dates[index_of[other]]
+            if d1 is None or d2 is None:
+                gap = 0
+            else:
+                gap = abs((d1 - d2).days)
             if gap > window_days:
                 continue
             result.pairs.append(
@@ -160,31 +193,56 @@ def find_duplicates(
 
     # --- fuzzy -------------------------------------------------------------
     if len(ids) > 1:
-        company_matrix = process.cdist(
-            companies, companies, scorer=fuzz.token_sort_ratio, workers=-1
-        )
-        title_matrix = process.cdist(
-            titles, titles, scorer=fuzz.token_sort_ratio, workers=-1
-        )
-        for i in range(len(ids)):
-            for j in range(i + 1, len(ids)):
-                if dates[i] and dates[j] and abs((dates[i] - dates[j]).days) > window_days:
+        def consider(i: int, j: int, company_score: float, title_score: float) -> None:
+            if dates[i] and dates[j] and abs((dates[i] - dates[j]).days) > window_days:
+                return
+            if _in_conflict(records[i], records[j]):
+                result.guarded += 1
+                return
+            score = COMPANY_WEIGHT * company_score + TITLE_WEIGHT * title_score
+            if score < threshold:
+                return
+            if frozenset((ids[i], ids[j])) in exact_pairs:
+                return
+            day_gap = abs((dates[i] - dates[j]).days) if dates[i] and dates[j] else 0
+            result.pairs.append(
+                DedupPair(ids[i], ids[j], round(score, 1), company_score, title_score, day_gap, "fuzzy")
+            )
+            uf.union(ids[i], ids[j])
+
+        if block_by_company:
+            blocks: dict[str, list[int]] = defaultdict(list)
+            for i, record in enumerate(records):
+                blocks[_company_block_key(record)].append(i)
+            for indices in blocks.values():
+                if len(indices) < 2:
                     continue
-                if _in_conflict(records[i], records[j]):
-                    result.guarded += 1
-                    continue
-                company_score = float(company_matrix[i, j])
-                title_score = float(title_matrix[i, j])
-                score = COMPANY_WEIGHT * company_score + TITLE_WEIGHT * title_score
-                if score < threshold:
-                    continue
-                if frozenset((ids[i], ids[j])) in exact_pairs:
-                    continue
-                day_gap = abs((dates[i] - dates[j]).days) if dates[i] and dates[j] else 0
-                result.pairs.append(
-                    DedupPair(ids[i], ids[j], round(score, 1), company_score, title_score, day_gap, "fuzzy")
+                block_companies = [companies[i] for i in indices]
+                block_titles = [titles[i] for i in indices]
+                company_matrix = process.cdist(
+                    block_companies, block_companies, scorer=fuzz.token_sort_ratio, workers=-1
                 )
-                uf.union(ids[i], ids[j])
+                title_matrix = process.cdist(
+                    block_titles, block_titles, scorer=fuzz.token_sort_ratio, workers=-1
+                )
+                for a in range(len(indices)):
+                    for b in range(a + 1, len(indices)):
+                        consider(
+                            indices[a],
+                            indices[b],
+                            float(company_matrix[a, b]),
+                            float(title_matrix[a, b]),
+                        )
+        else:
+            company_matrix = process.cdist(
+                companies, companies, scorer=fuzz.token_sort_ratio, workers=-1
+            )
+            title_matrix = process.cdist(
+                titles, titles, scorer=fuzz.token_sort_ratio, workers=-1
+            )
+            for i in range(len(ids)):
+                for j in range(i + 1, len(ids)):
+                    consider(i, j, float(company_matrix[i, j]), float(title_matrix[i, j]))
 
     # --- grup & perwakilan -------------------------------------------------
     grouped: dict[str, list[str]] = {}
@@ -217,11 +275,17 @@ def sensitivity(
     records: list[dict],
     thresholds: tuple[int, ...] = (85, 90, 95),
     window_days: int = WINDOW_DAYS,
+    block_by_company: bool = False,
 ) -> dict[int, dict[str, int]]:
     """Hitung jumlah duplikat pada beberapa ambang (T3.3)."""
     output: dict[int, dict[str, int]] = {}
     for threshold in thresholds:
-        res = find_duplicates(records, threshold=threshold, window_days=window_days)
+        res = find_duplicates(
+            records,
+            threshold=threshold,
+            window_days=window_days,
+            block_by_company=block_by_company,
+        )
         output[threshold] = {
             "pairs": len(res.pairs),
             "duplicate_rows": res.duplicate_count,

@@ -2,7 +2,13 @@
 
 > Setiap keputusan ireversibel atau yang memengaruhi angka utama dicatat di sini
 > **sebelum** dieksekusi (PRD §10.4). Pemilik proyek menyetujui ringkasan rencana
-> pada 2026-11-25.
+> pada 2026-11-25. Keputusan delivery final (D-033–D-035) ditambahkan pada
+> 2026-12-30.
+>
+> **Catatan historis:** angka pada D-001–D-032 mencerminkan snapshot saat
+> keputusan dibuat. Data manual (150 baris) kemudian dihapus dari dataset bersih
+> final (D-034); angka final ada di `README.md`, `data/clean/summary.json`, dan
+> dashboard.
 
 | ID | Tanggal | Keputusan | Alasan | Dampak / Catatan |
 |----|---------|-----------|--------|------------------|
@@ -28,6 +34,19 @@
 | D-020 | 2026-11-25 | Dedup lintas portal tahap awal: **persis** pada company + title ternormalisasi | Konservatif; fuzzy matching belum divalidasi | 7 grup lintas portal; ini **batas bawah** duplikasi; fuzzy menyusul (D-004) |
 | D-021 | 2026-11-25 | Periode gaji dinormalisasi (`annual`/`yearly` → `yearly`, dst.) dan hanya diisi bila ada nilai gaji | Label portal tidak konsisten (annual vs yearly; period terisi meski gaji kosong) | 288 `yearly`, 12 `monthly`; 729 tanpa gaji |
 | D-022 | 2026-11-25 | **Gate G2 PASS** — lanjut Hari 3, **Plan B tidak diaktifkan** | 1.029 lowongan unik (target 800; stretch 1.000) | 317 Data Analyst; bias portal wajib dilaporkan (D-002) |
+| D-023 | 2026-11-25 | Pemetaan industri **4 lapis**: override manual → aturan nama → skor kata kunci (lead 800 char bobot 2, body bobot 1) → `Other / Unknown`; ambang skor 3,0 dan margin 0,25 | Konservatif: lebih baik `Unknown` daripada salah industri | `Unknown` 11,0% (Gate 3 <15% PASS); precision 84% (lapisan aturan 72%) |
+| D-024 | 2026-11-25 | Industri ditetapkan **per perusahaan** (skor dijumlahkan lintas posting), bukan per posting | `dim_company.industry_id` tunggal; mencegah satu perusahaan muncul di dua industri | 728 perusahaan; 355 entri override manual |
+| D-025 | 2026-11-25 | Dedup final: kunci eksak **company + title**, fuzzy 90, jendela ±14 hari, plus guard level/req-id | Validasi 50 pasangan memberi precision 96% | 70 baris ditandai duplikat (tidak dihapus); sensitivity 85/90/95 dicatat |
+| D-026 | 2026-11-25 | Lokasi diparse dengan **kamus deterministik** (164 negara, 90 kota) + aturan multi-negara | Data lokasi sangat heterogen; kamus dapat diaudit dan diuji | `Unknown` 0,7%; 92 baris multi-negara |
+| D-027 | 2026-11-25 | **Gate G3 PASS** — lanjut Hari 4 | `Unknown` 11,0% (<15%) dan precision dedup 0,96 (≥0,90) | O-005 ditutup; O-008 tetap: laporkan semua vs 14 hari terakhir |
+| D-028 | 2026-11-26 | **Stapply (`stapply/job-postings`, CC0) dipakai** untuk ekspansi 2026 | API live hanya Okt–Nov; Jobicy HF mulai 20 Agu; Stapply menyediakan lowongan employer-direct Jan–Nov tanpa melanggar ToS | Snapshot 2026-11-23; 25.778 baris data-role; bias survivorship wajib dilaporkan |
+| D-029 | 2026-11-26 | Dedup fuzzy untuk snapshot besar memakai **blok prefix perusahaan 8 karakter** | O(n²) pada 25 ribu baris tidak layak; prefix menangkap varian nama seperti Artefact/Artefactjobs | Diuji pada 1.029 baris: 70/70 duplikat sama dengan mode penuh; 3 pasangan lintas nama tetap tertangkap |
+| D-030 | 2026-11-26 | Distribusi bulanan Stapply **bukan** tren hiring | Snapshot hanya berisi lowongan yang masih terbuka; bulan lama under-represented | Dashboard wajib memberi label "still open on 2026-11-23"; tren memakai sampel multi-portal atau subset 30 hari |
+| D-031 | 2026-11-29 | Ekspansi Stapply menaikkan `Unknown` industri ke **17,64%** (>15%, <25%) dan taksonomi 14 kategori **tetap dipertahankan** | Menyusutkan taksonomi hanya untuk mengejar gate akan mengorbankan granularitas; deviasi lebih jujur dilaporkan daripada menutupi | Gate 3 tidak lagi PASS ketat; 4.421/25.069 `Other / Unknown` **pada snapshot saat itu**; angka final setelah data manual dihapus: 4.356/24.919 = **17,48%** (D-034) |
+| D-032 | 2026-11-29 | **Override manual 17 perusahaan** untuk sampel manual (LinkedIn/Indeed/JobStreet) | Banyak perusahaan manual dapat diidentifikasi dari nama; override dapat diaudit dan lebih jujur daripada membuang 50 baris `Unknown` agar terlihat >50% | **Historis:** manual identified 67→85/150 (44,7%→56,7%); 20 baris berubah global; `Unknown` overall 17,72%→17,64%; 64 unit test lolos. Data manual kemudian dihapus (D-034) |
+| D-033 | 2026-12-30 | Dashboard publik final memakai **Streamlit + Plotly** yang membaca `data/clean/postings.parquet` langsung, **bukan Power BI** | Permintaan pemilik; lebih mudah dipahami recruiter, bisa dijalankan lokal dan dideploy gratis di Streamlit Community Cloud tanpa MySQL | Menggantikan rencana Power BI; `.pbix`, `powerbi_export/`, dan `scripts/export_powerbi.py` dihapus; implementasi di `dashboard/app.py` + `dashboard/data.py`; 13 unit test dashboard ditambahkan |
+| D-034 | 2026-12-30 | **Seluruh data manual dihapus dari dataset bersih final** (150 baris LinkedIn/Indeed/JobStreet) dan pipeline dijalankan ulang | Dataset final hanya berisi sumber publik non-manual; sampel manual kecil dan non-acak tidak boleh tercampur dalam ranking | Angka final: 24.919 postings, 9.057 companies, 21.255 unique, 3.664 duplicate flags, 4.822 Data Analyst, `Other / Unknown` 4.356 (17,48%), 5 sumber. Dokumentasi manual (D-032, CL-014, CL-015, `data_sourcing.md` §10) dipertahankan sebagai sejarah |
+| D-035 | 2026-12-30 | **Pembersihan repo final untuk delivery**: hapus artefak usang, sinkronkan angka di seluruh dokumen, tambah lisensi MIT dan preview dashboard | Repo siap ditinjau recruiter/hiring manager serta konsisten dengan README | Dihapus: `dashboard1.pbix`, `powerbi_export/`, `scripts/export_powerbi.py`, `scripts/import_manual.py`, `add_overrides.py`, `test scrap manual linkedin.txt`, `eda_report.json`, `eda_comparison.json`, `summary_before_*.json`; README, EDA v3, cleaning log, PROGRESS disegarkan; 77 tes lolos (64 lama + 13 dashboard); commit lokal dibuat, push menunggu remote GitHub pemilik |
 
 ---
 
@@ -37,15 +56,9 @@
 |----|-----------|--------------------|--------|
 | O-001 | Portal Indonesia mana yang ToS-nya disetujui? | Hari 2 pagi | **Selesai** — tidak ada; D-016 |
 | O-002 | Apakah `git` dipasang dan repo diinisialisasi? | Hari 2 | **Selesai** — Git 2.56.1 + repo lokal |
-| O-003 | G5 (gaji) layak dianalisis? | Hari 5 | Terbuka — cakupan 29,2%, 9 mata uang |
-| O-004 | ML dikerjakan? | Hari 7 | Terbuka (D-006) |
-| O-005 | Berapa cakupan pemetaan industri yang dapat diterima? | Hari 3 | **Selesai** — `Unknown` 11,0% (D-023/D-027) |
-| O-006 | Apakah Business Analyst masuk analisis utama atau tetap pembanding? | Hari 3 | Terbuka — saat ini pembanding |
-| O-007 | Sumber kurs & tanggal kurs untuk `salary_usd_est`? | Hari 5 | Terbuka |
-| O-008 | Bagaimana menangani 12,3% lowongan >30 hari? | Hari 3 | **Keputusan sementara** — pertahankan + laporkan subset 14 hari (CL-008); final di Hari 4 |
-
-| D-023 | 2026-11-25 | Pemetaan industri **4 lapis**: override manual → aturan nama → skor kata kunci (lead 800 char bobot 2, body bobot 1) → `Other / Unknown`; ambang skor 3,0 dan margin 0,25 | Konservatif: lebih baik `Unknown` daripada salah industri | `Unknown` 11,0% (Gate 3 <15% PASS); precision 84% (lapisan aturan 72%) |
-| D-024 | 2026-11-25 | Industri ditetapkan **per perusahaan** (skor dijumlahkan lintas posting), bukan per posting | `dim_company.industry_id` tunggal; mencegah satu perusahaan muncul di dua industri | 728 perusahaan; 355 entri override manual |
-| D-025 | 2026-11-25 | Dedup final: kunci eksak **company + title**, fuzzy 90, jendela ±14 hari, plus guard level/req-id | Validasi 50 pasangan memberi precision 96% | 70 baris ditandai duplikat (tidak dihapus); sensitivity 85/90/95 dicatat |
-| D-026 | 2026-11-25 | Lokasi diparse dengan **kamus deterministik** (164 negara, 90 kota) + aturan multi-negara | Data lokasi sangat heterogen; kamus dapat diaudit dan diuji | `Unknown` 0,7%; 92 baris multi-negara |
-| D-027 | 2026-11-25 | **Gate G3 PASS** — lanjut Hari 4 | `Unknown` 11,0% (<15%) dan precision dedup 0,96 (≥0,90) | O-005 ditutup; O-008 tetap: laporkan semua vs 14 hari terakhir |
+| O-003 | G5 (gaji) layak dianalisis? | Hari 5 | **Ditutup** — tidak; cakupan 11,29% dan mata uang beragam, gaji hanya dipakai sebagai cek kualitas data |
+| O-004 | ML dikerjakan? | Hari 7 | **Ditutup** — tidak dikerjakan (D-006) |
+| O-005 | Berapa cakupan pemetaan industri yang dapat diterima? | Hari 3 | **Selesai** — `Unknown` 11,0% (D-023/D-027), lalu 17,48% pada snapshot final (D-031/D-034) |
+| O-006 | Apakah Business Analyst masuk analisis utama atau tetap pembanding? | Hari 3 | **Ditutup** — tetap role family pembanding; fokus utama Data Analyst |
+| O-007 | Sumber kurs & tanggal kurs untuk `salary_usd_est`? | Hari 5 | **Ditutup** — tidak dipakai karena analisis gaji dikecualikan |
+| O-008 | Bagaimana menangani 12,3% lowongan >30 hari? | Hari 3 | **Ditutup** — baris dipertahankan dan dilaporkan; duplikat ditandai, bukan dihapus |

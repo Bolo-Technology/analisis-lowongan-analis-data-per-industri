@@ -3,8 +3,13 @@
 > Setiap keputusan pembersihan dicatat: masalah, jumlah baris terdampak,
 > keputusan, alasan. Format mengikuti PRD §4.1.
 >
-> Status: **Tahap 2 selesai** — profiling 1.029 lowongan unik (2026-11-25);
-> pemetaan industri dan dedup fuzzy dikerjakan Hari 3.
+> Status: **Snapshot final 2026-12-30** — 24.919 posting, 9.057 perusahaan,
+> 21.255 unik (3.664 duplikat ditandai), `Other / Unknown` 4.356 (17,48%),
+> 5 sumber non-manual. Data manual sudah dihapus dari dataset bersih (CL-016).
+>
+> **Catatan historis:** CL-001–CL-015 mendokumentasikan tahap sebelumnya,
+> termasuk eksperimen data manual (CL-014, CL-015) yang kemudian dihapus.
+> Angka final dan cara reproduksinya ada di CL-016 dan CL-017.
 
 ---
 
@@ -181,3 +186,108 @@
   (728 baris), `dedup_pairs.csv` (109 pasangan), `summary.json`.
 - **Isi:** kolom turunan industri, lokasi, dedup, gaji, dan peran.
 - **Status:** selesai; dashboard Hari 6 membaca Parquet ini (bukan MySQL).
+
+---
+
+## CL-014 — Normalisasi capture manual (LinkedIn, Indeed, JobStreet) — *historis*
+
+> Data manual yang dijelaskan di sini sudah dihapus dari dataset bersih final
+> (CL-016). Entri ini dipertahankan sebagai jejak keputusan.
+
+- **Masalah:** tiga CSV manual memakai encoding/delimiter tidak seragam
+  (`cp1252`, `;`), `posted_date` hanya bulan-tahun (`November 2026`), dan
+  JobStreet tidak menyediakan URL/lowongan ID yang dapat disalin.
+- **Tindakan:**
+  - semua file dikonversi ke UTF-8, delimiter koma, 16 kolom template;
+  - `posted_date` bulan-tahun → **tanggal 1 bulan tersebut** (`2026-11-01`);
+    ini representasi bulan, bukan tanggal terbit presisi;
+  - `source_job_id` kosong → hash SHA-1 deterministik dari
+    `title|company|collected_at` (16 karakter);
+  - URL kosong → placeholder internal `manual:<source>:<source_job_id>`;
+    tidak ada URL eksternal yang dikarang;
+  - `collected_at` `dd/mm/yyyy HH:MM` → ISO 8601 WIB (`+07:00`);
+  - PII di deskripsi tetap diredaksi oleh `scripts/import_manual.py`.
+- **Hasil:** **150 baris** — LinkedIn 50, Indeed 25, JobStreet 75; 0 baris
+  dibuang. Rentang `posted_date`: 2026-06-01 … 2026-11-01.
+- **Alasan:** PRD melarang penghapusan baris dan tanggal presisi palsu;
+  capture manual tetap dipertahankan sebagai sampel triangulasi.
+- **Catatan:** data manual **tidak boleh** dipakai untuk tren harian; granularitas
+  tanggal hanya bulan.
+
+---
+
+## CL-015 — Override industri untuk sampel manual — *historis*
+
+> Data manual yang dijelaskan di sini sudah dihapus dari dataset bersih final
+> (CL-016). Entri ini dipertahankan sebagai jejak keputusan.
+
+- **Masalah:** setelah integrasi, hanya **67/150 (44,7%)** baris manual yang
+  teridentifikasi industrinya; 83 baris `Other / Unknown`.
+- **Keputusan:** **D-032** — tambahkan 17 override perusahaan yang identitas
+  industrinya jelas (mis. Shopee, BINUS Group, Blue Bird Group, AlloFresh,
+  Vidio.com, Novo Nordisk, Sido Muncul, Macquarie Group, Metrodata, Protelindo).
+  Tidak ada baris yang dihapus dan tidak ada pemilihan berdasarkan hasil.
+- **Hasil:** manual identified **85/150 = 56,7%**; sisa 65 `Other / Unknown`.
+  Per sumber: LinkedIn 36/50 (72,0%), Indeed 17/25 (68,0%), JobStreet 32/75
+  (42,7%).
+- **Dampak global:** 20 baris berubah (18 manual + 2 non-manual); `Unknown`
+  keseluruhan 4.441 → **4.421/25.069 = 17,64%**.
+- **Verifikasi:** `data/clean/postings.parquet` dan MySQL sama-sama menunjukkan
+  85/150; `dim_company.industry_id` terisi 6.681/9.137 perusahaan.
+- **Audit:** `docs/validation/manual_override_audit.csv` (17 nama, alasan, dan
+  jumlah baris terdampak) — dihapus saat pembersihan data manual (CL-016).
+- **Status:** selesai secara historis; 64 unit test lolos.
+
+---
+
+## CL-016 — Penghapusan data manual dari dataset bersih (historis, 2026-12-01)
+
+- **Keputusan:** D-034 — dataset final hanya memakai sumber publik non-manual.
+- **Tindakan:**
+  - menghapus file input manual (`scraping_manual.xlsx`, `data/manual/`,
+    `data/interim/manual/`) dan audit override manual
+    (`docs/validation/manual_override_audit.csv`);
+  - menghapus 150 baris manual (LinkedIn 50, Indeed 25, JobStreet 75) dari
+    `data/clean/postings.parquet`;
+  - menghapus folder EDA lama `eda_output_no_manual_v2/`;
+  - memperbarui `data/clean/summary.json` agar hanya memuat 5 sumber:
+    Stapply 23.890, Himalayas 831, Arbeitnow 163, Jobicy 33, Remote OK 2;
+    total 24.919 posting; `Other / Unknown` 4.356 (17,48%).
+- **Catatan:** dokumentasi keputusan manual (D-032, CL-014, CL-015,
+  `docs/data_sourcing.md` §10) tetap disimpan sebagai sejarah dan tidak dipakai
+  untuk analisis.
+- **Temuan saat delivery:** `summary.json` sempat tidak sinkron dengan isi
+  Parquet (masih melaporkan 3.672 duplikat / 21.251 unik) karena dedup belum
+  dihitung ulang setelah filter non-manual. Diperbaiki di CL-017.
+
+---
+
+## CL-017 — Regenerasi snapshot bersih final (2026-12-30)
+
+- **Tindakan:** menjalankan ulang
+  `.\.venv\Scripts\python.exe -m pipeline.build_dataset --block-by-company`
+  dari data interim non-manual. Dataset bersih, `company_industry.csv`,
+  `dedup_pairs.csv`, dan `summary.json` dihasilkan kembali dari pipeline yang
+  sama.
+- **Hasil final:**
+
+  | Metrik | Nilai |
+  |---|---:|
+  | Postings | 24.919 |
+  | Companies | 9.057 |
+  | Unique postings | 21.255 |
+  | Duplicates flagged | 3.664 |
+  | Dedup groups | 2.001 |
+  | Data Analyst postings | 4.822 |
+  | `Other / Unknown` | 4.356 (17,48%) |
+  | Salary coverage | 11,29% |
+  | Posted-date range | 2026-01-01 → 2026-11-25 |
+
+- **Sumber:** Stapply 23.890, Himalayas 831, Arbeitnow 163, Jobicy 33,
+  Remote OK 2 (total 24.919; Stapply 95,87%).
+- **Peran:** Data Engineer 6.819, Business Analyst 6.583, Data Scientist 5.103,
+  Data Analyst 4.822, Analytics Engineer 934, Business Intelligence Analyst 658.
+- **Verifikasi:** `scripts/eda_no_manual_v3.py` dan dashboard Streamlit menghasilkan
+  angka yang sama dari Parquet; 77 unit test lolos (64 lama + 13 dashboard).
+- **Status:** selesai; ini snapshot yang dipakai README, EDA v3, dashboard, dan
+  deployment.

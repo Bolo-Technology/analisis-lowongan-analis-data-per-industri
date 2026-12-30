@@ -203,3 +203,135 @@ publik (ditandai `portal_name = 'public_dataset'`).
 1. Notebook EDA deskriptif D1–D5 + figur.
 2. Cek bias portal (industri × portal) wajib.
 3. Cross-check 3 angka SQL vs pandas.
+
+---
+
+## Sesi 4 — Ekspansi Stapply + integrasi capture manual (2026-11-26…29) ✅
+
+### Selesai
+
+**Ekspansi historis**
+- `stapply/job-postings` (CC0, snapshot 2026-11-23) diambil untuk Jan–Nov 2026:
+  25.778 baris data-role → 23.890 valid setelah filter/dedup.
+- Data digabung dengan API live (Himalayas, Arbeitnow, Jobicy, RemoteOK).
+
+**Capture manual**
+- LinkedIn 50, Indeed 25, JobStreet 75 → **150 baris**.
+- CSV dibersihkan ke UTF-8/koma, `posted_date` bulan → tanggal 1, URL kosong
+  diganti placeholder internal, `source_job_id` deterministik, `collected_at`
+  WIB ISO 8601 (CL-014).
+- Semua baris di-import ke interim JSONL dan masuk Parquet/MySQL; **tidak ada
+  baris yang dihapus**.
+
+**Snapshot final**
+- `data/clean/postings.parquet`: **25.069 posting**, **9.177 perusahaan**,
+  **21.397 unik untuk analisis**, **3.672 duplikat** ditandai.
+- `Unknown` industri: **4.421/25.069 = 17,64%** (D-031; >15% tapi <25%,
+  didokumentasikan).
+- Manual identified: **85/150 = 56,7%** setelah 17 override kredibel (D-032);
+  LinkedIn 36/50, Indeed 17/25, JobStreet 32/75.
+
+**MySQL**
+- `fact_job_posting`: 25.066 baris, 21.397 unique (`is_duplicate = FALSE`).
+- Manual: LinkedIn 50, Indeed 25, JobStreet 75; identified 85/150 = 56,7%.
+- `dim_company.industry_id`: 6.681/9.137 identified; sinkron dengan Parquet.
+- `load.py` dan `load.py --apply-clean` dijalankan ulang.
+
+**Kualitas**
+- 64 unit test lolos.
+- Dedup tetap memakai ambang 90, jendela ±14 hari, company-prefix blocking.
+
+### Kendala / catatan
+1. Stapply adalah snapshot lowongan yang **masih terbuka** pada 2026-11-23;
+   distribusi bulanan bukan tren hiring (D-030).
+2. Manual JobStreet tidak punya URL asli; URL internal tidak boleh dianggap
+   tautan publik.
+3. `posted_date` manual hanya granularitas bulan (tanggal 1); jangan dipakai
+   untuk tren harian.
+4. Unknown manual masih 65 baris (43,3%), wajar untuk sampel kecil; jangan
+   membuang baris untuk menaikkan persentase.
+
+### Langkah berikut
+1. Finalisasi dashboard Streamlit + deploy.
+2. README final (angka, caveat, link dashboard).
+3. Smoke test dashboard dari Parquet, lalu commit/push.
+
+---
+
+## Sesi 5 - EDA v3 tanpa data manual (2026-11-30)
+
+### Selesai
+- Menambahkan `scripts/eda_no_manual_v3.py` dan folder `eda_output_no_manual_v3/`.
+- Output: 9 chart PNG, `eda_v3_summary.json`, dan `README.md`.
+- Scope EDA: 24.919 posting non-manual, 21.251 unik, 3.668 duplikat ditandai,
+  Unknown industri 4.356 (17,48%), Stapply 95,87%.
+- Chart: Data Analyst-only industry, all vs unique, volume vs employer breadth,
+  employer concentration, role mix, role lift, source sensitivity,
+  country x industry, dan data completeness.
+- 150 baris manual tetap disimpan di raw/clean dataset, tetapi tidak dipakai
+  di EDA ini.
+
+### Temuan utama
+- Data Analyst-only: Technology 27,35%; Finance dan Consulting masing-masing
+  9,44%; Healthcare 8,83%; Logistics 6,28%.
+- Technology tetap peringkat pertama setelah dedup (42,1% -> 41,2%).
+- Technology punya 10.481 posting dari 2.772 perusahaan (3,78 posting/perusahaan),
+  jadi volumenya tidak hanya berasal dari sedikit perusahaan.
+- Lift: Data Engineer 1,30x di Technology; Business Analyst 1,65x di Consulting;
+  Data Analyst 2,77x di Education.
+- Tanpa Stapply (n=1.029): Technology turun dari 42,1% ke 31,0%; Consulting naik
+  dari 8,6% ke 15,0%; Healthcare naik dari 6,1% ke 12,1%.
+- Work mode dan seniority tidak layak untuk klaim populasi karena coverage rendah.
+
+### Catatan
+- Tidak ada perubahan pada dataset, MySQL, atau pipeline.
+- Analisis gaji tetap dikecualikan; salary hanya muncul di chart completeness
+  sebagai cek kualitas data.
+
+### Langkah berikut
+1. Siapkan export Power BI dari Parquet/CSV yang sudah bersih.
+2. Buat `.pbix`, publish, dan update D-033/README.
+
+---
+
+## Sesi 6 - Bersihkan data manual dan filter dataset (2026-12-01)
+
+### Selesai
+- Menghapus folder EDA lama: `eda_output_no_manual_v2/` (9 chart PNG, dianggap sudah digantikan v3).
+- Menghapus file data manual: `scraping_manual.xlsx`, `data/manual/`, `data/interim/manual/`.
+- Menghapus `docs/validation/manual_override_audit.csv` (audit 17 override manual).
+- Filter `data/clean/postings.parquet` untuk menyertakan hanya posting non-manual: 24.919 baris (dari 25.069), 150 baris manual dihapus.
+- Memperbarui `data/clean/summary.json` dengan angka terbaru: n_postings=24.919, sumber hanya 5 (stapply, himalayas, arbeitnow, jobicy, remoteok), unknown_industry_share=17,48%.
+- Memperbarui `README.md` untuk mencerminkan bahwa dataset bersih tanpa data manual.
+
+### Catatan
+- Dataset `data/clean/postings.parquet` sekarang hanya berisi 24.919 posting non-manual.
+- **Koreksi (Sesi 7):** setelah filter non-manual, `summary.json` masih memuat hasil dedup lama (`n_duplicates=3.672`, `n_unique_for_analysis=21.251`) dan belum sinkron dengan Parquet. Pipeline baru dijalankan ulang di Sesi 7; angka final: 3.664 duplikat, 21.255 unik, 9.057 perusahaan.
+- Semua chart EDA v3 di `eda_output_no_manual_v3/` bersifat non-manual dan siap untuk deploy dashboard.
+- Sisa dokumentasi mengenai manual (D-001 hingga D-032, cleaning_log.md, data_sourcing.md §10) tetap dijaga sebagai catatan sejarah, bukan data analisis.
+
+### Langkah berikut (historis)
+1. Lanjutkan ke pembuatan `.pbix` Power BI dari `data/clean/postings.parquet` (versi non-manual) — **dibatalkan di Sesi 7**, diganti Streamlit.
+2. Smoke test dashboard dari parquet yang sudah difilter.
+3. Commit dan push perubahan ke repo.
+
+---
+
+## Sesi 7 - Delivery final: Streamlit dashboard & pembersihan repo (2026-12-30)
+
+### Selesai
+- **Dashboard Streamlit + Plotly** (D-033): `dashboard/app.py`, `dashboard/data.py`, `.streamlit/config.toml`. Membaca `data/clean/postings.parquet` langsung, tidak query MySQL. Satu halaman dengan filter Source/Industry/Country/Deduplicated view, 5 KPI, 8 chart (distribusi industri Data Analyst, role mix, all-role vs Data Analyst, lift heatmap, source sensitivity, completeness, employer concentration, source mix), tabel ringkasan, dan catatan metodologi.
+- **Tes dashboard:** 13 unit test baru di `tests/test_dashboard_data.py`; total **77 test lolos**. `AppTest` Streamlit: 0 exception, 5 metrik, 8 chart; server health check `ok`.
+- **Hapus artefak usang:** `dashboard1.pbix`, `powerbi_export/`, `scripts/export_powerbi.py`, `scripts/import_manual.py`, `add_overrides.py`, `test scrap manual linkedin.txt`, `eda_report.json`, `eda_comparison.json`, `data/clean/summary_before_blocked.json`, `data/clean/summary_before_expand.json`.
+- **Regenerasi data bersih:** `pipeline.build_dataset --block-by-company` dijalankan ulang dari interim non-manual; `summary.json` sinkron: 24.919 posting, 9.057 perusahaan, 21.255 unik, 3.664 duplikat, 4.822 Data Analyst, `Other / Unknown` 4.356 (17,48%), 5 sumber.
+- **EDA v3 disegarkan:** `scripts/eda_no_manual_v3.py` dijalankan ulang; `eda_output_no_manual_v3/README.md` dan `eda_v3_summary.json` memakai angka final.
+- **Dokumentasi disinkronkan:** `README.md` ditulis ulang untuk dataset non-manual + Streamlit; `docs/decision_log.md` menambah D-033/D-034/D-035 dan menutup open questions; `docs/cleaning_log.md` menambah CL-016/CL-017 dan menandai CL-014/CL-015 historis; `docs/data_sourcing.md` §10 ditandai historis; `PRD.md`/`PLAN.md` diberi banner dokumen perencanaan historis.
+- **Housekeeping:** `LICENSE` (MIT), screenshot `docs/figures/dashboard_preview.png`, `.gitignore` mencakup artefak Power BI/secrets, hapus `dashboard/.gitkeep`.
+
+### Kendala / catatan
+- Remote GitHub belum dikonfigurasi (`git remote -v` kosong) dan kredensial tidak tersedia, jadi commit dibuat lokal; push dan deploy Streamlit Community Cloud menunggu pemilik repo.
+- Angka di dokumen historis (D-001–D-032, CL-014/CL-015, §10 data_sourcing) sengaja tidak diubah karena mendokumentasikan snapshot saat keputusan dibuat; sudah ditandai historis.
+
+### Langkah berikut
+1. Tambahkan remote GitHub (`git remote add origin ...`), push, dan deploy di Streamlit Community Cloud dengan main file `dashboard/app.py`.
+2. Opsional: aktifkan URL publik di README setelah deploy.

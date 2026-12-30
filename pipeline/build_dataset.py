@@ -36,12 +36,16 @@ def industry_ids() -> dict[str, int]:
     return {str(name): int(i) for name, i in zip(taxonomy["industry_name"], taxonomy["industry_id"])}
 
 
-def build(threshold: int = 90, window_days: int = 14) -> dict:
+def build(threshold: int = 90, window_days: int = 14, block_by_company: bool = False) -> dict:
     records = prepare(read_rows())
     overrides = load_overrides()
     companies = assign_industries(records, overrides)
-    dedup = find_duplicates(records, threshold=threshold, window_days=window_days)
-    sens = sensitivity(records, window_days=window_days)
+    dedup = find_duplicates(
+        records, threshold=threshold, window_days=window_days, block_by_company=block_by_company
+    )
+    sens = sensitivity(
+        records, window_days=window_days, block_by_company=block_by_company
+    )
     ids = industry_ids()
 
     group_of: dict[str, int] = {}
@@ -152,20 +156,47 @@ def build(threshold: int = 90, window_days: int = 14) -> dict:
         "n_postings": int(len(frame)),
         "n_companies": int(frame["company_key"].nunique()),
         "n_duplicates": int(frame["is_duplicate"].sum()),
+        "n_unique_for_analysis": int(len(frame) - frame["is_duplicate"].sum()),
         "n_groups": int(frame["dedup_group_id"].nunique()),
         "dedup_threshold": threshold,
         "dedup_window_days": window_days,
+        "dedup_blocked_by_company": bool(block_by_company),
         "dedup_sensitivity": sens,
         "unknown_industry_postings": int(industry_counts.get(OTHER, 0)),
         "unknown_industry_share": round(industry_counts.get(OTHER, 0) / len(frame), 4),
         "industry_source_counts": dict(source_counts),
         "industry_counts": dict(industry_counts.most_common()),
+        "source_counts": dict(Counter(frame["source"]).most_common()),
+        "role_counts": dict(Counter(frame["role_family"]).most_common()),
         "region_counts": dict(Counter(frame["region_group"]).most_common()),
         "country_counts": dict(Counter(frame["country"]).most_common(15)),
         "salary_coverage": round(float(frame["salary_currency"].notna().mean()), 4),
         "date_min": str(frame["posted_date"].min()),
         "date_max": str(frame["posted_date"].max()),
-        "stale_over_30d": int((pd.Timestamp("2026-11-25") - pd.to_datetime(frame["posted_date"])).dt.days.gt(30).sum()),
+        "stale_over_30d": int((pd.Timestamp("2026-11-26") - pd.to_datetime(frame["posted_date"])).dt.days.gt(30).sum()),
+    }
+
+    summary["by_source"] = {}
+    for source, group in frame.groupby("source"):
+        summary["by_source"][str(source)] = {
+            "n_postings": int(len(group)),
+            "n_companies": int(group["company_key"].nunique()),
+            "date_min": str(group["posted_date"].min()),
+            "date_max": str(group["posted_date"].max()),
+            "unknown_industry_share": round(float((group["industry_name"] == OTHER).mean()), 4),
+            "industry_counts": dict(Counter(group["industry_name"]).most_common(8)),
+            "role_counts": dict(Counter(group["role_family"]).most_common()),
+        }
+
+    recent_cutoff = pd.Timestamp("2026-10-27")
+    recent = frame[pd.to_datetime(frame["posted_date"]) >= recent_cutoff]
+    summary["last_30d"] = {
+        "cutoff": str(recent_cutoff.date()),
+        "n_postings": int(len(recent)),
+        "unknown_industry_share": round(float((recent["industry_name"] == OTHER).mean()), 4) if len(recent) else None,
+        "industry_counts": dict(Counter(recent["industry_name"]).most_common(8)),
+        "role_counts": dict(Counter(recent["role_family"]).most_common()),
+        "source_counts": dict(Counter(recent["source"]).most_common()),
     }
     (CLEAN_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
@@ -175,8 +206,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Bangun dataset bersih hari 3")
     parser.add_argument("--threshold", type=int, default=90, help="ambang dedup fuzzy")
     parser.add_argument("--window-days", type=int, default=14, help="jendela tanggal dedup")
+    parser.add_argument(
+        "--block-by-company",
+        action="store_true",
+        help="batasi perbandingan fuzzy pada blok perusahaan yang sama (untuk snapshot besar)",
+    )
     args = parser.parse_args()
-    summary = build(threshold=args.threshold, window_days=args.window_days)
+    summary = build(
+        threshold=args.threshold,
+        window_days=args.window_days,
+        block_by_company=args.block_by_company,
+    )
     print(json.dumps(summary, indent=2))
 
 

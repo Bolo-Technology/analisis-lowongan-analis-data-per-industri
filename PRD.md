@@ -1,6 +1,14 @@
 # PRD: Analisis Lowongan Data Analyst berdasarkan Industri Perusahaan
 
-> Versi 1.0 | Pemilik: Junior Data Analyst | Status: Draft untuk dikonfirmasi
+> **Dokumen perencanaan historis.** PRD ini mencatat scope dan aturan awal proyek.
+> Implementasi final (2026-12-30) memakai **Streamlit + Plotly** yang membaca
+> `data/clean/postings.parquet` (bukan Power BI, dashboard tidak query MySQL) dan
+> dataset bersih **non-manual** 24.919 posting. Untuk angka final, keputusan
+> terkunci, dan cara menjalankan proyek, lihat [`README.md`](README.md),
+> [`docs/decision_log.md`](docs/decision_log.md) (D-033–D-035), dan
+> [`docs/cleaning_log.md`](docs/cleaning_log.md) (CL-016–CL-017).
+>
+> Versi 1.0 | Pemilik: Junior Data Analyst | Status: historis — rencana awal
 > Dokumen ini adalah **sumber kebenaran tunggal** proyek. Jika instruksi chat bertentangan dengan dokumen ini, AI harus bertanya dulu sebelum bertindak.
 
 ---

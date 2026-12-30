@@ -205,7 +205,7 @@ def normalize_salary_period(value: Any) -> str | None:
 # ---------------------------------------------------------------------------
 
 def discover_files(source: str | None, run_id: str | None) -> list[Path]:
-    files = sorted(INTERIM_DIR.glob("*/*/postings_*.jsonl"))
+    files = sorted(INTERIM_DIR.glob("**/postings_*.jsonl"))
     selected: list[Path] = []
     for path in files:
         file_source = path.parts[-3]

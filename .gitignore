@@ -18,6 +18,11 @@ data/raw/*
 data/interim/*
 !data/interim/.gitkeep
 
+# Artefak Power BI (dashboard final memakai Streamlit, bukan Power BI)
+*.pbix
+*.pbit
+powerbi_export/
+
 # OS / editor
 .DS_Store
 Thumbs.db
