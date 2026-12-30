@@ -8,6 +8,8 @@ Ada dua jalur setup; pilih salah satu.
 ## Opsi A — MySQL terpasang sebagai service (disarankan untuk mesin sendiri)
 
 1. Pasang **MySQL Community Server 8.4 LTS** (installer MSI atau `winget install Oracle.MySQL`).
+   Catatan: MSI `winget` hanya memasang binary; instance + service tetap harus
+   dikonfigurasi (MySQL Configurator atau `mysqld --install` sebagai admin).
 2. Pastikan service berjalan:
 
    ```powershell
