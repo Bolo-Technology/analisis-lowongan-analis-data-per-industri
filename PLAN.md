@@ -71,15 +71,15 @@ Asumsi kapasitas: 1 orang, 7–8 jam/hari, dibantu AI. Total ±50 jam.
 
 **Gate 1:** daftar portal + taksonomi disetujui → lihat laporan akhir Hari 1.
 
-### Hari 2 — Volume data & database
+### Hari 2 — Volume data & database ✅ SELESAI
 | Task | Output | Kriteria terima |
 |------|--------|-----------------|
-| T2.1 Adapter RemoteOK + 1 portal ID | ≥3 sumber, ≥1.200 baris raw | `raw_scrape_log` lengkap |
-| T2.2 `01_profiling.ipynb` | tabel % null per field | Keputusan G5 berbasis data |
-| T2.3 `sql/schema.sql` + ERD | star schema + bridge + `raw_scrape_log` | PK/FK benar |
-| T2.4 `load.py` idempoten | data masuk MySQL | Jumlah baris = JSON |
+| T2.1 Adapter RemoteOK + Jobicy + Himalayas (portal ID ditunda, D-016) | **4 sumber**, 7.965 item diambil, **1.029 unik** | `raw_scrape_log` lengkap (10 run) ✅ |
+| T2.2 `01_profiling.ipynb` | kelengkapan field, role mix, tanggal, gaji, duplikasi, PII | Keputusan G5 berbasis data ✅ |
+| T2.3 `sql/schema.sql` + ERD | star schema + bridge + `raw_scrape_log` | PK/FK benar ✅ |
+| T2.4 `load.py` idempoten | data masuk MySQL (1.029 baris) | run kedua = 0 insert ✅ |
 
-**Gate 2:** profil raw + skema disetujui.
+**Gate 2:** ✅ **PASS** — 1.029 unik (>800 minimum, >1.000 stretch); Plan B tidak diaktifkan.
 
 ### Hari 3 — Kualitas data (hari terpadat)
 | Task | Output |
