@@ -10,7 +10,6 @@ interactive **Streamlit** dashboard.
 > postings**, **9,057 companies**, **21,255 unique postings** for analysis, and
 > **4,356 (`17.48%`) `Other / Unknown` industry**. The earlier 150-row manual capture
 > sample was removed; the dataset, EDA, and dashboard use non-manual sources only.
-> See [`docs/decision_log.md`](docs/decision_log.md) D-033–D-035.
 
 ![Streamlit dashboard preview](docs/figures/dashboard_preview.png)
 
@@ -162,7 +161,7 @@ scripts/                    Stapply import, EDA v3, audits, MySQL helper
 sql/schema.sql, load.py     Optional MySQL star schema + loader (dashboard never queries it)
 notebooks/                  Profiling notebook
 eda_output_no_manual_v3/    9 presentation-ready EDA charts + summary + README
-docs/                       Sourcing, cleaning log, decision log, validation, preview
+docs/                       Sourcing, cleaning log, validation, preview
 tests/                      Offline unit tests (pipeline + dashboard)
 ```
 
@@ -170,7 +169,6 @@ tests/                      Offline unit tests (pipeline + dashboard)
 
 | File | Purpose |
 |---|---|
-| [`docs/decision_log.md`](docs/decision_log.md) | Locked analytical and delivery decisions (D-001–D-035) |
 | [`docs/cleaning_log.md`](docs/cleaning_log.md) | Cleaning steps and row counts (CL-001–CL-017); CL-014/CL-015 marked historical |
 | [`docs/data_sourcing.md`](docs/data_sourcing.md) | Robots.txt/ToS review, API terms, volumes, source bias; §10 historical manual capture |
 | [`docs/setup_mysql.md`](docs/setup_mysql.md) | Optional MySQL setup (installed service or portable server) |
@@ -178,7 +176,6 @@ tests/                      Offline unit tests (pipeline + dashboard)
 | [`docs/validation/`](docs/validation/) | Audits of industry labels and dedup pairs |
 | [`eda_output_no_manual_v3/README.md`](eda_output_no_manual_v3/README.md) | EDA v3 chart guide and findings |
 | [`PROGRESS.md`](PROGRESS.md) | Session-by-session progress log |
-| [`PRD.md`](PRD.md) / [`PLAN.md`](PLAN.md) | Historical planning documents (see status banners) |
 
 ## Pipeline and optional MySQL
 
@@ -192,7 +189,7 @@ APIs + Stapply extract
   → optional load.py → MySQL star schema
 ```
 
-The dashboard **never** connects to MySQL (PRD §3.3). MySQL is an optional,
+The dashboard **never** connects to MySQL. MySQL is an optional,
 portfolio-only relational layer:
 
 ```powershell
@@ -249,14 +246,13 @@ Plotly charts; `/_stcore/health` returns `ok`.
 ## Limitations
 
 - **Stapply is a snapshot of jobs still open on 2026-11-23**, not a full archive of
-  every posting ever published. Monthly counts are **not** hiring trends (D-030).
+  every posting ever published. Monthly counts are **not** hiring trends.
 - **Source bias:** Stapply is `95.87%` of postings and small sources (Remote OK: 2
   postings) cannot support source-level comparisons. Excluding Stapply changes the
   industry mix (Technology `42.06% → 31.00%`), so rankings describe the collected
   sample, not the global labour market.
 - **Industry is inferred:** no portal provides the employer's industry; `17.48%`
-  remains `Other / Unknown` after four-layer mapping. This is above the original 15%
-  gate but below the 25% taxonomy-shrink trigger (D-031).
+  remains `Other / Unknown` after four-layer mapping.
 - **Work mode and seniority** coverage is too low for population claims.
 - **Salary** is excluded from analysis (coverage `11.29%`, mixed currencies); it
   appears only as a completeness check.
