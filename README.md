@@ -1,8 +1,10 @@
-# Lowongan Analis Data per Industri
+# Analisis Lowongan Analis Data per Industri — Proyek Data End-to-End
 
-Proyek portofolio: mengumpulkan lowongan kerja Analis Data dari API lowongan publik dan
-satu dataset historis CC0, membersihkannya dengan Python, lalu menyajikan hasilnya
-dalam dashboard **Streamlit** interaktif.
+Studi portofolio yang menggabungkan proses *data engineering* ringan dan analisis
+eksploratif: mengumpulkan lowongan dari API publik dan dataset CC0, menormalisasi data,
+menandai duplikat, memetakan perusahaan ke industri, lalu menyajikannya dalam dashboard
+Streamlit. Menekankan transparansi bias sumber, keterbatasan data, dan interpretasi
+tanpa klaim kausal.
 
 **Pertanyaan utama:** *Industri apa yang paling banyak membuka lowongan Analis Data?*
 
