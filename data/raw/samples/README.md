@@ -1,4 +1,4 @@
-# Samples
+# Sampel
 
 Folder ini menyimpan **sampel kecil** data yang boleh di-commit, sebagai bukti
 format dan bukti metodologi.
@@ -18,4 +18,4 @@ format dan bukti metodologi.
 |------|--------|------------|
 | `arbeitnow_sample.json` | Arbeitnow | 3 record hasil normalisasi dari run `20261125T041945Z` |
 
-Atribusi: job data from **Arbeitnow** (https://www.arbeitnow.com).
+Atribusi: data lowongan dari **Arbeitnow** (https://www.arbeitnow.com).

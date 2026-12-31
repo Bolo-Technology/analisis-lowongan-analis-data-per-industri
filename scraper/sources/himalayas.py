@@ -27,7 +27,7 @@ class HimalayasSource(BaseSource):
     name = "himalayas"
     display_name = "Himalayas"
     base_url = "https://himalayas.app/jobs/api/search"
-    attribution = "Job data from Himalayas (https://himalayas.app), linked as the source."
+    attribution = "Data lowongan dari Himalayas (https://himalayas.app), ditautkan sebagai sumber."
     default_max_pages = 10
 
     def __init__(self, **kwargs: str) -> None:

@@ -99,11 +99,11 @@ LEGAL_SUFFIXES = {
 
 
 def _company_block_key(record: dict) -> str:
-    """Company key prefix used only for blocking.
+    """Prefiks kunci perusahaan yang hanya dipakai untuk blocking.
 
-    An 8-character prefix catches variants such as "Artefact" vs
-    "Artefactjobs" and "People Profilers" vs "People Profilers Vietnam"
-    without comparing every pair in the dataset.
+    Prefiks 8 karakter menangkap varian seperti "Artefact" vs
+    "Artefactjobs" dan "People Profilers" vs "People Profilers Vietnam"
+    tanpa membandingkan semua pasangan di dataset.
     """
     key = _company_key(record)
     tokens = [token for token in key.split() if token not in LEGAL_SUFFIXES]

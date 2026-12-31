@@ -29,8 +29,8 @@ class RemoteOkSource(BaseSource):
     display_name = "Remote OK"
     base_url = "https://remoteok.com/api"
     attribution = (
-        "Job data from Remote OK (https://remoteok.com), linked back as required "
-        "by the Remote OK API terms."
+        "Data lowongan dari Remote OK (https://remoteok.com), ditautkan balik sesuai "
+        "ketentuan API Remote OK."
     )
     default_max_pages = 1
 

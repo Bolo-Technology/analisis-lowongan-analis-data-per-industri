@@ -44,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=RATE_LIMIT_SECONDS,
         help=f"Jeda antar request dalam detik (default: {RATE_LIMIT_SECONDS})",
     )
-    parser.add_argument("--run-id", default=None, help="Override run id (untuk reproduksi)")
+    parser.add_argument("--run-id", default=None, help="Ganti run id (untuk reproduksi)")
     parser.add_argument(
         "--param",
         action="append",

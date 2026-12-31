@@ -1,4 +1,4 @@
-"""Unit tests for dashboard metric helpers (no Streamlit runtime needed)."""
+"""Unit test untuk fungsi bantu metrik dashboard (tanpa runtime Streamlit)."""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ class TestMetrics(unittest.TestCase):
     def test_industry_distribution_uses_all_role_postings_in_denominator(self):
         dist = industry_distribution(self.df, role="Data Analyst")
         shares = dict(zip(dist["industry"], dist["share_pct"]))
-        # 3 Data Analyst postings total; Technology has 1, Finance has 1.
+        # Total 3 lowongan Analis Data; Teknologi 1, Keuangan 1.
         self.assertAlmostEqual(shares["Technology"], 33.33, places=2)
         self.assertAlmostEqual(shares["Finance & Banking"], 33.33, places=2)
         self.assertNotIn("Other / Unknown", dist["industry"].tolist())
@@ -135,7 +135,7 @@ class TestMetrics(unittest.TestCase):
     def test_industry_role_comparison_denominators(self):
         comp = industry_role_comparison(self.df, top_n=10)
         row = comp[comp["industry"] == "Technology"].iloc[0]
-        # All roles: 2 of 4 postings = 50%; Data Analyst: 1 of 3 = 33.33%.
+        # Semua peran: 2 dari 4 lowongan = 50%; Analis Data: 1 dari 3 = 33,33%.
         self.assertAlmostEqual(row["all_roles_share_pct"], 50.0, places=2)
         self.assertAlmostEqual(row["da_share_pct"], 33.33, places=2)
 
@@ -147,7 +147,7 @@ class TestMetrics(unittest.TestCase):
     def test_role_lift_marks_small_cells(self):
         lift = role_lift(self.df, min_cell_n=2)
         self.assertTrue((lift["n"] >= 0).all())
-        # All cells here have n < 2, so nothing should be shown.
+        # Semua sel di sini memiliki n < 2, jadi tidak ada yang ditampilkan.
         self.assertFalse(lift["shown"].any())
 
     def test_source_sensitivity(self):
@@ -155,7 +155,7 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(n_all, 4)
         self.assertEqual(n_no_st, 2)
         tech = sens[sens["industry"] == "Technology"].iloc[0]
-        # All: 2/4 = 50%; excluding stapply: 0/2 = 0%.
+        # Semua: 2/4 = 50%; tanpa stapply: 0/2 = 0%.
         self.assertAlmostEqual(tech["all_pct"], 50.0, places=2)
         self.assertAlmostEqual(tech["excluding_stapply_pct"], 0.0, places=2)
 

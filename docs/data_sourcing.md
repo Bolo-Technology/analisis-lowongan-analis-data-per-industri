@@ -1,4 +1,4 @@
-# Data Sourcing — Keputusan Sumber Data
+# Sumber Data — Keputusan dan Catatan Sumber Data
 
 > Diperiksa: **2026-11-25** · Metode: `robots.txt` diambil langsung dari domain
 > masing-masing, dokumentasi API dibaca, lalu setiap kandidat diuji dengan
@@ -33,7 +33,7 @@
 | **Himalayas** | API publik `https://himalayas.app/jobs/api` + `/search` | `Allow: /`; hanya halaman `?page=` yang dilarang | [API terms](https://himalayas.app/terms#api): tautkan ke lowongan Himalayas, gunakan `applicationLink`; dilarang meneruskan listing ke job board lain | **DIPAKAI** — sumber volume utama | 116k lowongan; 20 item/halaman; pencarian `q` relevansinya longgar; tanpa key ada rate limit |
 | **Remotive** | API `https://remotive.com/api/remote-jobs` | `Disallow: /api/*` | — | **DITOLAK** | Dilarang eksplisit oleh robots.txt meskipun API terdokumentasi publik |
 | **Kalibrr** | HTML + JSON internal | Hanya `Disallow: /root`, `/candidate/profile` | Halaman ToS **tidak dapat dibaca** (JS-only, hanya loader) | **DITUNDA** | Sesuai aturan "jika ragu jangan ambil" (D-016) |
-| **Dealls** | HTML | `Allow: /` | ToS belum diverifikasi | **DITUNDA** | Tidak ada waktu membaca ToS; bukan blocker karena target volume sudah tercapai |
+| **Dealls** | HTML | `Allow: /` | ToS belum diverifikasi | **DITUNDA** | Tidak ada waktu membaca ToS; bukan penghalang karena target volume sudah tercapai |
 | **Glints** | HTML + endpoint internal | `Disallow: */opportunities/jobs/explore?*`, `/api/glintsTracking/*`, `/api/gt/*` | **ToS manual** | **HOLD** | Listing ber-query dilarang; endpoint GraphQL internal tidak boleh dipakai |
 | **JobStreet / SEEK** | HTML + API internal | **Belum diverifikasi** | **ToS manual** | **TIDAK DIPAKAI (otomasi)** | Capture manual historis 75 baris di §10 (sudah dihapus dari dataset final); bukan crawler |
 | **LinkedIn** | HTML | — | User Agreement melarang scraping otomatis | **DITOLAK (otomasi)** | Capture manual historis 50 baris di §10 (sudah dihapus dari dataset final); bukan crawler |
@@ -198,8 +198,8 @@ Business Intelligence Analyst 48.
 Query tambahan tetap efisien: overlap tertinggi 18,2%, dan query "data analyst"
 saja sudah memberi 286 dari 317 Data Analyst.
 
-**Gerbang volume:** target minimum 800 dan stretch 1.000 **terlampaui**
-(1.029 unik) → **Plan B (dataset publik) tidak diaktifkan**.
+**Gerbang volume:** target minimum 800 dan target tambahan 1.000 **terlampaui**
+(1.029 unik) → **Rencana B (dataset publik) tidak diaktifkan**.
 
 ---
 
@@ -213,7 +213,7 @@ saja sudah memberi 286 dari 317 Data Analyst.
 | Himalayas | Link ke lowongan di <https://himalayas.app> (gunakan `applicationLink`) |
 | Stapply | Sebut "Stapply" + link <https://data.stapply.ai>; lisensi CC0; pertahankan URL lowongan |
 
-Dashboard akan menampilkan satu blok "Data sources" dengan keempat atribusi ini.
+Dashboard akan menampilkan satu blok "Sumber data" dengan keempat atribusi ini.
 Tidak ada logo portal yang dipakai (RemoteOK melarang penggunaan logo tanpa izin).
 
 ---
@@ -297,15 +297,15 @@ role family PRD.
 
 ### 9.4 Bias yang wajib dilaporkan
 Stapply adalah **snapshot lowongan yang masih terbuka pada 2026-11-23**, bukan
-arsip semua lowongan yang pernah terbit. Bulan lama under-represented karena
+arsip semua lowongan yang pernah terbit. Bulan lama kurang terwakili karena
 hanya lowongan berumur panjang yang bertahan. Distribusi `posted_at`
-(Jan 313 → Nov 9.930) **bukan** volume hiring dan tidak boleh dipakai untuk
+(Jan 313 → Nov 9.930) **bukan** volume perekrutan dan tidak boleh dipakai untuk
 klaim tren.
 
 Penggunaan yang sah:
-- ranking industri **cross-sectional** untuk lowongan Data Analyst yang terbuka;
+- peringkat industri **lintas-seksi (cross-sectional)** untuk lowongan Data Analyst yang terbuka;
 - komposisi peran dan negara;
-- pembanding robustness: sampel multi-portal Okt–Nov (1.029) dan subset 30 hari
+- pembanding ketahanan: sampel multi-portal Okt–Nov (1.029) dan subset 30 hari
   terakhir.
 
 ### 9.5 Verifikasi
@@ -351,7 +351,7 @@ Tidak ada crawler, login, paywall bypass, atau endpoint internal yang dipakai.
 ### 10.4 Keterbatasan
 - Sampel kecil (150 dari 25.069 posting pada snapshot saat itu) dan **bukan
   sampel acak**.
-- Tidak boleh dipakai untuk tren harian atau klaim volume hiring.
+- Tidak boleh dipakai untuk tren harian atau klaim volume perekrutan.
 - Setelah 17 override perusahaan (D-032), **85/150 (56,7%)** teridentifikasi
   industrinya; 65 baris tetap `Other / Unknown` saat itu.
 - **Tindak lanjut:** seluruh baris manual dihapus dari dataset final

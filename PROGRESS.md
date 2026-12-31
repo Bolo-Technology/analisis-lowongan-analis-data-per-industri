@@ -77,7 +77,7 @@
    halaman yang diuji. Dedup tetap wajib.
 4. `git` belum terpasang dan repo belum diinisialisasi (open question O-002).
    `.gitignore` sudah disiapkan.
-5. PowerShell menulis warning untuk output `logging` ke stderr; bukan error.
+5. PowerShell menulis warning untuk keluaran `logging` ke stderr; bukan error.
 
 ### Langkah berikut (Hari 2 — direvisi berdasarkan temuan)
 1. **RemoteOK adapter** — robots allow, `Crawl-delay: 1`, wajib atribusi + link
@@ -90,7 +90,7 @@
 4. `notebooks/01_profiling.ipynb`: kelengkapan field per sumber + keputusan G5.
 5. `sql/schema.sql` + ERD + `load.py` idempoten.
 
-**Aturan tetap:** jika akhir Hari 2 total < 800 baris → aktifkan Plan B dataset
+**Aturan tetap:** jika akhir Hari 2 total < 800 baris → aktifkan Rencana B dataset
 publik (ditandai `portal_name = 'public_dataset'`).
 
 ---
@@ -138,8 +138,8 @@ publik (ditandai `portal_name = 'public_dataset'`).
 - Unit test: **26 lolos**.
 
 ### Temuan penting
-1. **Gate G2 PASS** — 1.029 unik (target 800, stretch 1.000) → Plan B tidak perlu.
-2. **Bias portal tinggi** — Himalayas 80,8%; ranking industri wajib diuji terhadap
+1. **Gerbang G2 LULUS** — 1.029 unik (target 800, target tambahan 1.000) → Rencana B tidak perlu.
+2. **Bias portal tinggi** — Himalayas 80,8%; peringkat industri wajib diuji terhadap
    komposisi portal (D-002). RemoteOK (2 baris) tidak layak dibandingkan per sumber.
 3. **Tanggal** — rentang 2026-09-30 → 2026-11-25; 12,3% (semua Himalayas) >30 hari.
    Analisis akan melaporkan "semua" vs "14 hari terakhir" (O-008).
@@ -150,7 +150,7 @@ publik (ditandai `portal_name = 'public_dataset'`).
 ### Kendala
 - Prompt UAC memblokir installer MySQL; diselesaikan dengan portable ZIP.
 - Himalayas membalas HTTP 429 saat burst; ditangani `Retry-After` (11 detik).
-- PowerShell menampilkan blok merah untuk output `logging`/`unittest`; bukan error.
+- PowerShell menampilkan blok merah untuk keluaran `logging`/`unittest`; bukan error.
 
 ### Langkah berikut (Hari 3)
 1. **Pemetaan industri** 727 perusahaan: kamus manual + aturan kata kunci; ukur
@@ -181,7 +181,7 @@ publik (ditandai `portal_name = 'public_dataset'`).
 - Unit test: **64 lolos** (industry, location, dedup, industry aggregation).
 
 ### Hasil
-1. **Industri:** `Unknown` 113/1.029 = **11,0%** (Gate 3 <15% PASS).
+1. **Industri:** `Unknown` 113/1.029 = **11,0%** (Gerbang 3 <15% LULUS).
    Distribusi: Technology 298, Consulting 151, Healthcare 123, Finance 107,
    Media 49, E-commerce 46, Government 40, Manufacturing 28, Logistics 23.
 2. **Lokasi:** 0,7% tak dikenali; 92 baris multi-negara; US 444, UK 85,
@@ -228,7 +228,7 @@ publik (ditandai `portal_name = 'public_dataset'`).
   **21.397 unik untuk analisis**, **3.672 duplikat** ditandai.
 - `Unknown` industri: **4.421/25.069 = 17,64%** (D-031; >15% tapi <25%,
   didokumentasikan).
-- Manual identified: **85/150 = 56,7%** setelah 17 override kredibel (D-032);
+- Data manual teridentifikasi: **85/150 = 56,7%** setelah 17 override kredibel (D-032);
   LinkedIn 36/50, Indeed 17/25, JobStreet 32/75.
 
 **MySQL**
@@ -243,7 +243,7 @@ publik (ditandai `portal_name = 'public_dataset'`).
 
 ### Kendala / catatan
 1. Stapply adalah snapshot lowongan yang **masih terbuka** pada 2026-11-23;
-   distribusi bulanan bukan tren hiring (D-030).
+   distribusi bulanan bukan tren perekrutan (D-030).
 2. Manual JobStreet tidak punya URL asli; URL internal tidak boleh dianggap
    tautan publik.
 3. `posted_date` manual hanya granularitas bulan (tanggal 1); jangan dipakai
@@ -262,12 +262,12 @@ publik (ditandai `portal_name = 'public_dataset'`).
 
 ### Selesai
 - Menambahkan `scripts/eda_no_manual_v3.py` dan folder `eda_output_no_manual_v3/`.
-- Output: 9 chart PNG, `eda_v3_summary.json`, dan `README.md`.
-- Scope EDA: 24.919 posting non-manual, 21.251 unik, 3.668 duplikat ditandai,
+- Keluaran: 9 grafik PNG, `eda_v3_summary.json`, dan `README.md`.
+- Cakupan EDA: 24.919 posting non-manual, 21.251 unik, 3.668 duplikat ditandai,
   Unknown industri 4.356 (17,48%), Stapply 95,87%.
-- Chart: Data Analyst-only industry, all vs unique, volume vs employer breadth,
-  employer concentration, role mix, role lift, source sensitivity,
-  country x industry, dan data completeness.
+- Grafik: distribusi industri khusus Analis Data, semua vs unik, volume vs persebaran
+  pemberi kerja, konsentrasi pemberi kerja, komposisi peran, lift peran, sensitivitas
+  sumber, negara x industri, dan kelengkapan data.
 - 150 baris manual tetap disimpan di raw/clean dataset, tetapi tidak dipakai
   di EDA ini.
 
@@ -281,11 +281,11 @@ publik (ditandai `portal_name = 'public_dataset'`).
   Data Analyst 2,77x di Education.
 - Tanpa Stapply (n=1.029): Technology turun dari 42,1% ke 31,0%; Consulting naik
   dari 8,6% ke 15,0%; Healthcare naik dari 6,1% ke 12,1%.
-- Work mode dan seniority tidak layak untuk klaim populasi karena coverage rendah.
+- Mode kerja dan senioritas tidak layak untuk klaim populasi karena cakupannya rendah.
 
 ### Catatan
 - Tidak ada perubahan pada dataset, MySQL, atau pipeline.
-- Analisis gaji tetap dikecualikan; salary hanya muncul di chart completeness
+- Analisis gaji tetap dikecualikan; gaji hanya muncul di grafik kelengkapan
   sebagai cek kualitas data.
 
 ### Langkah berikut
@@ -317,15 +317,15 @@ publik (ditandai `portal_name = 'public_dataset'`).
 
 ---
 
-## Sesi 7 - Delivery final: Streamlit dashboard & pembersihan repo (2026-12-30)
+## Sesi 7 - Penyerahan final: Streamlit dashboard & pembersihan repo (2026-12-30)
 
 ### Selesai
-- **Dashboard Streamlit + Plotly** (D-033): `dashboard/app.py`, `dashboard/data.py`, `.streamlit/config.toml`. Membaca `data/clean/postings.parquet` langsung, tidak query MySQL. Satu halaman dengan filter Source/Industry/Country/Deduplicated view, 5 KPI, 8 chart (distribusi industri Data Analyst, role mix, all-role vs Data Analyst, lift heatmap, source sensitivity, completeness, employer concentration, source mix), tabel ringkasan, dan catatan metodologi.
-- **Tes dashboard:** 13 unit test baru di `tests/test_dashboard_data.py`; total **77 test lolos**. `AppTest` Streamlit: 0 exception, 5 metrik, 8 chart; server health check `ok`.
+- **Dashboard Streamlit + Plotly** (D-033): `dashboard/app.py`, `dashboard/data.py`, `.streamlit/config.toml`. Membaca `data/clean/postings.parquet` langsung, tidak query MySQL. Satu halaman dengan filter Sumber/Industri/Negara/Tampilan terdeduplikasi, 5 KPI, 8 grafik (distribusi industri Analis Data, komposisi peran, semua peran vs Analis Data, heatmap lift, sensitivitas sumber, kelengkapan, konsentrasi pemberi kerja, komposisi sumber), tabel ringkasan, dan catatan metodologi.
+- **Tes dashboard:** 13 unit test baru di `tests/test_dashboard_data.py`; total **77 test lolos**. `AppTest` Streamlit: 0 exception, 5 metrik, 8 grafik; health check server `ok`.
 - **Hapus artefak usang:** `dashboard1.pbix`, `powerbi_export/`, `scripts/export_powerbi.py`, `scripts/import_manual.py`, `add_overrides.py`, `test scrap manual linkedin.txt`, `eda_report.json`, `eda_comparison.json`, `data/clean/summary_before_blocked.json`, `data/clean/summary_before_expand.json`.
 - **Regenerasi data bersih:** `pipeline.build_dataset --block-by-company` dijalankan ulang dari interim non-manual; `summary.json` sinkron: 24.919 posting, 9.057 perusahaan, 21.255 unik, 3.664 duplikat, 4.822 Data Analyst, `Other / Unknown` 4.356 (17,48%), 5 sumber.
 - **EDA v3 disegarkan:** `scripts/eda_no_manual_v3.py` dijalankan ulang; `eda_output_no_manual_v3/README.md` dan `eda_v3_summary.json` memakai angka final.
-- **Dokumentasi disinkronkan:** `README.md` ditulis ulang untuk dataset non-manual + Streamlit; `docs/decision_log.md` menambah D-033/D-034/D-035 dan menutup open questions; `docs/cleaning_log.md` menambah CL-016/CL-017 dan menandai CL-014/CL-015 historis; `docs/data_sourcing.md` §10 ditandai historis; `PRD.md`/`PLAN.md` diberi banner dokumen perencanaan historis.
+- **Dokumentasi disinkronkan:** `README.md` ditulis ulang untuk dataset non-manual + Streamlit; `docs/decision_log.md` menambah D-033/D-034/D-035 dan menutup pertanyaan terbuka; `docs/cleaning_log.md` menambah CL-016/CL-017 dan menandai CL-014/CL-015 historis; `docs/data_sourcing.md` §10 ditandai historis; `PRD.md`/`PLAN.md` diberi banner dokumen perencanaan historis.
 - **Housekeeping:** `LICENSE` (MIT), screenshot `docs/figures/dashboard_preview.png`, `.gitignore` mencakup artefak Power BI/secrets, hapus `dashboard/.gitkeep`.
 
 ### Kendala / catatan

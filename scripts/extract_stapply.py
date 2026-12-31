@@ -1,11 +1,11 @@
-"""Extract 2026 data-role postings from the CC0 `stapply/job-postings` dataset.
+"""Ekstrak lowongan peran data 2026 dari dataset CC0 `stapply/job-postings`.
 
-The full snapshot is ~4.8 GB across 13 Parquet shards. DuckDB's remote HTTP
-reader stalled on this network, so this script downloads one shard at a time,
-filters it in streaming batches with PyArrow, and deletes the temporary file.
-That keeps memory and disk use bounded and makes progress observable.
+Snapshot penuh berukuran ~4,8 GB dalam 13 shard Parquet. Pembaca HTTP remote DuckDB
+macet di jaringan ini, jadi skrip mengunduh satu shard sekaligus, memfilternya dalam
+batch streaming dengan PyArrow, lalu menghapus file sementara. Ini menjaga penggunaan
+memori dan disk tetap terbatas serta membuat progres mudah dipantau.
 
-Usage:
+Penggunaan:
     .\\.venv\\Scripts\\python.exe scripts\\extract_stapply.py
 """
 
@@ -60,9 +60,9 @@ ROLE_PATTERN = re.compile(
 
 HEADERS = {"User-Agent": "da-industry-analysis/0.1 (portfolio research)"}
 
-# Columns are coerced to a fixed dtype before writing because the remote
-# shards disagree on null-only columns (e.g. `experience` arrives as int64 in
-# one batch and double in another, which PyArrow cannot concatenate).
+# Kolom dipaksa ke dtype tetap sebelum ditulis karena shard remote berbeda
+# pada kolom yang seluruhnya null (mis. `experience` tiba sebagai int64 di
+# satu batch dan double di batch lain, sehingga PyArrow tidak bisa menggabungkannya).
 STRING_COLUMNS = [
     "global_id", "uuid", "url", "title", "company", "ats_type", "ats_id",
     "location", "country_iso", "region", "language", "salary_currency",
@@ -96,7 +96,7 @@ def is_valid_parquet(path: Path) -> bool:
 
 
 def download(url: str, dest: Path, attempts: int = 3) -> None:
-    """Stream a shard to disk with retries and coarse progress output."""
+    """Stream satu shard ke disk dengan percobaan ulang dan progres kasar."""
     for attempt in range(1, attempts + 1):
         try:
             with requests.get(url, headers=HEADERS, stream=True, timeout=(30, 180)) as response:
@@ -114,17 +114,17 @@ def download(url: str, dest: Path, attempts: int = 3) -> None:
                             last_report = written
                             pct = f"{written / total:.0%}" if total else "?"
                             print(f"    {written / 1e6:.0f} MB ({pct})", flush=True)
-            print(f"    downloaded {dest.stat().st_size / 1e6:.1f} MB", flush=True)
+            print(f"    selesai diunduh {dest.stat().st_size / 1e6:.1f} MB", flush=True)
             return
-        except Exception as exc:  # network hiccups are common with large downloads
-            print(f"    download attempt {attempt} failed: {exc}", file=sys.stderr, flush=True)
+        except Exception as exc:  # gangguan jaringan umum terjadi pada unduhan besar
+            print(f"    percobaan unduh {attempt} gagal: {exc}", file=sys.stderr, flush=True)
             if attempt == attempts:
                 raise
             time.sleep(3 * attempt)
 
 
 def process_shard(path: Path, out_path: Path, start: str, end: str) -> int:
-    """Filter one local shard and write a Parquet part. Returns rows written."""
+    """Filter satu shard lokal dan tulis bagian Parquet. Kembalikan jumlah baris ditulis."""
     parquet_file = pq.ParquetFile(path)
     tables: list[pa.Table] = []
     try:
@@ -156,15 +156,15 @@ def process_shard(path: Path, out_path: Path, start: str, end: str) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Extract 2026 data roles from stapply")
+    parser = argparse.ArgumentParser(description="Ekstrak peran data 2026 dari stapply")
     parser.add_argument(
         "--output",
         default=str(ROOT_DIR / "data" / "raw" / "stapply" / "stapply_data_roles_2026.parquet"),
-        help="Final Parquet path",
+        help="Path Parquet final",
     )
-    parser.add_argument("--start", default="2026-01-01", help="Inclusive start date (YYYY-MM-DD)")
-    parser.add_argument("--end", default="2026-11-27", help="Exclusive end date (YYYY-MM-DD)")
-    parser.add_argument("--keep-temp", action="store_true", help="Keep downloaded shards")
+    parser.add_argument("--start", default="2026-01-01", help="Tanggal mulai inklusif (YYYY-MM-DD)")
+    parser.add_argument("--end", default="2026-11-27", help="Tanggal selesai eksklusif (YYYY-MM-DD)")
+    parser.add_argument("--keep-temp", action="store_true", help="Simpan shard yang sudah diunduh")
     args = parser.parse_args()
 
     output = Path(args.output)
@@ -181,35 +181,35 @@ def main() -> int:
         part_paths.append(part)
         if part.exists() and part.stat().st_size > 0:
             if is_valid_parquet(part):
-                print(f"[{i + 1}/{N_SHARDS}] cached {part.name}", flush=True)
+                print(f"[{i + 1}/{N_SHARDS}] cache {part.name}", flush=True)
                 continue
-            print(f"[{i + 1}/{N_SHARDS}] removing invalid {part.name}", flush=True)
+            print(f"[{i + 1}/{N_SHARDS}] menghapus {part.name} yang tidak valid", flush=True)
             part.unlink(missing_ok=True)
 
         shard = temp_dir / f"shard-{i:02d}.parquet"
         if is_valid_parquet(shard):
-            print(f"[{i + 1}/{N_SHARDS}] using cached {shard.name}", flush=True)
+            print(f"[{i + 1}/{N_SHARDS}] memakai cache {shard.name}", flush=True)
         else:
             if shard.exists():
                 shard.unlink(missing_ok=True)
-            print(f"[{i + 1}/{N_SHARDS}] downloading shard {i:02d} ...", flush=True)
+            print(f"[{i + 1}/{N_SHARDS}] mengunduh shard {i:02d} ...", flush=True)
             download(SHARD_URL.format(i), shard)
         rows = process_shard(shard, part, args.start, args.end)
-        print(f"[{i + 1}/{N_SHARDS}] {part.name}: {rows:,} matching rows", flush=True)
+        print(f"[{i + 1}/{N_SHARDS}] {part.name}: {rows:,} baris cocok", flush=True)
         if not args.keep_temp:
             shard.unlink(missing_ok=True)
 
     tables = [pq.read_table(path) for path in part_paths if path.exists() and path.stat().st_size > 0]
     if not tables:
-        print("No matching rows found.", file=sys.stderr)
+        print("Tidak ada baris yang cocok.", file=sys.stderr)
         return 1
-    # Parts written by earlier runs may disagree on null-only dtypes, so the
-    # final merge goes through pandas with the same normalization.
+    # Bagian dari run sebelumnya bisa berbeda dtype pada kolom yang seluruhnya null,
+    # jadi penggabungan akhir melewati pandas dengan normalisasi yang sama.
     frames = [normalize_dtypes(table.to_pandas()) for table in tables]
     combined_frame = pd.concat(frames, ignore_index=True)
     combined = pa.Table.from_pandas(combined_frame, preserve_index=False)
     pq.write_table(combined, output, compression="zstd")
-    print(f"Wrote {combined.num_rows:,} rows to {output} in {time.time() - started:.1f}s")
+    print(f"Menulis {combined.num_rows:,} baris ke {output} dalam {time.time() - started:.1f} detik")
     if not args.keep_temp:
         shutil.rmtree(temp_dir, ignore_errors=True)
     return 0

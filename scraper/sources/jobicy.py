@@ -27,7 +27,7 @@ class JobicySource(BaseSource):
     name = "jobicy"
     display_name = "Jobicy"
     base_url = "https://jobicy.com/api/jobs"
-    attribution = "Job data from Jobicy (https://jobicy.com), credited and linked as required."
+    attribution = "Data lowongan dari Jobicy (https://jobicy.com), diberi kredit dan tautan sesuai ketentuan."
     default_max_pages = 10
 
     def __init__(self, **kwargs: str) -> None:

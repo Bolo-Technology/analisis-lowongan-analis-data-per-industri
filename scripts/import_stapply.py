@@ -1,20 +1,20 @@
-"""Import the extracted Stapply 2026 Parquet into interim JSONL.
+"""Impor Parquet Stapply 2026 hasil ekstraksi ke JSONL interim.
 
 Input : data/raw/stapply/stapply_data_roles_2026.parquet
 Output: data/interim/stapply/<date>/postings_<run_id>.jsonl
 
-The mapping follows the same record shape as the portal scrapers so the
-existing cleaning, dedup and industry pipeline can consume it unchanged.
+Pemetaan mengikuti bentuk record yang sama dengan scraper portal sehingga pipeline
+pembersihan, dedup, dan industri yang ada dapat memakainya tanpa perubahan.
 
-Notes
------
-- Stapply is a snapshot of *open* jobs. `posted_at` is the original posting
-  date, so older months are under-represented (survivorship bias). This is
-  recorded in the summary and must be stated in the README/dashboard.
-- `department`/`job_category` are job categories, not company industries.
-  They are stored as `portal_category_raw`, never as industry.
-- Descriptions are redacted and truncated to 5,000 characters for the interim
-  layer; the raw Parquet keeps up to 20,000 characters for audit.
+Catatan
+-------
+- Stapply adalah snapshot lowongan yang *masih terbuka*. `posted_at` adalah tanggal
+  publikasi asli, jadi bulan yang lebih lama kurang terwakili (bias survivorship).
+  Ini dicatat di ringkasan dan harus dinyatakan di README/dashboard.
+- `department`/`job_category` adalah kategori pekerjaan, bukan industri perusahaan.
+  Nilainya disimpan sebagai `portal_category_raw`, tidak pernah sebagai industri.
+- Deskripsi diredaksi dan dipotong sampai 5.000 karakter untuk lapisan interim;
+  Parquet mentah menyimpan hingga 20.000 karakter untuk audit.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def sha16(value: str) -> str:
 
 
 def is_missing(value: Any) -> bool:
-    """True for None, NaN, pd.NA and other pandas missing sentinels."""
+    """True untuk None, NaN, pd.NA, dan sentinel missing pandas lainnya."""
     if value is None:
         return True
     try:
@@ -194,9 +194,9 @@ def to_record(row: pd.Series, run_id: str, scraped_at: str) -> dict[str, Any] | 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Import Stapply 2026 Parquet to interim JSONL")
+    parser = argparse.ArgumentParser(description="Impor Parquet Stapply 2026 ke JSONL interim")
     parser.add_argument("--input", default=str(DEFAULT_INPUT))
-    parser.add_argument("--limit", type=int, default=None, help="Only process N rows (debug)")
+    parser.add_argument("--limit", type=int, default=None, help="Hanya proses N baris (debug)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -238,11 +238,11 @@ def main() -> int:
     out_file = out_dir / f"postings_{run_id}.jsonl"
     summary_file = out_dir / f"summary_{run_id}.json"
 
-    print(f"Rows read       : {len(frame):,}")
-    print(f"Valid records   : {len(values):,} (skipped {skipped:,}, deduped {len(frame)-skipped-len(values):,})")
-    print(f"Role counts     : {dict(sorted(role_counts.items(), key=lambda x: -x[1]))}")
-    print(f"Date range      : {min(dates) if dates else None} .. {max(dates) if dates else None}")
-    print(f"PII redacted    : {pii_total}")
+    print(f"Baris dibaca    : {len(frame):,}")
+    print(f"Record valid    : {len(values):,} (dilewati {skipped:,}, didedup {len(frame)-skipped-len(values):,})")
+    print(f"Hitung peran    : {dict(sorted(role_counts.items(), key=lambda x: -x[1]))}")
+    print(f"Rentang tanggal : {min(dates) if dates else None} .. {max(dates) if dates else None}")
+    print(f"PII diredaksi   : {pii_total}")
     print(f"Output          : {out_file.relative_to(ROOT_DIR)}")
 
     if args.dry_run:
@@ -268,13 +268,13 @@ def main() -> int:
         "interim_path": str(out_file.relative_to(ROOT_DIR)).replace("\\", "/"),
         "created_at": scraped_at,
         "sampling_note": (
-            "Snapshot of jobs still open on 2026-11-23; posted_at is the original "
-            "publication date. Older months are under-represented because long-open "
-            "postings are a biased subset. Do not interpret monthly counts as hiring volume."
+            "Snapshot lowongan yang masih terbuka pada 2026-11-23; posted_at adalah tanggal "
+            "publikasi asli. Bulan yang lebih lama kurang terwakili karena lowongan yang lama "
+            "terbuka adalah subset yang bias. Jangan menafsirkan hitungan bulanan sebagai volume perekrutan."
         ),
     }
     summary_file.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Summary         : {summary_file.relative_to(ROOT_DIR)}")
+    print(f"Ringkasan       : {summary_file.relative_to(ROOT_DIR)}")
     return 0
 
 

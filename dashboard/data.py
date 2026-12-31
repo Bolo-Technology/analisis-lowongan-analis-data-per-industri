@@ -1,7 +1,8 @@
-"""Data loading and metric calculations for the Streamlit dashboard.
+"""Pemuatan data dan perhitungan metrik untuk dashboard Streamlit.
 
-The dashboard reads the clean Parquet snapshot directly (never MySQL), so the
-same numbers can be reproduced locally and on Streamlit Community Cloud.
+Dashboard membaca snapshot Parquet bersih secara langsung (tidak pernah ke MySQL),
+sehingga angka yang sama dapat direproduksi secara lokal maupun di Streamlit
+Community Cloud.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ DEFAULT_DATA_PATH = ROOT / "data" / "clean" / "postings.parquet"
 
 UNKNOWN_INDUSTRY = "Other / Unknown"
 UNKNOWN = "Unknown"
+ALL_COUNTRIES = "All countries"
 
 SOURCE_LABELS = {
     "stapply": "Stapply",
@@ -24,20 +26,92 @@ SOURCE_LABELS = {
     "remoteok": "RemoteOK",
 }
 
+# Label kanonik di data tetap berbahasa Inggris agar pipeline dan pengujian stabil.
+# Kamus berikut hanya dipakai untuk menampilkan label berbahasa Indonesia di UI.
+INDUSTRY_LABELS = {
+    "Technology": "Teknologi",
+    "Other / Unknown": "Lainnya / Tidak Diketahui",
+    "Finance & Banking": "Keuangan & Perbankan",
+    "Consulting & Professional Services": "Konsultan & Layanan Profesional",
+    "Healthcare & Pharma": "Kesehatan & Farmasi",
+    "Logistics & Transportation": "Logistik & Transportasi",
+    "Government & Public Sector": "Pemerintahan & Sektor Publik",
+    "E-commerce & Retail": "E-commerce & Ritel",
+    "Media & Entertainment": "Media & Hiburan",
+    "Manufacturing & Industrial": "Manufaktur & Industri",
+    "Education": "Pendidikan",
+    "Energy & Mining": "Energi & Pertambangan",
+    "FMCG & F&B": "FMCG & Makanan/Minuman",
+    "Telecommunications": "Telekomunikasi",
+}
+
 ROLE_LABELS = {
-    "Data Analyst": "Data Analyst",
-    "Data Engineer": "Data Engineer",
-    "Data Scientist": "Data Scientist",
-    "Business Analyst": "Business Analyst",
-    "Analytics Engineer": "Analytics Engineer",
-    "Business Intelligence Analyst": "Business Intelligence Analyst",
+    "Data Analyst": "Analis Data",
+    "Data Engineer": "Insinyur Data",
+    "Data Scientist": "Ilmuwan Data",
+    "Business Analyst": "Analis Bisnis",
+    "Analytics Engineer": "Insinyur Analitik",
+    "Business Intelligence Analyst": "Analis Business Intelligence",
+    "Unknown": "Tidak Diketahui",
+}
+
+COUNTRY_LABELS = {
+    "United States": "Amerika Serikat",
+    "United Kingdom": "Inggris Raya",
+    "France": "Prancis",
+    "Germany": "Jerman",
+    "Singapore": "Singapura",
+    "Canada": "Kanada",
+    "Poland": "Polandia",
+    "Switzerland": "Swiss",
+    "Netherlands": "Belanda",
+    "Mexico": "Meksiko",
+    "Brazil": "Brasil",
+    "Spain": "Spanyol",
+    "Philippines": "Filipina",
+    "South Africa": "Afrika Selatan",
+    "Italy": "Italia",
+    "Colombia": "Kolombia",
+    "Sweden": "Swedia",
+    "United Arab Emirates": "Uni Emirat Arab",
+    "Belgium": "Belgia",
+    "Romania": "Rumania",
+    "Chile": "Cile",
+    "China": "Tiongkok",
+    "Hong Kong": "Hong Kong",
+    "Japan": "Jepang",
+    "Nigeria": "Nigeria",
+    "Ireland": "Irlandia",
+    "Czechia": "Ceko",
+    "Thailand": "Thailand",
+    "Egypt": "Mesir",
+    "South Korea": "Korea Selatan",
+    "Kenya": "Kenya",
+    "Multiple countries": "Beberapa negara",
+    "Unknown": "Tidak Diketahui",
+    "All countries": "Semua negara",
 }
 
 
+def industry_label(value: str) -> str:
+    """Kembalikan label industri berbahasa Indonesia untuk nilai kanonik."""
+    return INDUSTRY_LABELS.get(value, value)
+
+
+def role_label(value: str) -> str:
+    """Kembalikan label keluarga peran berbahasa Indonesia untuk nilai kanonik."""
+    return ROLE_LABELS.get(value, value)
+
+
+def country_label(value: str) -> str:
+    """Kembalikan label negara berbahasa Indonesia untuk nilai kanonik."""
+    return COUNTRY_LABELS.get(value, value)
+
+
 def prepare_postings(df: pd.DataFrame) -> pd.DataFrame:
-    """Normalise the clean snapshot for display without changing source data."""
+    """Siapkan snapshot bersih untuk ditampilkan tanpa mengubah data sumber."""
     data = df.copy()
-    # Defensive filter: the final snapshot is non-manual only.
+    # Filter defensif: snapshot final hanya berisi sumber non-manual.
     data = data[~data["source"].fillna("").str.contains("_manual", na=False)].copy()
 
     for col in ["source", "role_family", "country", "work_mode", "seniority"]:
@@ -51,7 +125,7 @@ def prepare_postings(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_postings(path: Path | str = DEFAULT_DATA_PATH) -> pd.DataFrame:
-    """Load the clean Parquet snapshot."""
+    """Muat snapshot Parquet bersih."""
     return prepare_postings(pd.read_parquet(path))
 
 
@@ -62,11 +136,11 @@ def filter_postings(
     industries: list[str] | None = None,
     unique_only: bool = False,
 ) -> pd.DataFrame:
-    """Apply dashboard filters consistently to every visual."""
+    """Terapkan filter dashboard secara konsisten ke semua visual."""
     data = df.copy()
     if sources is not None:
         data = data[data["source"].isin(sources)]
-    if countries is not None and "All countries" not in countries:
+    if countries is not None and ALL_COUNTRIES not in countries:
         data = data[data["country"].isin(countries)]
     if industries is not None:
         data = data[data["industry_name"].isin(industries)]
@@ -76,7 +150,7 @@ def filter_postings(
 
 
 def kpi_metrics(df: pd.DataFrame) -> dict[str, float | int]:
-    """Headline metrics for the current filter selection."""
+    """Metrik utama untuk pilihan filter saat ini."""
     total = len(df)
     unique = int((~df["is_duplicate"]).sum()) if total else 0
     da = df[df["role_family"] == "Data Analyst"]
@@ -93,10 +167,11 @@ def kpi_metrics(df: pd.DataFrame) -> dict[str, float | int]:
 
 
 def industry_distribution(df: pd.DataFrame, role: str | None = "Data Analyst") -> pd.DataFrame:
-    """Count postings per industry for a role focus.
+    """Hitung jumlah lowongan per industri untuk fokus peran tertentu.
 
-    The denominator includes ``Other / Unknown`` (matching the EDA charts),
-    while the returned ranked bars exclude it so the chart stays readable.
+    Penyebutnya mencakup ``Other / Unknown`` (selaras dengan grafik EDA),
+    sedangkan batang peringkat yang dikembalikan tidak menampilkannya agar grafik
+    tetap mudah dibaca.
     """
     subset = df[df["role_family"] == role] if role else df
     total = len(subset)
@@ -108,11 +183,11 @@ def industry_distribution(df: pd.DataFrame, role: str | None = "Data Analyst") -
 
 
 def industry_role_comparison(df: pd.DataFrame, top_n: int = 10) -> pd.DataFrame:
-    """Compare each industry's share of all postings vs Data Analyst postings.
+    """Bandingkan pangsa tiap industri untuk semua lowongan vs lowongan Analis Data.
 
-    Both denominators come from the full filtered selection:
-    - all_roles_share_pct = postings in industry / all postings in view
-    - da_share_pct        = Data Analyst postings in industry / all Data Analyst postings
+    Kedua penyebut berasal dari seluruh pilihan yang sudah difilter:
+    - all_roles_share_pct = lowongan di industri / seluruh lowongan dalam tampilan
+    - da_share_pct        = lowongan Analis Data di industri / seluruh lowongan Analis Data
     """
     total_all = len(df)
     da = df[df["role_family"] == "Data Analyst"]
@@ -141,7 +216,7 @@ def industry_role_comparison(df: pd.DataFrame, top_n: int = 10) -> pd.DataFrame:
 
 
 def role_mix(df: pd.DataFrame, industry: str) -> pd.DataFrame:
-    """Role-family composition inside one industry (all role families)."""
+    """Komposisi keluarga peran di dalam satu industri (semua keluarga peran)."""
     subset = df[df["industry_name"] == industry]
     total = len(subset)
     counts = subset["role_family"].value_counts()
@@ -152,10 +227,10 @@ def role_mix(df: pd.DataFrame, industry: str) -> pd.DataFrame:
 
 
 def role_lift(df: pd.DataFrame, min_cell_n: int = 25) -> pd.DataFrame:
-    """Role over/under-representation by industry.
+    """Representasi berlebih/kurang peran per industri.
 
-    lift = role share within industry / overall role share. Values above 1 mean
-    the role is over-represented in that industry (descriptive, not causal).
+    lift = pangsa peran dalam industri / pangsa peran keseluruhan. Nilai di atas 1
+    berarti peran tersebut lebih terwakili di industri itu (deskriptif, bukan kausal).
     """
     known = df[df["industry_name"] != UNKNOWN_INDUSTRY]
     if known.empty:
@@ -185,11 +260,11 @@ def role_lift(df: pd.DataFrame, min_cell_n: int = 25) -> pd.DataFrame:
 
 
 def source_sensitivity(df: pd.DataFrame, top_n: int = 10) -> tuple[pd.DataFrame, int, int]:
-    """Industry mix with all postings vs excluding Stapply.
+    """Komposisi industri dengan semua lowongan vs tanpa Stapply.
 
-    Returns (comparison_frame, n_all, n_excluding_stapply). Shares use all
-    postings in the filtered selection as denominator; ``Other / Unknown`` is
-    excluded from the bars only.
+    Mengembalikan (kerangka perbandingan, n_semua, n_tanpa_stapply). Pangsa memakai
+    seluruh lowongan dalam pilihan terfilter sebagai penyebut; ``Other / Unknown``
+    hanya dikecualikan dari batang.
     """
     n_all = len(df)
     no_stapply = df[df["source"] != "stapply"]
@@ -214,7 +289,7 @@ def source_sensitivity(df: pd.DataFrame, top_n: int = 10) -> tuple[pd.DataFrame,
 
 
 def employer_concentration(df: pd.DataFrame) -> tuple[pd.DataFrame, float]:
-    """Top-5 employer share within each known industry."""
+    """Pangsa 5 pemberi kerja teratas di setiap industri yang diketahui."""
     known = df[df["industry_name"] != UNKNOWN_INDUSTRY]
     if known.empty:
         return pd.DataFrame(columns=["industry", "postings", "companies", "top5_share_pct"]), 0.0
@@ -237,7 +312,7 @@ def employer_concentration(df: pd.DataFrame) -> tuple[pd.DataFrame, float]:
 
 
 def data_completeness(df: pd.DataFrame) -> pd.DataFrame:
-    """Share of postings with populated fields, by source."""
+    """Pangsa lowongan dengan field terisi, per sumber."""
     fields = {
         "Industry": df["industry_name"].ne(UNKNOWN_INDUSTRY),
         "Country": df["country"].ne(UNKNOWN),
@@ -258,7 +333,7 @@ def data_completeness(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def source_mix(df: pd.DataFrame) -> pd.DataFrame:
-    """Posting counts and share by source."""
+    """Jumlah dan pangsa lowongan per sumber."""
     total = len(df)
     counts = df["source"].value_counts()
     out = pd.DataFrame({"source": counts.index, "postings": counts.values})
@@ -268,7 +343,7 @@ def source_mix(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def industry_summary(df: pd.DataFrame) -> pd.DataFrame:
-    """Compact industry table for the dashboard detail expander."""
+    """Tabel ringkas industri untuk panel detail dashboard."""
     known = df[df["industry_name"] != UNKNOWN_INDUSTRY]
     if known.empty:
         return pd.DataFrame(

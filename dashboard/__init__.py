@@ -1,1 +1,1 @@
-"""Streamlit dashboard package for the Data Analyst jobs project."""
+"""Paket dashboard Streamlit untuk proyek lowongan Analis Data."""

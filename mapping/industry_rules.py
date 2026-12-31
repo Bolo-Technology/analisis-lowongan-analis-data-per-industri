@@ -493,9 +493,9 @@ def normalize_text(value: str | None) -> str:
 def _count(term: str, text: str) -> int:
     if not term or not text:
         return 0
-    # Terms may be written with accents (e.g. "logística", "behörd") while the
-    # text is accent-stripped by normalize_text. Fold the term the same way so
-    # those entries actually match.
+    # Istilah bisa ditulis dengan aksen (mis. "logística", "behörd") sedangkan
+    # teks sudah dihapus aksennya oleh normalize_text. Lipat istilah dengan cara
+    # yang sama agar entri tersebut benar-benar cocok.
     if not term.isascii():
         term = unicodedata.normalize("NFKD", term).encode("ascii", "ignore").decode("ascii")
     if " " in term:

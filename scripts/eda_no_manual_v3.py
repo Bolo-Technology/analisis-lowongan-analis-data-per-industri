@@ -1,16 +1,17 @@
-"""Generate EDA v3 charts from the final clean dataset.
+"""Buat grafik EDA v3 dari dataset bersih final.
 
-Scope:
-- Reads ``data/clean/postings.parquet``, which contains non-manual sources only
-  (manual sources were removed during final delivery cleanup).
-- Keeps flagged duplicate rows in the dataset and uses ``is_duplicate`` for
-  sensitivity checks rather than deleting them.
-- Produces presentation-ready PNGs plus a JSON summary.
+Cakupan:
+- Membaca ``data/clean/postings.parquet`` yang hanya berisi sumber non-manual
+  (sumber manual sudah dihapus saat pembersihan delivery final).
+- Baris duplikat yang ditandai tetap disimpan dan dipakai lewat ``is_duplicate``
+  untuk cek sensitivitas, bukan dihapus.
+- Menghasilkan PNG siap presentasi beserta ringkasan JSON.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -25,6 +26,11 @@ from matplotlib.colors import TwoSlopeNorm
 from matplotlib.ticker import FuncFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from dashboard.data import country_label, industry_label, role_label  # noqa: E402
+
 DATA_PATH = ROOT / "data" / "clean" / "postings.parquet"
 OUT_DIR = ROOT / "eda_output_no_manual_v3"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -108,7 +114,7 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
-    # 1. Data Analyst-only industry distribution
+    # 1. Distribusi industri khusus peran Analis Data
     # ------------------------------------------------------------------
     da = d[d.role_family == "Data Analyst"].copy()
     da_counts = da.industry_name.value_counts()
@@ -118,7 +124,7 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(13, 7.5))
     colors = sns.color_palette("viridis", n_colors=len(da_known))
-    bars = ax.barh(da_known.index, da_known.values, color=colors)
+    bars = ax.barh([industry_label(i) for i in da_known.index], da_known.values, color=colors)
     max_val = int(da_known.max())
     for bar, value, share in zip(bars, da_known.values, da_pct.values):
         ax.text(
@@ -131,27 +137,27 @@ def main() -> None:
         )
     ax.set_xlim(0, max_val * 1.22)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{int(x):,}"))
-    ax.set_xlabel("Number of postings")
+    ax.set_xlabel("Jumlah lowongan")
     ax.set_ylabel("")
     ax.grid(axis="y", visible=False)
     add_title(
         ax,
-        "Industry Distribution",
-        f"Data Analyst roles · n = {len(da):,} · Other / Unknown excluded from bars: "
+        "Distribusi Industri",
+        f"Peran Analis Data · n = {len(da):,} · Lainnya / Tidak Diketahui dikecualikan dari batang: "
         f"{da_unknown:,} ({da_unknown / len(da):.1%})",
     )
     add_footnote(
         fig,
-        "Other / Unknown is included in the denominator but excluded from the bars so the ranked industries stay readable.",
+        "Lainnya / Tidak Diketahui tetap dihitung dalam penyebut tetapi tidak ditampilkan di batang agar peringkat industri mudah dibaca.",
     )
     fig.tight_layout()
     save(fig, "01_data_analyst_industry_distribution.png")
     summary["charts"].append(
         {
             "file": "01_data_analyst_industry_distribution.png",
-            "title": "Industry Distribution (Data Analyst roles)",
+            "title": "Distribusi Industri (peran Analis Data)",
             "n": len(da),
-            "note": f"Other / Unknown excluded from bars: {da_unknown:,}",
+            "note": f"Lainnya / Tidak Diketahui dikecualikan dari batang: {da_unknown:,}",
         }
     )
     summary["data_analyst_industry"] = {
@@ -162,7 +168,7 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
-    # 2. All postings vs unique postings (dumbbell)
+    # 2. Semua lowongan vs lowongan unik (dumbbell)
     # ------------------------------------------------------------------
     all_counts = d.industry_name.value_counts().drop("Other / Unknown", errors="ignore")
     unique_counts = unique.industry_name.value_counts().drop("Other / Unknown", errors="ignore")
@@ -185,7 +191,7 @@ def main() -> None:
         y,
         s=70,
         color="#1f77b4",
-        label=f"All postings (n = {n_all:,})",
+        label=f"Semua lowongan (n = {n_all:,})",
         zorder=3,
     )
     ax.scatter(
@@ -193,7 +199,7 @@ def main() -> None:
         y,
         s=70,
         color="#ff7f0e",
-        label=f"Unique postings (n = {n_unique:,})",
+        label=f"Lowongan unik (n = {n_unique:,})",
         zorder=3,
     )
     for i, ind in enumerate(inds):
@@ -206,31 +212,31 @@ def main() -> None:
             color="#333333",
         )
     ax.set_yticks(y)
-    ax.set_yticklabels(inds)
-    ax.set_xlabel("Share of postings (%)")
+    ax.set_yticklabels([industry_label(i) for i in inds])
+    ax.set_xlabel("Pangsa lowongan (%)")
     ax.set_xlim(0, max(all_share.max(), unique_share.max()) * 1.28)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}%"))
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", frameon=True)
     add_title(
         ax,
-        "Industry Ranking: All vs Unique Postings",
-        "Share of postings by industry · rankings are stable after deduplication · Other / Unknown excluded",
+        "Peringkat Industri: Semua vs Lowongan Unik",
+        "Pangsa lowongan per industri · peringkat stabil setelah deduplikasi · Lainnya / Tidak Diketahui dikecualikan",
     )
-    add_footnote(fig, "Duplicates are flagged with is_duplicate, not deleted from the dataset.")
+    add_footnote(fig, "Duplikat ditandai dengan is_duplicate, tidak dihapus dari dataset.")
     fig.tight_layout()
     save(fig, "02_all_vs_unique_industry_ranking.png")
     summary["charts"].append(
         {
             "file": "02_all_vs_unique_industry_ranking.png",
-            "title": "Industry Ranking: All vs Unique Postings",
+            "title": "Peringkat Industri: Semua vs Lowongan Unik",
             "n_all": n_all,
             "n_unique": n_unique,
         }
     )
 
     # ------------------------------------------------------------------
-    # 3. Posting volume vs employer breadth
+    # 3. Volume lowongan vs persebaran pemberi kerja
     # ------------------------------------------------------------------
     ind_stats = (
         known.groupby("industry_name")
@@ -293,7 +299,7 @@ def main() -> None:
     for row in ind_stats.itertuples():
         label_x, label_y, align = label_positions.get(row.industry_name, (row.companies * 1.1, row.postings * 1.1, "left"))
         ax.annotate(
-            row.industry_name,
+            industry_label(row.industry_name),
             (row.companies, row.postings),
             xytext=(label_x, label_y),
             textcoords="data",
@@ -304,27 +310,27 @@ def main() -> None:
             arrowprops=dict(arrowstyle="-", color="#bdbdbd", linewidth=0.7, shrinkA=3, shrinkB=4),
         )
 
-    ax.set_xlabel("Unique companies (log scale)")
-    ax.set_ylabel("Postings (log scale)")
+    ax.set_xlabel("Perusahaan unik (skala log)")
+    ax.set_ylabel("Lowongan (skala log)")
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{int(x):,}"))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{int(x):,}"))
     cbar = fig.colorbar(scatter, ax=ax, pad=0.02)
-    cbar.set_label("Postings per company", fontsize=9)
+    cbar.set_label("Lowongan per perusahaan", fontsize=9)
     add_title(
         ax,
-        "Posting Volume vs Employer Breadth",
-        f"Known-industry postings · n = {int(ind_stats['postings'].sum()):,} · bubble size = postings · dashed lines = postings-per-company ratios",
+        "Volume Lowongan vs Persebaran Pemberi Kerja",
+        f"Lowongan dengan industri diketahui · n = {int(ind_stats['postings'].sum()):,} · ukuran gelembung = lowongan · garis putus-putus = rasio lowongan per perusahaan",
     )
     add_footnote(
         fig,
-        "A point far above a diagonal line means more postings per company; a point near the line means broader employer participation.",
+        "Titik yang jauh di atas garis diagonal berarti lebih banyak lowongan per perusahaan; titik yang dekat garis berarti partisipasi pemberi kerja lebih luas.",
     )
     fig.tight_layout()
     save(fig, "03_volume_vs_employer_breadth.png")
     summary["charts"].append(
         {
             "file": "03_volume_vs_employer_breadth.png",
-            "title": "Posting Volume vs Employer Breadth",
+            "title": "Volume Lowongan vs Persebaran Pemberi Kerja",
             "n": int(ind_stats["postings"].sum()),
         }
     )
@@ -339,7 +345,7 @@ def main() -> None:
     ]
 
     # ------------------------------------------------------------------
-    # 4. Employer concentration: top-5 share within each industry
+    # 4. Konsentrasi pemberi kerja: pangsa 5 teratas di tiap industri
     # ------------------------------------------------------------------
     concentration_rows = []
     for industry, group in known.groupby("industry_name"):
@@ -358,12 +364,12 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(13, 7.5))
     colors = sns.color_palette("magma_r", n_colors=len(concentration))
-    bars = ax.barh(concentration["industry"], concentration["top5_share"], color=colors)
+    bars = ax.barh([industry_label(i) for i in concentration["industry"]], concentration["top5_share"], color=colors)
     for bar, row in zip(bars, concentration.itertuples()):
         ax.text(
             row.top5_share + 0.6,
             bar.get_y() + bar.get_height() / 2,
-            f"{row.top5_share:.1f}%  (n={row.postings:,}, {row.companies:,} companies)",
+            f"{row.top5_share:.1f}%  (n={row.postings:,}, {row.companies:,} perusahaan)",
             va="center",
             fontsize=8.4,
             color="#222222",
@@ -373,29 +379,29 @@ def main() -> None:
         color="#222222",
         linestyle="--",
         linewidth=1,
-        label=f"All industries: {overall_top5_share:.1f}%",
+        label=f"Semua industri: {overall_top5_share:.1f}%",
     )
     ax.set_xlim(0, max(concentration["top5_share"].max() * 1.42, overall_top5_share * 1.5))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}%"))
-    ax.set_xlabel("Share of postings from the top 5 employers (%)")
+    ax.set_xlabel("Pangsa lowongan dari 5 pemberi kerja teratas (%)")
     ax.set_ylabel("")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", frameon=True)
     add_title(
         ax,
-        "Employer Concentration by Industry",
-        "Top-5 employer share of postings · known industry · higher = more concentrated",
+        "Konsentrasi Pemberi Kerja per Industri",
+        "Pangsa 5 pemberi kerja teratas · industri diketahui · semakin tinggi = semakin terkonsentrasi",
     )
     add_footnote(
         fig,
-        "A high share means a large part of an industry's postings comes from a small number of employers; it is not a causal statement.",
+        "Pangsa tinggi berarti sebagian besar lowongan suatu industri berasal dari sedikit pemberi kerja; ini bukan pernyataan kausal.",
     )
     fig.tight_layout()
     save(fig, "04_employer_concentration.png")
     summary["charts"].append(
         {
             "file": "04_employer_concentration.png",
-            "title": "Employer Concentration by Industry",
+            "title": "Konsentrasi Pemberi Kerja per Industri",
             "n": int(concentration["postings"].sum()),
             "overall_top5_share_pct": round(float(overall_top5_share), 2),
         }
@@ -411,7 +417,7 @@ def main() -> None:
     ]
 
     # ------------------------------------------------------------------
-    # 5a. Role mix per industry (100% stacked bars)
+    # 5a. Komposisi peran per industri (batang bertumpuk 100%)
     # ------------------------------------------------------------------
     top_industries = known.industry_name.value_counts().head(10).index.tolist()
     role_order = known.role_family.value_counts().index.tolist()
@@ -424,7 +430,7 @@ def main() -> None:
     role_colors = sns.color_palette("tab10", n_colors=len(role_order))
     for role, color in zip(role_order, role_colors):
         values = role_pct[role].values
-        ax.barh(role_pct.index, values, left=left, color=color, label=role, height=0.68)
+        ax.barh([industry_label(i) for i in role_pct.index], values, left=left, color=color, label=role_label(role), height=0.68)
         for i, value in enumerate(values):
             if value >= 5:
                 text_color = "white" if role in {"Data Engineer", "Data Scientist", "Business Analyst", "Data Analyst"} else "#222222"
@@ -441,31 +447,31 @@ def main() -> None:
 
     ax.set_xlim(0, 100)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}%"))
-    ax.set_xlabel("Share of postings within industry (%)")
+    ax.set_xlabel("Pangsa lowongan dalam industri (%)")
     ax.set_ylabel("")
     ax.set_yticks(np.arange(len(role_pct)))
-    ax.set_yticklabels([f"{ind} (n={int(role_ct.loc[ind].sum()):,})" for ind in role_pct.index])
+    ax.set_yticklabels([f"{industry_label(ind)} (n={int(role_ct.loc[ind].sum()):,})" for ind in role_pct.index])
     ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
-    ax.legend(bbox_to_anchor=(1.01, 1), loc="upper left", frameon=False, title="Role family")
+    ax.legend(bbox_to_anchor=(1.01, 1), loc="upper left", frameon=False, title="Keluarga peran")
     add_title(
         ax,
-        "Role Mix by Industry",
-        "Share of data-role postings within each industry · top 10 industries by volume",
+        "Komposisi Peran per Industri",
+        "Pangsa lowongan peran data dalam tiap industri · 10 industri teratas berdasarkan volume",
     )
-    add_footnote(fig, "Percentages may not sum to 100 because of rounding.")
+    add_footnote(fig, "Persentase bisa tidak berjumlah 100 karena pembulatan.")
     fig.tight_layout()
     save(fig, "05_role_mix_by_industry.png")
     summary["charts"].append(
         {
             "file": "05_role_mix_by_industry.png",
-            "title": "Role Mix by Industry",
+            "title": "Komposisi Peran per Industri",
             "n": int(role_ct.values.sum()),
         }
     )
 
     # ------------------------------------------------------------------
-    # 5b. Role over-representation (lift) heatmap
+    # 5b. Heatmap representasi berlebih peran (lift)
     # ------------------------------------------------------------------
     lift_ct = pd.crosstab(known.role_family, known.industry_name)
     top_lift_industries = lift_ct.sum(axis=0).sort_values(ascending=False).head(10).index.tolist()
@@ -496,33 +502,33 @@ def main() -> None:
         norm=norm,
         linewidths=0.6,
         linecolor="white",
-        cbar_kws={"label": "Lift (1.0 = overall role share)"},
+        cbar_kws={"label": "Lift (1,0 = pangsa peran keseluruhan)"},
         annot_kws={"fontsize": 7.5},
         ax=ax,
     )
-    ax.set_xlabel("Industry")
-    ax.set_ylabel("Role family")
+    ax.set_xlabel("Industri")
+    ax.set_ylabel("Keluarga peran")
     ax.set_xticklabels(
-        [f"{ind}\n(n={int(lift_counts[ind].sum()):,})" for ind in top_lift_industries],
+        [f"{industry_label(ind)}\n(n={int(lift_counts[ind].sum()):,})" for ind in top_lift_industries],
         rotation=35,
         ha="right",
     )
     add_title(
         ax,
-        "Role Over-Representation by Industry",
-        "Lift vs overall role share · top 10 industries · cells with n < 25 are blank",
+        "Representasi Berlebih Peran per Industri",
+        "Lift vs pangsa peran keseluruhan · 10 industri teratas · sel dengan n < 25 dikosongkan",
         pad=34,
     )
     add_footnote(
         fig,
-        "Lift > 1 means the role is over-represented in that industry; lift < 1 means under-represented. This is descriptive, not causal.",
+        "Lift > 1 berarti peran tersebut lebih terwakili di industri itu; lift < 1 berarti kurang terwakili. Ini deskriptif, bukan kausal.",
     )
     fig.tight_layout()
     save(fig, "06_role_lift_heatmap.png")
     summary["charts"].append(
         {
             "file": "06_role_lift_heatmap.png",
-            "title": "Role Over-Representation by Industry",
+            "title": "Representasi Berlebih Peran per Industri",
             "n": int(lift_counts.values.sum()),
             "min_cell_n": 25,
         }
@@ -544,7 +550,7 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
-    # 6. Source-bias sensitivity: all non-manual vs excluding Stapply
+    # 6. Sensitivitas bias sumber: semua non-manual vs tanpa Stapply
     # ------------------------------------------------------------------
     no_stapply = d[d.source != "stapply"].copy()
     all_industry_share = d.industry_name.value_counts(normalize=True).mul(100)
@@ -558,41 +564,41 @@ def main() -> None:
     height = 0.36
     all_values = [all_industry_share.get(ind, 0) for ind in sensitivity_industries]
     no_st_values = [no_stapply_industry_share.get(ind, 0) for ind in sensitivity_industries]
-    ax.barh(y - height / 2, all_values, height=height, color="#1f77b4", label=f"All non-manual (n = {n_all:,})")
+    ax.barh(y - height / 2, all_values, height=height, color="#1f77b4", label=f"Semua non-manual (n = {n_all:,})")
     ax.barh(
         y + height / 2,
         no_st_values,
         height=height,
         color="#ff7f0e",
-        label=f"Excluding Stapply (n = {len(no_stapply):,})",
+        label=f"Tanpa Stapply (n = {len(no_stapply):,})",
     )
     for i, (all_value, no_st_value) in enumerate(zip(all_values, no_st_values)):
         ax.text(all_value + 0.35, i - height / 2, f"{all_value:.1f}%", va="center", fontsize=8.3)
         ax.text(no_st_value + 0.35, i + height / 2, f"{no_st_value:.1f}%", va="center", fontsize=8.3)
     ax.set_yticks(y)
-    ax.set_yticklabels(sensitivity_industries)
+    ax.set_yticklabels([industry_label(i) for i in sensitivity_industries])
     ax.invert_yaxis()
     ax.set_xlim(0, max(all_values + no_st_values) * 1.18)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}%"))
-    ax.set_xlabel("Share of postings within source group (%)")
+    ax.set_xlabel("Pangsa lowongan dalam kelompok sumber (%)")
     ax.set_ylabel("")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", frameon=True)
     add_title(
         ax,
-        "Industry Mix by Source Group",
-        "Share of postings · Other / Unknown excluded from bars",
+        "Komposisi Industri per Kelompok Sumber",
+        "Pangsa lowongan · Lainnya / Tidak Diketahui dikecualikan dari batang",
     )
     add_footnote(
         fig,
-        f"Stapply accounts for {(d.source == 'stapply').mean() * 100:.1f}% of non-manual data; excluding it leaves only {len(no_stapply):,} postings.",
+        f"Stapply menyumbang {(d.source == 'stapply').mean() * 100:.1f}% data non-manual; tanpa Stapply tersisa hanya {len(no_stapply):,} lowongan.",
     )
     fig.tight_layout()
     save(fig, "07_source_sensitivity.png")
     summary["charts"].append(
         {
             "file": "07_source_sensitivity.png",
-            "title": "Industry Mix by Source Group",
+            "title": "Komposisi Industri per Kelompok Sumber",
             "n_all": n_all,
             "n_excluding_stapply": len(no_stapply),
         }
@@ -609,7 +615,7 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
-    # 7. Country x industry composition
+    # 7. Komposisi negara x industri
     # ------------------------------------------------------------------
     single_country = d[(d.country != "Unknown") & (d.country != "Multiple countries")].copy()
     country_known_industry = single_country[single_country.industry_name != "Other / Unknown"].copy()
@@ -624,42 +630,47 @@ def main() -> None:
     country_ct["Other industries"] = country_ct[other_industry_cols].sum(axis=1)
     country_ct = country_ct[top_country_industries + ["Other industries"]]
     country_pct = country_ct.div(country_ct.sum(axis=1), axis=0) * 100
+    country_display = country_pct.copy()
+    country_display.columns = [
+        "Industri lain" if col == "Other industries" else industry_label(col)
+        for col in country_display.columns
+    ]
 
     fig, ax = plt.subplots(figsize=(14, 7.8))
     sns.heatmap(
-        country_pct,
+        country_display,
         annot=True,
         fmt=".1f",
         cmap="YlGnBu",
         linewidths=0.5,
         linecolor="white",
-        cbar_kws={"label": "Share within country (%)"},
+        cbar_kws={"label": "Pangsa dalam negara (%)"},
         annot_kws={"fontsize": 7.7},
         ax=ax,
     )
-    ax.set_xlabel("Industry")
-    ax.set_ylabel("Country")
+    ax.set_xlabel("Industri")
+    ax.set_ylabel("Negara")
     ax.set_xticklabels(ax.get_xticklabels(), rotation=35, ha="right")
     ax.set_yticklabels(
-        [f"{country} (n={int(country_ct.loc[country].sum()):,})" for country in country_ct.index],
+        [f"{country_label(country)} (n={int(country_ct.loc[country].sum()):,})" for country in country_ct.index],
         rotation=0,
     )
     add_title(
         ax,
-        "Industry Mix by Country",
-        f"Share of known-industry postings within each country · top 9 single-country markets · n = {int(country_ct.values.sum()):,}",
+        "Komposisi Industri per Negara",
+        f"Pangsa lowongan industri diketahui dalam tiap negara · 9 pasar satu negara teratas · n = {int(country_ct.values.sum()):,}",
         pad=34,
     )
     add_footnote(
         fig,
-        "Rows sum to 100% across all known industries; 'Other industries' aggregates industries outside the top 10. Unknown and multiple-country postings are excluded.",
+        "Baris berjumlah 100% untuk semua industri yang diketahui; 'Industri lain' menggabungkan industri di luar 10 teratas. Lowongan dengan negara tidak diketahui dan lintas negara dikecualikan.",
     )
     fig.tight_layout()
     save(fig, "08_country_industry_heatmap.png")
     summary["charts"].append(
         {
             "file": "08_country_industry_heatmap.png",
-            "title": "Industry Mix by Country",
+            "title": "Komposisi Industri per Negara",
             "n": int(country_ct.values.sum()),
             "countries": top_countries,
         }
@@ -674,7 +685,7 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
-    # 8. Data completeness by source
+    # 8. Kelengkapan data per sumber
     # ------------------------------------------------------------------
     field_masks = {
         "Industry": d.industry_name.ne("Other / Unknown"),
@@ -692,10 +703,12 @@ def main() -> None:
         completeness_rows.append(row)
     completeness = pd.DataFrame(completeness_rows).sort_values("n", ascending=False)
     completeness_matrix = completeness.set_index("source")[list(field_masks)]
+    completeness_display = completeness_matrix.copy()
+    completeness_display.columns = ["Industri", "Negara", "Mode kerja", "Senioritas", "Gaji", "Tanggal diposting"]
 
     fig, ax = plt.subplots(figsize=(10.5, 5.5))
     sns.heatmap(
-        completeness_matrix,
+        completeness_display,
         annot=True,
         fmt=".1f",
         cmap="YlGnBu",
@@ -703,7 +716,7 @@ def main() -> None:
         vmax=100,
         linewidths=0.5,
         linecolor="white",
-        cbar_kws={"label": "Coverage (%)"},
+        cbar_kws={"label": "Cakupan (%)"},
         annot_kws={"fontsize": 9},
         ax=ax,
     )
@@ -725,20 +738,20 @@ def main() -> None:
     )
     add_title(
         ax,
-        "Data Completeness by Source",
-        "Share of postings with non-missing values · non-manual sources",
+        "Kelengkapan Data per Sumber",
+        "Pangsa lowongan dengan nilai terisi · sumber non-manual",
         pad=30,
     )
     add_footnote(
         fig,
-        "Salary is included only as a data-quality check; salary analysis is excluded from this EDA because coverage is low and currencies differ.",
+        "Gaji hanya disertakan sebagai cek kualitas data; analisis gaji dikecualikan dari EDA ini karena cakupannya rendah dan mata uangnya berbeda.",
     )
     fig.tight_layout()
     save(fig, "09_data_completeness_by_source.png")
     summary["charts"].append(
         {
             "file": "09_data_completeness_by_source.png",
-            "title": "Data Completeness by Source",
+            "title": "Kelengkapan Data per Sumber",
             "n": n_all,
         }
     )
@@ -753,7 +766,7 @@ def main() -> None:
     with open(OUT_DIR / "eda_v3_summary.json", "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2, ensure_ascii=False)
 
-    print(f"Generated {len(summary['charts'])} charts in {OUT_DIR}")
+    print(f"Menghasilkan {len(summary['charts'])} grafik di {OUT_DIR}")
     for chart in summary["charts"]:
         print(f"- {chart['file']}")
 

@@ -1,11 +1,11 @@
-"""Create reproducible manual-audit samples for the expanded 2026 dataset.
+"""Buat sampel audit manual yang dapat direproduksi untuk dataset 2026 yang diperluas.
 
-Outputs (under docs/validation/):
-- expanded_dedup_sample.csv   : 50 high-confidence pairs to verify
-- expanded_industry_sample.csv: 50 companies across assignment layers
+Output (di docs/validation/):
+- expanded_dedup_sample.csv   : 50 pasangan keyakinan tinggi untuk diverifikasi
+- expanded_industry_sample.csv: 50 perusahaan lintas lapisan penugasan
 
-The verdict columns are intentionally blank; a human fills them in. This keeps
-the audit honest instead of auto-labelling the model's own output.
+Kolom verdict sengaja dikosongkan; manusia yang mengisinya. Ini menjaga audit tetap
+jujur alih-alih melabeli output model sendiri secara otomatis.
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ VALIDATION_DIR = ROOT_DIR / "docs" / "validation"
 
 
 def load_descriptions() -> dict[str, str]:
-    """Return {company_key: first non-empty description snippet}."""
+    """Kembalikan {company_key: cuplikan deskripsi pertama yang tidak kosong}."""
     snippets: dict[str, str] = {}
     for path in sorted((ROOT_DIR / "data" / "interim").glob("*/*/postings_*.jsonl")):
         with path.open("r", encoding="utf-8") as handle:
@@ -44,7 +44,7 @@ def load_descriptions() -> dict[str, str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sample expanded dataset for manual audit")
+    parser = argparse.ArgumentParser(description="Ambil sampel dataset diperluas untuk audit manual")
     parser.add_argument("--pairs", type=int, default=50)
     parser.add_argument("--companies", type=int, default=50)
     args = parser.parse_args()
@@ -61,7 +61,7 @@ def main() -> int:
         pairs["notes"] = ""
         out = VALIDATION_DIR / "expanded_dedup_sample.csv"
         pairs.to_csv(out, index=False)
-        print(f"Dedup sample: {len(pairs)} pairs -> {out.relative_to(ROOT_DIR)}")
+        print(f"Sampel dedup: {len(pairs)} pasangan -> {out.relative_to(ROOT_DIR)}")
         print(
             pairs[["company_a", "company_b", "title_a", "title_b", "score", "kind"]]
             .to_string(index=False, max_colwidth=50)
@@ -70,7 +70,7 @@ def main() -> int:
     companies_path = CLEAN_DIR / "company_industry.csv"
     if companies_path.exists():
         companies = pd.read_csv(companies_path)
-        # Stratify so the sample is not dominated by the largest layer.
+        # Stratifikasi agar sampel tidak didominasi lapisan terbesar.
         frames = []
         per_layer = max(1, args.companies // max(1, companies["industry_source"].nunique()))
         for _, group in companies.groupby("industry_source"):
@@ -82,7 +82,7 @@ def main() -> int:
         sample["notes"] = ""
         out = VALIDATION_DIR / "expanded_industry_sample.csv"
         sample.to_csv(out, index=False)
-        print(f"\nIndustry sample: {len(sample)} companies -> {out.relative_to(ROOT_DIR)}")
+        print(f"\nSampel industri: {len(sample)} perusahaan -> {out.relative_to(ROOT_DIR)}")
         print(
             sample[["company_name", "industry_name", "industry_source", "confidence", "n_postings"]]
             .to_string(index=False, max_colwidth=45)

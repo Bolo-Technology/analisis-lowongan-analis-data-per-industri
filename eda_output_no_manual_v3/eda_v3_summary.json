@@ -13,47 +13,47 @@
   "charts": [
     {
       "file": "01_data_analyst_industry_distribution.png",
-      "title": "Industry Distribution (Data Analyst roles)",
+      "title": "Distribusi Industri (peran Analis Data)",
       "n": 4822,
-      "note": "Other / Unknown excluded from bars: 924"
+      "note": "Lainnya / Tidak Diketahui dikecualikan dari batang: 924"
     },
     {
       "file": "02_all_vs_unique_industry_ranking.png",
-      "title": "Industry Ranking: All vs Unique Postings",
+      "title": "Peringkat Industri: Semua vs Lowongan Unik",
       "n_all": 24919,
       "n_unique": 21255
     },
     {
       "file": "03_volume_vs_employer_breadth.png",
-      "title": "Posting Volume vs Employer Breadth",
+      "title": "Volume Lowongan vs Persebaran Pemberi Kerja",
       "n": 20563
     },
     {
       "file": "04_employer_concentration.png",
-      "title": "Employer Concentration by Industry",
+      "title": "Konsentrasi Pemberi Kerja per Industri",
       "n": 20563,
       "overall_top5_share_pct": 6.36
     },
     {
       "file": "05_role_mix_by_industry.png",
-      "title": "Role Mix by Industry",
+      "title": "Komposisi Peran per Industri",
       "n": 20071
     },
     {
       "file": "06_role_lift_heatmap.png",
-      "title": "Role Over-Representation by Industry",
+      "title": "Representasi Berlebih Peran per Industri",
       "n": 20071,
       "min_cell_n": 25
     },
     {
       "file": "07_source_sensitivity.png",
-      "title": "Industry Mix by Source Group",
+      "title": "Komposisi Industri per Kelompok Sumber",
       "n_all": 24919,
       "n_excluding_stapply": 1029
     },
     {
       "file": "08_country_industry_heatmap.png",
-      "title": "Industry Mix by Country",
+      "title": "Komposisi Industri per Negara",
       "n": 11437,
       "countries": [
         "United States",
@@ -69,7 +69,7 @@
     },
     {
       "file": "09_data_completeness_by_source.png",
-      "title": "Data Completeness by Source",
+      "title": "Kelengkapan Data per Sumber",
       "n": 24919
     }
   ],

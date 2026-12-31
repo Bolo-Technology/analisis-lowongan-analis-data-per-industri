@@ -98,7 +98,7 @@ def normalize_title(title: str) -> str:
 
 
 def match_role(title: str) -> RoleMatch | None:
-    """Kembalikan role family pertama yang cocok, atau None jika di luar scope."""
+    """Kembalikan keluarga peran pertama yang cocok, atau None jika di luar cakupan."""
     normalized = normalize_title(title)
     if not normalized:
         return None

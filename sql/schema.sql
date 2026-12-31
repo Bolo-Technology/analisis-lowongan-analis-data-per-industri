@@ -259,10 +259,10 @@ INSERT INTO dim_seniority (seniority_id, seniority_name) VALUES
   (5, 'Senior');
 
 INSERT INTO dim_portal (portal_name, base_url, attribution) VALUES
-  ('arbeitnow', 'https://www.arbeitnow.com', 'Job data from Arbeitnow (https://www.arbeitnow.com)'),
-  ('remoteok',  'https://remoteok.com',      'Job data from Remote OK (https://remoteok.com)'),
-  ('jobicy',    'https://jobicy.com',        'Job data from Jobicy (https://jobicy.com)'),
-  ('himalayas', 'https://himalayas.app',     'Job data from Himalayas (https://himalayas.app)');
+  ('arbeitnow', 'https://www.arbeitnow.com', 'Data lowongan dari Arbeitnow (https://www.arbeitnow.com)'),
+  ('remoteok',  'https://remoteok.com',      'Data lowongan dari Remote OK (https://remoteok.com)'),
+  ('jobicy',    'https://jobicy.com',        'Data lowongan dari Jobicy (https://jobicy.com)'),
+  ('himalayas', 'https://himalayas.app',     'Data lowongan dari Himalayas (https://himalayas.app)');
 
 -- -----------------------------------------------------------------------------
 -- VIEW ANALISIS

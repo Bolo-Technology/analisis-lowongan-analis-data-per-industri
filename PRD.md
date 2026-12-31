@@ -1,6 +1,6 @@
 # PRD: Analisis Lowongan Data Analyst berdasarkan Industri Perusahaan
 
-> **Dokumen perencanaan historis.** PRD ini mencatat scope dan aturan awal proyek.
+> **Dokumen perencanaan historis.** PRD ini mencatat cakupan dan aturan awal proyek.
 > Implementasi final (2026-12-30) memakai **Streamlit + Plotly** yang membaca
 > `data/clean/postings.parquet` (bukan Power BI, dashboard tidak query MySQL) dan
 > dataset bersih **non-manual** 24.919 posting. Untuk angka final, keputusan
@@ -22,9 +22,9 @@ Proyek portofolio untuk personal branding sebagai data analyst. Data lowongan ke
 
 **Jenis analisis:** deskriptif (apa yang terjadi) + diagnostik (mengapa industri tertentu banyak membuka lowongan).
 
-**Audiens hasil akhir:** recruiter, hiring manager, dan sesama praktisi data yang menilai portofolio. Dashboard harus mudah dipahami dalam waktu kurang dari 2 menit tanpa penjelasan lisan.
+**Audiens hasil akhir:** perekrut, manajer perekrutan, dan sesama praktisi data yang menilai portofolio. Dashboard harus mudah dipahami dalam waktu kurang dari 2 menit tanpa penjelasan lisan.
 
-**Tujuan belajar (sama pentingnya dengan hasil):** pemilik proyek ingin *learning by doing*. Setiap tahap harus meningkatkan kemampuan analytical logic, bukan sekadar menghasilkan output. Lihat bagian 10.
+**Tujuan belajar (sama pentingnya dengan hasil):** pemilik proyek ingin *belajar sambil mengerjakan*. Setiap tahap harus meningkatkan kemampuan logika analitis, bukan sekadar menghasilkan keluaran. Lihat bagian 10.
 
 ---
 
@@ -67,15 +67,15 @@ Dikerjakan hanya jika tahap 1-5 selesai. Tujuan: menunjukkan kemampuan ML yang r
 - Belum ada data. Data dikumpulkan lewat scraping dari beberapa job portal, disimpan sebagai **JSON mentah**, lalu dimuat ke MySQL.
 - Kandidat portal (usulan): LinkedIn, JobStreet, Glints, Kalibrr, Indeed. Pilih minimal 3.
 - **Syarat sebelum scraping (wajib):**
-  1. Baca Terms of Service dan `robots.txt` tiap portal. Beberapa portal (misal LinkedIn) melarang scraping otomatis. Catat hasilnya di `docs/data_sourcing.md`.
+  1. Baca Ketentuan Layanan dan `robots.txt` tiap portal. Beberapa portal (misal LinkedIn) melarang scraping otomatis. Catat hasilnya di `docs/data_sourcing.md`.
   2. Jika scraping dilarang, gunakan alternatif: API resmi, dataset publik (Kaggle/GitHub), atau pengumpulan manual terbatas. Alternatif ini tetap valid untuk portofolio.
   3. Terapkan jeda antar request (rate limit), identifikasi User-Agent yang jujur, jangan menembus login/paywall.
   4. **Jangan** menyimpan data pribadi (nama recruiter, email, nomor telepon). Hanya data lowongan dan perusahaan.
 - **Target volume (usulan, bisa diubah):** minimal 1.000 lowongan unik setelah deduplikasi, dari minimal 3 portal, periode pengumpulan minimal 4 minggu.
 
-### 3.2 Cakupan (scope data)
-- **In scope:** lowongan berjudul Data Analyst dan peran data yang berdekatan untuk pembanding: Data Engineer, Data Scientist, Business Intelligence Analyst, Business Analyst (data-oriented), Analytics Engineer.
-- **Out of scope:** lowongan di luar bidang data.
+### 3.2 Cakupan data
+- **Termasuk cakupan:** lowongan berjudul Data Analyst dan peran data yang berdekatan untuk pembanding: Data Engineer, Data Scientist, Business Intelligence Analyst, Business Analyst (berorientasi data), Analytics Engineer.
+- **Di luar cakupan:** lowongan di luar bidang data.
 - Fokus analisis utama: **Data Analyst**. Peran lain dipakai sebagai pembanding. *(Lihat Open Question Q1.)*
 
 ### 3.3 Rekomendasi desain database
@@ -174,7 +174,7 @@ Perlu dibedakan juga: perusahaan yang memang membuka **beberapa posisi sah** den
 
 | Lapisan | Alat | Catatan |
 |---------|------|---------|
-| Scraping | Python (`requests`, `BeautifulSoup`/`Playwright`) | Output: JSON per portal per hari |
+| Scraping | Python (`requests`, `BeautifulSoup`/`Playwright`) | Keluaran: JSON per portal per hari |
 | Database | MySQL (MySQL Workbench untuk desain ERD dan query) | Simpan skrip `schema.sql`, `load.sql` di repo |
 | Pembersihan & EDA | Python (`pandas`, `matplotlib`/`seaborn`/`plotly`) | Kerjakan di notebook yang rapi dan berurutan |
 | Statistik diagnostik | `scipy`/`statsmodels` | Chi-square untuk industri vs level/mode kerja; sertakan ukuran efek, bukan p-value saja |
@@ -200,7 +200,7 @@ Perlu dibedakan juga: perusahaan yang memang membuka **beberapa posisi sah** den
 | 3 | Data bersih final | tabel MySQL + `data/clean/*.parquet` |
 | 4 | Notebook analisis (EDA + diagnostik) | `notebooks/01_...ipynb` dst. |
 | 5 | Log pembersihan & dokumentasi sumber data | `docs/cleaning_log.md`, `docs/data_sourcing.md` |
-| 6 | **Dashboard interaktif** | Aplikasi Streamlit yang bisa dijalankan dan dideploy |
+| 6 | **Dashboard interaktif** | Aplikasi Streamlit yang bisa dijalankan dan diterapkan |
 | 7 | README portofolio | Latar belakang, metodologi, temuan utama, cara menjalankan, screenshot |
 
 ### Spesifikasi dashboard
@@ -211,11 +211,11 @@ Perlu dibedakan juga: perusahaan yang memang membuka **beberapa posisi sah** den
 - **Halaman 5 (opsional): Hasil ML.**
 - **Filter interaktif (sidebar):** rentang tanggal, negara/benua, industri, portal, level, pola kerja, jenis peran. Semua grafik bereaksi terhadap filter.
 - **Prinsip desain:** satu pesan per grafik, judul berupa insight (misal "Technology menyumbang 34% lowongan Data Analyst", bukan "Distribusi Industri"), palet warna konsisten, tampilan nyaman di layar laptop, tulisan catatan metodologi singkat di tiap halaman.
-- **Bahasa dashboard:** *(lihat Open Question Q2.)*
+- **Bahasa dashboard:** Bahasa Indonesia (lihat Pertanyaan Terbuka Q2).
 
 ---
 
-## 7. Batasan & Out of Scope
+## 7. Batasan & Di Luar Cakupan
 
 - Lowongan di luar bidang data.
 - Analisis perusahaan di luar konteks lowongan (laporan keuangan, valuasi, dll.).
@@ -260,7 +260,7 @@ Perlu dibedakan juga: perusahaan yang memang membuka **beberapa posisi sah** den
 
 Setiap tahap punya **gerbang persetujuan**: AI berhenti, melaporkan, dan menunggu konfirmasi pemilik sebelum lanjut.
 
-| Tahap | Isi | Output utama | Gerbang |
+| Tahap | Isi | Keluaran utama | Gerbang |
 |-------|-----|--------------|---------|
 | 0 | Setup repo, struktur folder, cek legalitas sumber data | `docs/data_sourcing.md` | Daftar portal disetujui |
 | 1 | Pengumpulan data (scraper + JSON mentah) | `data/raw/` | Profil data mentah ditinjau |
@@ -279,7 +279,7 @@ Setiap tahap punya **gerbang persetujuan**: AI berhenti, melaporkan, dan menungg
 ### 10.1 Peran
 AI bertindak sebagai **senior data analyst dan mentor**. Pemilik adalah junior yang ingin belajar. Prioritaskan pemahaman pemilik, bukan kecepatan.
 
-### 10.2 Mode belajar (learning by doing)
+### 10.2 Mode belajar (belajar sambil mengerjakan)
 - Pada setiap langkah penting, jelaskan **mengapa** langkah itu dilakukan, dalam 2-4 kalimat (bukan kuliah panjang).
 - Pada langkah kunci (misal pemilihan metode dedup, pemilihan uji statistik), berikan **pertanyaan singkat** untuk pemilik sebelum AI mengeksekusi: "Menurut Anda, mana yang lebih tepat dan mengapa?" Lalu koreksi dengan lembut.
 - Sesekali berikan **latihan kecil** (misal: "coba tulis query SQL untuk G1, lalu saya review") alih-alih langsung menulis semuanya. Pemilik boleh meminta mode "kerjakan langsung" kapan saja.
@@ -360,17 +360,17 @@ project-root/
 | Industri tidak konsisten/kosong | D1 tidak akurat | Taksonomi standar + pemetaan + laporan % Unknown |
 | Sampel kecil atau bias portal | Kesimpulan lemah | Tampilkan n, cantumkan keterbatasan, jangan overclaim |
 | Satu perusahaan mendominasi | Industri tampak dominan secara semu | Analisis G6 |
-| Scope creep (terlalu banyak ML) | Proyek tidak selesai | ML bersifat opsional; kerjakan setelah tahap 1-5 selesai |
+| Cakupan melebar (terlalu banyak ML) | Proyek tidak selesai | ML bersifat opsional; kerjakan setelah tahap 1-5 selesai |
 | Dashboard publik tidak bisa baca MySQL lokal | Deployment gagal | Gunakan snapshot Parquet/SQLite |
 
 ---
 
-## 12. Open Questions (perlu keputusan pemilik)
+## 12. Pertanyaan Terbuka (perlu keputusan pemilik)
 
 | ID | Pertanyaan | Rekomendasi AI |
 |----|-----------|----------------|
 | Q1 | Analisis utama hanya peran "Data Analyst", atau juga membandingkan dengan Data Engineer/Scientist? | Fokus Data Analyst; peran lain sebagai pembanding |
-| Q2 | Bahasa dashboard dan README: Indonesia, Inggris, atau keduanya? | Inggris untuk dashboard dan README (menjangkau recruiter lebih luas), catatan belajar tetap Indonesia |
+| Q2 | Bahasa dashboard dan README: Indonesia, Inggris, atau keduanya? | Bahasa Indonesia untuk dashboard dan README agar mudah dipahami tim dan pembaca lokal, termasuk catatan belajar |
 | Q3 | Fokus geografis: hanya Indonesia, Asia Tenggara, atau global? | Mulai dari Indonesia + beberapa negara pembanding agar sampel tidak terlalu tersebar |
 | Q4 | Portal mana saja yang akan dipakai? | Putuskan di Tahap 0 setelah cek ToS |
 | Q5 | Berapa lama periode pengumpulan data? | Minimal 4 minggu |

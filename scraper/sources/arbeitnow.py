@@ -25,7 +25,7 @@ class ArbeitnowSource(BaseSource):
     name = "arbeitnow"
     display_name = "Arbeitnow"
     base_url = "https://www.arbeitnow.com/api/job-board-api"
-    attribution = "Job data from Arbeitnow (https://www.arbeitnow.com)"
+    attribution = "Data lowongan dari Arbeitnow (https://www.arbeitnow.com)"
     default_max_pages = 2
 
     def build_url(self, page: int) -> str:

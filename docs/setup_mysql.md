@@ -1,16 +1,16 @@
-# Setup MySQL
+# Penyiapan MySQL
 
 Proyek ini memakai **MySQL 8.x** dengan database `da_industry_analysis`.
-Ada dua jalur setup; pilih salah satu.
+Ada dua jalur penyiapan; pilih salah satu.
 
 ---
 
-## Opsi A — MySQL terpasang sebagai service (dipakai di mesin ini)
+## Opsi A — MySQL terpasang sebagai layanan (dipakai di mesin ini)
 
-Mesin ini sudah menjalankan service `MySQL2610` di port **3306**
+Mesin ini sudah menjalankan layanan `MySQL2610` di port **3306**
 (MYSQL Community Server 8.4 LTS).
 
-### 1. Pastikan service berjalan
+### 1. Pastikan layanan berjalan
 
 ```powershell
 Get-Service MySQL2610

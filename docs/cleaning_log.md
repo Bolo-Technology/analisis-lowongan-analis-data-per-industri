@@ -1,4 +1,4 @@
-# Cleaning Log
+# Catatan Pembersihan
 
 > Setiap keputusan pembersihan dicatat: masalah, jumlah baris terdampak,
 > keputusan, alasan. Format mengikuti PRD §4.1.
@@ -144,7 +144,7 @@
 - **Validasi:** 50 perusahaan sampel acak berstrata → precision **84%**
   (override 100%, nama perusahaan 90%, aturan teks 72%). Kelemahan utama lapisan
   aturan adalah perusahaan jasa TI/konsultan yang teksnya mirip Technology.
-- **Status:** selesai. Gate 3 `Unknown` < 15% **PASS**.
+- **Status:** selesai. Gerbang 3 `Unknown` < 15% **LULUS**.
 
 ---
 
@@ -182,7 +182,7 @@
 
 ## CL-013 — Snapshot bersih (Hari 3)
 
-- **Output:** `data/clean/postings.parquet` (1.029 baris), `company_industry.csv`
+- **Keluaran:** `data/clean/postings.parquet` (1.029 baris), `company_industry.csv`
   (728 baris), `dedup_pairs.csv` (109 pasangan), `summary.json`.
 - **Isi:** kolom turunan industri, lokasi, dedup, gaji, dan peran.
 - **Status:** selesai; dashboard Hari 6 membaca Parquet ini (bukan MySQL).
@@ -227,7 +227,7 @@
   industrinya jelas (mis. Shopee, BINUS Group, Blue Bird Group, AlloFresh,
   Vidio.com, Novo Nordisk, Sido Muncul, Macquarie Group, Metrodata, Protelindo).
   Tidak ada baris yang dihapus dan tidak ada pemilihan berdasarkan hasil.
-- **Hasil:** manual identified **85/150 = 56,7%**; sisa 65 `Other / Unknown`.
+- **Hasil:** data manual teridentifikasi **85/150 = 56,7%**; sisa 65 `Other / Unknown`.
   Per sumber: LinkedIn 36/50 (72,0%), Indeed 17/25 (68,0%), JobStreet 32/75
   (42,7%).
 - **Dampak global:** 20 baris berubah (18 manual + 2 non-manual); `Unknown`
@@ -256,7 +256,7 @@
 - **Catatan:** dokumentasi keputusan manual (D-032, CL-014, CL-015,
   `docs/data_sourcing.md` §10) tetap disimpan sebagai sejarah dan tidak dipakai
   untuk analisis.
-- **Temuan saat delivery:** `summary.json` sempat tidak sinkron dengan isi
+- **Temuan saat penyerahan:** `summary.json` sempat tidak sinkron dengan isi
   Parquet (masih melaporkan 3.672 duplikat / 21.251 unik) karena dedup belum
   dihitung ulang setelah filter non-manual. Diperbaiki di CL-017.
 
@@ -273,15 +273,15 @@
 
   | Metrik | Nilai |
   |---|---:|
-  | Postings | 24.919 |
-  | Companies | 9.057 |
-  | Unique postings | 21.255 |
-  | Duplicates flagged | 3.664 |
-  | Dedup groups | 2.001 |
-  | Data Analyst postings | 4.822 |
+  | Lowongan | 24.919 |
+  | Perusahaan | 9.057 |
+  | Lowongan unik | 21.255 |
+  | Duplikat ditandai | 3.664 |
+  | Grup dedup | 2.001 |
+  | Lowongan Data Analyst | 4.822 |
   | `Other / Unknown` | 4.356 (17,48%) |
-  | Salary coverage | 11,29% |
-  | Posted-date range | 2026-01-01 → 2026-11-25 |
+  | Cakupan gaji | 11,29% |
+  | Rentang tanggal posting | 2026-01-01 → 2026-11-25 |
 
 - **Sumber:** Stapply 23.890, Himalayas 831, Arbeitnow 163, Jobicy 33,
   Remote OK 2 (total 24.919; Stapply 95,87%).

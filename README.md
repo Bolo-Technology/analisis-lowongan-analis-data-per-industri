@@ -1,58 +1,59 @@
-# Data Analyst Jobs by Industry
+# Lowongan Analis Data per Industri
 
-Portfolio project: collecting Data Analyst job postings from public job APIs and a
-CC0 historical dataset, cleaning them with Python, and presenting the results in an
-interactive **Streamlit** dashboard.
+Proyek portofolio: mengumpulkan lowongan kerja Analis Data dari API lowongan publik dan
+satu dataset historis CC0, membersihkannya dengan Python, lalu menyajikan hasilnya
+dalam dashboard **Streamlit** interaktif.
 
-**North Star question:** *Which industries hire the most Data Analysts?*
+**Pertanyaan utama:** *Industri apa yang paling banyak membuka lowongan Analis Data?*
 
-> **Status: delivery-ready (2026-12-30).** Final clean snapshot: **24,919 non-manual
-> postings**, **9,057 companies**, **21,255 unique postings** for analysis, and
-> **4,356 (`17.48%`) `Other / Unknown` industry**. The earlier 150-row manual capture
-> sample was removed; the dataset, EDA, and dashboard use non-manual sources only.
+> **Status: siap diserahkan (30-12-2026).** Snapshot bersih final: **24.919 lowongan
+> non-manual**, **9.057 perusahaan**, **21.255 lowongan unik** untuk analisis, dan
+> **4.356 (`17,48%`) lowongan berindustri `Other / Unknown`**. Sampel capture manual
+> 150 baris sebelumnya sudah dihapus; dataset, EDA, dan dashboard hanya memakai sumber
+> non-manual.
 
-![Streamlit dashboard preview](docs/figures/dashboard_preview.png)
+![Pratinjau dashboard Streamlit](docs/figures/dashboard_preview.png)
 
-*Preview of `dashboard/app.py` (default filters, full 24,919-posting snapshot).*
+*Pratinjau `dashboard/app.py` (filter bawaan, snapshot penuh 24.919 lowongan).*
 
-## Read this in 2 minutes
+## Ringkasan dalam 2 menit
 
-1. **What I built:** an end-to-end pipeline (collection → normalisation → industry
-   mapping → deduplication → clean Parquet) plus an interactive dashboard that reads
-   the committed clean snapshot directly.
-2. **What the data says:** Technology is the largest industry for Data Analyst
-   postings (`1,319`, `27.35%`), but it is much less dominant than in the all-role
-   mix (`42.06%`). Finance & Banking and Consulting & Professional Services are tied
-   for second (`455`, `9.44%` each), followed by Healthcare & Pharma (`426`,
-   `8.83%`) and Logistics & Transportation (`303`, `6.28%`).
-3. **Why you can trust the numbers:** duplicates are flagged (not deleted), source
-   bias is shown explicitly (Stapply is `95.87%` of the data), small cells are
-   suppressed, and the dashboard reports `n` next to every view.
-4. **What it does not claim:** no causal statements, no salary analysis (coverage
-   `11.29%`, mixed currencies), and Stapply monthly counts are **not** hiring trends
-   (the snapshot only contains jobs still open on 2026-11-23).
+1. **Yang saya bangun:** pipeline end-to-end (pengumpulan → normalisasi → pemetaan
+   industri → deduplikasi → Parquet bersih) ditambah dashboard interaktif yang membaca
+   snapshot bersih yang sudah di-commit secara langsung.
+2. **Apa kata data:** Teknologi adalah industri terbesar untuk lowongan Analis Data
+   (`1.319`, `27,35%`), tetapi jauh lebih kecil dibandingkan porsinya pada seluruh
+   peran data (`42,06%`). Keuangan & Perbankan dan Konsultan & Layanan Profesional
+   sama-sama di posisi kedua (`455`, `9,44%`), disusul Kesehatan & Farmasi (`426`,
+   `8,83%`) dan Logistik & Transportasi (`303`, `6,28%`).
+3. **Kenapa angkanya bisa dipercaya:** duplikat ditandai (tidak dihapus), bias sumber
+   ditunjukkan secara terbuka (Stapply `95,87%` dari data), sel berukuran kecil
+   disembunyikan, dan dashboard menampilkan `n` di setiap tampilan.
+4. **Yang tidak diklaim:** tidak ada pernyataan kausal, tidak ada analisis gaji
+   (cakupan `11,29%`, mata uang berbeda), dan hitungan bulanan Stapply **bukan** tren
+   perekrutan (snapshot hanya berisi lowongan yang masih terbuka pada 23-11-2026).
 
-## Interactive dashboard
+## Dashboard interaktif
 
-The public dashboard is **Streamlit + Plotly** (`dashboard/app.py`), backed by pure
-helper functions in `dashboard/data.py` and unit tests in
-`tests/test_dashboard_data.py`. It reads `data/clean/postings.parquet` directly and
-**never queries MySQL**, so it runs locally and on Streamlit Community Cloud without a
-database.
+Dashboard publik memakai **Streamlit + Plotly** (`dashboard/app.py`), dengan fungsi
+bantu murni di `dashboard/data.py` dan unit test di `tests/test_dashboard_data.py`.
+Dashboard membaca `data/clean/postings.parquet` secara langsung dan **tidak pernah
+mengakses MySQL**, sehingga bisa dijalankan lokal maupun di Streamlit Community Cloud
+tanpa database.
 
-What it shows on one page:
+Yang ditampilkan dalam satu halaman:
 
-- sidebar filters: Source, Industry, Country, and a **Deduplicated view** toggle
-  (excludes rows flagged `is_duplicate = True`);
-- five KPI cards: postings, unique postings, companies, Data Analyst postings, and
-  `Other / Unknown` industry share;
-- Data Analyst industry distribution, role mix by industry, all-role vs
-  Data-Analyst industry share, role lift heatmap, source sensitivity (all sources vs
-  excluding Stapply), data completeness by source, employer concentration, and source
-  mix;
-- expandable industry summary table and methodology/limitations notes.
+- filter sidebar: Sumber, Industri, Negara, dan tombol **Tampilan terdeduplikasi**
+  (mengecualikan baris dengan `is_duplicate = True`);
+- lima kartu KPI: lowongan, lowongan unik, perusahaan, lowongan Analis Data, dan
+  pangsa industri `Other / Unknown`;
+- distribusi industri untuk Analis Data, komposisi peran per industri, pangsa industri
+  semua peran vs Analis Data, heatmap lift peran, sensitivitas sumber (semua sumber vs
+  tanpa Stapply), kelengkapan data per sumber, konsentrasi pemberi kerja, dan komposisi
+  sumber;
+- tabel ringkasan industri yang bisa dibuka dan catatan metodologi/keterbatasan.
 
-### Run locally
+### Menjalankan secara lokal
 
 ```powershell
 python -m venv .venv
@@ -60,226 +61,227 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
 
-On macOS/Linux, use `python -m streamlit run dashboard/app.py` after activating the
-virtual environment. The app opens on `http://localhost:8501`; it needs no `.env`
-values or MySQL connection.
+Di macOS/Linux, gunakan `python -m streamlit run dashboard/app.py` setelah mengaktifkan
+virtual environment. Aplikasi terbuka di `http://localhost:8501`; tidak memerlukan nilai
+`.env` maupun koneksi MySQL.
 
-### Deploy on Streamlit Community Cloud
+### Deploy ke Streamlit Community Cloud
 
-1. Push this repository to GitHub (see [Delivery notes](#delivery-notes)).
-2. In Streamlit Community Cloud, create an app pointing to the repo.
-3. Set **Main file path** to `dashboard/app.py` and keep `requirements.txt` as the
-   dependency file.
-4. Leave secrets empty: the app only needs the committed
-   `data/clean/postings.parquet` and `.streamlit/config.toml`.
+1. Push repositori ini ke GitHub (lihat [Catatan penyerahan](#catatan-penyerahan)).
+2. Di Streamlit Community Cloud, buat aplikasi yang menunjuk ke repositori.
+3. Atur **Main file path** ke `dashboard/app.py` dan pertahankan `requirements.txt`
+   sebagai file dependensi.
+4. Kosongkan secrets: aplikasi cukup membutuhkan `data/clean/postings.parquet` dan
+   `.streamlit/config.toml` yang sudah di-commit.
 
-## Key findings
+## Temuan utama
 
-| Question | Finding (collected sample) |
+| Pertanyaan | Temuan (sampel terkumpul) |
 |---|---|
-| Where are Data Analyst postings concentrated? | Technology `1,319` (`27.35%`, `n = 4,822` Data Analyst postings); Finance & Banking `455` (`9.44%`); Consulting & Professional Services `455` (`9.44%`); Healthcare & Pharma `426` (`8.83%`); Logistics & Transportation `303` (`6.28%`). `Other / Unknown` is `924` (`19.16%`) and stays in the denominator. |
-| Is Data Analyst demand different from the all-role mix? | Yes: Technology is `42.06%` of all postings but `27.35%` of Data Analyst postings. Finance & Banking (`9.29%` all vs `9.44%` DA), Consulting (`8.56%` vs `9.44%`), and Healthcare (`6.14%` vs `8.83%`) are relatively more represented in the Data Analyst view. |
-| Does deduplication change the ranking? | No: Technology is `42.06%` of all postings and `41.17%` of unique postings. Duplicates are flagged with `is_duplicate` and kept. |
-| Is one employer driving Technology? | No: Technology has `10,481` postings from `2,772` companies (`~3.78` postings per company); its top-5 employer share is `12.0%`. Across all known industries, top-5 concentration is `6.36%`; it is higher in Government & Public Sector (`30.7%`) and Telecommunications (`67.4%`, small `n = 46`). |
-| How strong is the source bias? | Stapply supplies `95.87%` of postings. Excluding Stapply (`n = 1,029`), Technology drops from `42.06%` to `31.00%`, while Consulting rises from `8.56%` to `14.97%` and Healthcare from `6.14%` to `12.05%`. Technology remains first, but its lead is partly source composition. |
-| Which roles are over-represented where? | Lift = role share in industry ÷ overall role share. Data Engineer is `1.30x` in Technology, Business Analyst `1.65x` in Consulting & Professional Services, and Data Analyst `2.77x` in Education. Descriptive, not causal. |
+| Di mana lowongan Analis Data terkonsentrasi? | Teknologi `1.319` (`27,35%`, `n = 4.822` lowongan Analis Data); Keuangan & Perbankan `455` (`9,44%`); Konsultan & Layanan Profesional `455` (`9,44%`); Kesehatan & Farmasi `426` (`8,83%`); Logistik & Transportasi `303` (`6,28%`). `Other / Unknown` sebesar `924` (`19,16%`) dan tetap masuk penyebut. |
+| Apakah permintaan Analis Data berbeda dari komposisi semua peran? | Ya: Teknologi `42,06%` dari semua lowongan tetapi `27,35%` dari lowongan Analis Data. Keuangan & Perbankan (`9,29%` semua vs `9,44%` Analis Data), Konsultan (`8,56%` vs `9,44%`), dan Kesehatan (`6,14%` vs `8,83%`) relatif lebih terwakili pada tampilan Analis Data. |
+| Apakah deduplikasi mengubah peringkat? | Tidak: Teknologi `42,06%` dari semua lowongan dan `41,17%` dari lowongan unik. Duplikat ditandai dengan `is_duplicate` dan tetap disimpan. |
+| Apakah satu pemberi kerja mendominasi Teknologi? | Tidak: Teknologi memiliki `10.481` lowongan dari `2.772` perusahaan (`~3,78` lowongan per perusahaan); pangsa 5 pemberi kerja teratasnya `12,0%`. Di semua industri yang diketahui, konsentrasi 5 teratas `6,36%`; lebih tinggi di Pemerintahan & Sektor Publik (`30,7%`) dan Telekomunikasi (`67,4%`, `n = 46` kecil). |
+| Seberapa kuat bias sumber? | Stapply menyumbang `95,87%` lowongan. Tanpa Stapply (`n = 1.029`), Teknologi turun dari `42,06%` ke `31,00%`, sementara Konsultan naik dari `8,56%` ke `14,97%` dan Kesehatan dari `6,14%` ke `12,05%`. Teknologi tetap di posisi pertama, tetapi keunggulannya sebagian dipengaruhi komposisi sumber. |
+| Peran apa yang berlebih di industri mana? | Lift = pangsa peran dalam industri ÷ pangsa peran keseluruhan. Insinyur Data `1,30x` di Teknologi, Analis Bisnis `1,65x` di Konsultan & Layanan Profesional, dan Analis Data `2,77x` di Pendidikan. Deskriptif, bukan kausal. |
 
-Charts and detailed findings are in [`eda_output_no_manual_v3/`](eda_output_no_manual_v3/README.md);
-the same views are interactive in the dashboard.
+Grafik dan temuan lengkap ada di [`eda_output_no_manual_v3/`](eda_output_no_manual_v3/README.md);
+tampilan yang sama tersedia secara interaktif di dashboard.
 
-## Data sources
+## Sumber data
 
-Final dataset: five public sources, no manual capture rows.
+Dataset final: lima sumber publik, tanpa baris capture manual.
 
-| Source | Access | Contribution | Attribution |
+| Sumber | Akses | Kontribusi | Atribusi |
 |---|---|---|---|
-| [Himalayas](https://himalayas.app) | Public JSON API | Volume; seniority; some salary | Link to the job on Himalayas |
-| [Arbeitnow](https://www.arbeitnow.com) | Public JSON API | European (mostly German) comparison | Link back to Arbeitnow |
-| [Jobicy](https://jobicy.com) | Public JSON API | Salary + level metadata | Credit + link to Jobicy |
-| [Remote OK](https://remoteok.com) | Public JSON API | Small US/remote comparison | Follow link back + mention Remote OK |
-| [Stapply](https://data.stapply.ai) | Hugging Face dataset (`stapply/job-postings`, CC0 1.0) | Jan–Nov 2026 historical snapshot | Credit Stapply + link to the dataset |
+| [Himalayas](https://himalayas.app) | API JSON publik | Volume; senioritas; sebagian gaji | Tautan ke lowongan di Himalayas |
+| [Arbeitnow](https://www.arbeitnow.com) | API JSON publik | Pembanding Eropa (mayoritas Jerman) | Tautan balik ke Arbeitnow |
+| [Jobicy](https://jobicy.com) | API JSON publik | Metadata gaji + level | Kredit + tautan ke Jobicy |
+| [Remote OK](https://remoteok.com) | API JSON publik | Pembanding kecil AS/remote | Ikuti tautan balik + sebut Remote OK |
+| [Stapply](https://data.stapply.ai) | Dataset Hugging Face (`stapply/job-postings`, CC0 1.0) | Snapshot historis Jan–Nov 2026 | Kredit Stapply + tautan ke dataset |
 
-Automated scraping is **not** used on LinkedIn, Indeed, JobStreet, or Glints.
-Remotive is excluded because its `robots.txt` disallows `/api/*`. The earlier
-150-row manual capture sample (LinkedIn/Indeed/JobStreet) was removed from the final
-clean dataset; it is kept only as historical documentation in
-[`docs/data_sourcing.md`](docs/data_sourcing.md) §10 and
+Scraping otomatis **tidak** dipakai pada LinkedIn, Indeed, JobStreet, atau Glints.
+Remotive dikecualikan karena `robots.txt`-nya melarang `/api/*`. Sampel capture manual
+150 baris sebelumnya (LinkedIn/Indeed/JobStreet) sudah dihapus dari dataset bersih
+final; sampel itu hanya disimpan sebagai dokumentasi historis di
+[`docs/data_sourcing.md`](docs/data_sourcing.md) §10 dan
 [`docs/cleaning_log.md`](docs/cleaning_log.md) CL-014/CL-015.
 
-### Source mix (final clean snapshot)
+### Komposisi sumber (snapshot bersih final)
 
-| Source | Postings | Share |
+| Sumber | Lowongan | Pangsa |
 |---|---:|---:|
-| Stapply (CC0 snapshot) | 23,890 | 95.87% |
-| Himalayas | 831 | 3.33% |
-| Arbeitnow | 163 | 0.65% |
-| Jobicy | 33 | 0.13% |
-| Remote OK | 2 | 0.01% |
-| **Total** | **24,919** | **100.00%** |
+| Stapply (snapshot CC0) | 23.890 | 95,87% |
+| Himalayas | 831 | 3,33% |
+| Arbeitnow | 163 | 0,65% |
+| Jobicy | 33 | 0,13% |
+| Remote OK | 2 | 0,01% |
+| **Total** | **24.919** | **100,00%** |
 
-## Clean dataset
+## Dataset bersih
 
-Built by `pipeline/build_dataset.py` from normalised JSONL interim data:
+Dibangun oleh `pipeline/build_dataset.py` dari data JSONL interim yang sudah
+dinormalisasi:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pipeline.build_dataset --block-by-company
 ```
 
-Writes `data/clean/postings.parquet`, `company_industry.csv`, `dedup_pairs.csv`, and
-`summary.json`. Industry mapping has four layers (company overrides → company-name
-rules → keyword scoring → `Other / Unknown`); dedup combines exact company+title keys
-with fuzzy matching at threshold 90 (`±14`-day window) plus seniority/requisition
-guards. Duplicates are **flagged, not deleted**. Raw and interim payloads are
-gitignored for size/PII reasons, so a fresh clone reproduces all analysis from the
-committed clean Parquet; re-running collection requires the source access described
-in `docs/data_sourcing.md`.
+Menghasilkan `data/clean/postings.parquet`, `company_industry.csv`, `dedup_pairs.csv`,
+dan `summary.json`. Pemetaan industri memiliki empat lapis (override perusahaan → aturan
+nama perusahaan → skor kata kunci → `Other / Unknown`); deduplikasi menggabungkan kunci
+persis perusahaan+judul dengan pencocokan fuzzy pada ambang 90 (jendela `±14` hari)
+ditambah penjaga senioritas/requisition. Duplikat **ditandai, bukan dihapus**. Payload
+mentah dan interim di-gitignore karena alasan ukuran/PII, jadi clone baru mereproduksi
+semua analisis dari Parquet bersih yang sudah di-commit; menjalankan ulang pengumpulan
+memerlukan akses sumber yang dijelaskan di `docs/data_sourcing.md`.
 
-| Metric | Final value |
+| Metrik | Nilai final |
 |---|---:|
-| Postings | **24,919** |
-| Companies | **9,057** |
-| Unique postings for analysis | **21,255** |
-| Duplicates flagged | **3,664** (2,001 groups) |
-| `Other / Unknown` industry | **4,356 (17.48%)** |
-| Data Analyst postings | **4,822** (`19.35%` of all postings) |
-| Posted-date range | 2026-01-01 → 2026-11-25 |
-| Salary coverage | 11.29% (mixed currencies; not analysed) |
+| Lowongan | **24.919** |
+| Perusahaan | **9.057** |
+| Lowongan unik untuk analisis | **21.255** |
+| Duplikat ditandai | **3.664** (2.001 grup) |
+| Industri `Other / Unknown` | **4.356 (17,48%)** |
+| Lowongan Analis Data | **4.822** (`19,35%` dari semua lowongan) |
+| Rentang tanggal posting | 2026-01-01 → 2026-11-25 |
+| Cakupan gaji | 11,29% (mata uang berbeda; tidak dianalisis) |
 
-Role mix: Data Engineer `6,819`, Business Analyst `6,583`, Data Scientist `5,103`,
-Data Analyst `4,822`, Analytics Engineer `934`, Business Intelligence Analyst `658`.
+Komposisi peran: Insinyur Data `6.819`, Analis Bisnis `6.583`, Ilmuwan Data `5.103`,
+Analis Data `4.822`, Insinyur Analitik `934`, Analis Business Intelligence `658`.
 
-## Repository map
+## Peta repositori
 
 ```text
-dashboard/                  Streamlit app + pure data/metric helpers
-.streamlit/config.toml      Dashboard theme and headless server config
-data/clean/                 Final Parquet snapshot + audit CSVs + summary.json
-pipeline/                   Build, dedup, and industry-mapping pipeline
-scraper/                    Public-API collectors and role/location/text rules
-mapping/                    Industry taxonomy, keyword rules, company overrides
-scripts/                    Stapply import, EDA v3, audits, MySQL helper
-sql/schema.sql, load.py     Optional MySQL star schema + loader (dashboard never queries it)
-notebooks/                  Profiling notebook
-eda_output_no_manual_v3/    9 presentation-ready EDA charts + summary + README
-docs/                       Sourcing, cleaning log, validation, preview
-tests/                      Offline unit tests (pipeline + dashboard)
+dashboard/                  aplikasi Streamlit + fungsi data/metrik murni
+.streamlit/config.toml      tema dashboard dan konfigurasi server headless
+data/clean/                 snapshot Parquet final + CSV audit + summary.json
+pipeline/                   pipeline build, dedup, dan pemetaan industri
+scraper/                    kolektor API publik dan aturan peran/lokasi/teks
+mapping/                    taksonomi industri, aturan kata kunci, override perusahaan
+scripts/                    impor Stapply, EDA v3, audit, helper MySQL
+sql/schema.sql, load.py     skema bintang MySQL opsional + loader (dashboard tidak pernah mengaksesnya)
+notebooks/                  notebook profiling
+eda_output_no_manual_v3/    9 grafik EDA siap presentasi + ringkasan + README
+docs/                       sourcing, cleaning log, validasi, pratinjau
+tests/                      unit test offline (pipeline + dashboard)
 ```
 
-## Documents
+## Dokumen
 
-| File | Purpose |
+| File | Tujuan |
 |---|---|
-| [`docs/cleaning_log.md`](docs/cleaning_log.md) | Cleaning steps and row counts (CL-001–CL-017); CL-014/CL-015 marked historical |
-| [`docs/data_sourcing.md`](docs/data_sourcing.md) | Robots.txt/ToS review, API terms, volumes, source bias; §10 historical manual capture |
-| [`docs/setup_mysql.md`](docs/setup_mysql.md) | Optional MySQL setup (installed service or portable server) |
-| [`docs/ERD/erd.mmd`](docs/ERD/erd.mmd) | Mermaid ER diagram of the optional star schema |
-| [`docs/validation/`](docs/validation/) | Audits of industry labels and dedup pairs |
-| [`eda_output_no_manual_v3/README.md`](eda_output_no_manual_v3/README.md) | EDA v3 chart guide and findings |
-| [`PROGRESS.md`](PROGRESS.md) | Session-by-session progress log |
+| [`docs/cleaning_log.md`](docs/cleaning_log.md) | Langkah pembersihan dan jumlah baris (CL-001–CL-017); CL-014/CL-015 ditandai historis |
+| [`docs/data_sourcing.md`](docs/data_sourcing.md) | Tinjauan robots.txt/ToS, ketentuan API, volume, bias sumber; §10 capture manual historis |
+| [`docs/setup_mysql.md`](docs/setup_mysql.md) | Setup MySQL opsional (service terpasang atau server portabel) |
+| [`docs/ERD/erd.mmd`](docs/ERD/erd.mmd) | Diagram ER Mermaid untuk skema bintang opsional |
+| [`docs/validation/`](docs/validation/) | Audit label industri dan pasangan dedup |
+| [`eda_output_no_manual_v3/README.md`](eda_output_no_manual_v3/README.md) | Panduan grafik dan temuan EDA v3 |
+| [`PROGRESS.md`](PROGRESS.md) | Catatan progres per sesi |
 
-## Pipeline and optional MySQL
+## Pipeline dan MySQL opsional
 
 ```text
-APIs + Stapply extract
-  → data/raw (immutable payloads + manifests; gitignored)
-  → data/interim/**/postings_*.jsonl (normalised, PII-redacted; gitignored)
+API + ekstrak Stapply
+  → data/raw (payload immutable + manifest; gitignore)
+  → data/interim/**/postings_*.jsonl (ternormalisasi, PII diredaksi; gitignore)
   → pipeline/build_dataset.py
-  → data/clean/postings.parquet + audit CSVs + summary.json
-  → dashboard/app.py (Streamlit, reads Parquet) + eda scripts
-  → optional load.py → MySQL star schema
+  → data/clean/postings.parquet + CSV audit + summary.json
+  → dashboard/app.py (Streamlit, membaca Parquet) + skrip EDA
+  → opsional load.py → skema bintang MySQL
 ```
 
-The dashboard **never** connects to MySQL. MySQL is an optional,
-portfolio-only relational layer:
+Dashboard **tidak pernah** terhubung ke MySQL. MySQL adalah lapisan relasional opsional
+khusus portofolio:
 
 ```powershell
-.\.venv\Scripts\python.exe load.py --init          # destructive: rebuild schema + seeds
-.\.venv\Scripts\python.exe load.py                 # idempotent upsert; safe to re-run
+.\.venv\Scripts\python.exe load.py --init          # destruktif: bangun ulang skema + seed
+.\.venv\Scripts\python.exe load.py                 # upsert idempoten; aman dijalankan ulang
 .\.venv\Scripts\python.exe load.py --sync-scrape-log
-.\.venv\Scripts\python.exe load.py --apply-clean   # industry, location, dedup flags
+.\.venv\Scripts\python.exe load.py --apply-clean   # industri, lokasi, flag dedup
 ```
 
-The schema is a small star model (`sql/schema.sql`): `fact_job_posting` plus
+Skemanya adalah model bintang kecil (`sql/schema.sql`): `fact_job_posting` plus
 `dim_company`, `dim_industry`, `dim_role`, `dim_portal`, `dim_location`,
-`dim_work_mode`, `dim_seniority`, `dim_skill`, and `bridge_posting_skill`.
-Duplicates are **flagged** (`dedup_key`, `is_duplicate`), not deleted. MySQL and the
-committed Parquet reflect the same final non-manual snapshot; `load.py --apply-clean`
-refreshes the schema after a pipeline rebuild.
+`dim_work_mode`, `dim_seniority`, `dim_skill`, dan `bridge_posting_skill`. Duplikat
+**ditandai** (`dedup_key`, `is_duplicate`), bukan dihapus. MySQL dan Parquet yang
+di-commit mencerminkan snapshot non-manual final yang sama; `load.py --apply-clean`
+menyegarkan skema setelah rebuild pipeline.
 
-## Collect data (optional re-run)
+## Mengumpulkan data (opsional, jalankan ulang)
 
 ```powershell
-# Configuration: copy .env.example to .env and edit values
+# Konfigurasi: salin .env.example ke .env lalu ubah nilainya
 Copy-Item .env.example .env
 
-# List approved sources
+# Daftar sumber yang disetujui
 .\.venv\Scripts\python.exe -m scraper.run --list
 
-# Smoke test (no files written)
+# Smoke test (tidak menulis file)
 .\.venv\Scripts\python.exe -m scraper.run --source jobicy --max-pages 1 --dry-run
 
-# Live API collection
+# Pengumpulan API langsung
 .\.venv\Scripts\python.exe -m scraper.run --source remoteok
 .\.venv\Scripts\python.exe -m scraper.run --source jobicy --max-pages 10
 .\.venv\Scripts\python.exe -m scraper.run --source himalayas --max-pages 20 --param "q=data analyst"
 .\.venv\Scripts\python.exe -m scraper.run --source arbeitnow --max-pages 50
 ```
 
-Stapply extraction/import scripts are `scripts/extract_stapply.py` and
-`scripts/import_stapply.py` (requires the gitignored Stapply Parquet described in
-`docs/data_sourcing.md` §9.5).
+Skrip ekstraksi/impor Stapply adalah `scripts/extract_stapply.py` dan
+`scripts/import_stapply.py` (memerlukan Parquet Stapply yang di-gitignore seperti
+dijelaskan di `docs/data_sourcing.md` §9.5).
 
-## Tests and EDA
+## Pengujian dan EDA
 
 ```powershell
-# Offline unit tests (no network required)
+# Unit test offline (tidak memerlukan jaringan)
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
-# Regenerate EDA v3 charts + summary from the final clean Parquet
+# Buat ulang grafik + ringkasan EDA v3 dari Parquet bersih final
 .\.venv\Scripts\python.exe scripts\eda_no_manual_v3.py
 ```
 
-Current result: **77 tests pass** (64 pipeline/helper tests + 13 dashboard metric
-tests). Streamlit smoke checks: `AppTest` reports 0 exceptions with 5 metrics and 8
-Plotly charts; `/_stcore/health` returns `ok`.
+Hasil saat ini: **77 test lulus** (64 test pipeline/helper + 13 test metrik dashboard).
+Pengecekan smoke Streamlit: `AppTest` melaporkan 0 exception dengan 5 metrik dan 8
+grafik Plotly; `/_stcore/health` mengembalikan `ok`.
 
-## Limitations
+## Keterbatasan
 
-- **Stapply is a snapshot of jobs still open on 2026-11-23**, not a full archive of
-  every posting ever published. Monthly counts are **not** hiring trends.
-- **Source bias:** Stapply is `95.87%` of postings and small sources (Remote OK: 2
-  postings) cannot support source-level comparisons. Excluding Stapply changes the
-  industry mix (Technology `42.06% → 31.00%`), so rankings describe the collected
-  sample, not the global labour market.
-- **Industry is inferred:** no portal provides the employer's industry; `17.48%`
-  remains `Other / Unknown` after four-layer mapping.
-- **Work mode and seniority** coverage is too low for population claims.
-- **Salary** is excluded from analysis (coverage `11.29%`, mixed currencies); it
-  appears only as a completeness check.
-- **No causal claims** are made. All findings are descriptive associations in the
-  collected sample.
-- **Deployment link** is not live yet: the repository is committed locally and ready
-  for Streamlit Community Cloud once a GitHub remote is connected.
+- **Stapply adalah snapshot lowongan yang masih terbuka pada 23-11-2026**, bukan arsip
+  lengkap semua lowongan yang pernah terbit. Hitungan bulanan **bukan** tren perekrutan.
+- **Bias sumber:** Stapply `95,87%` dari lowongan dan sumber kecil (Remote OK: 2
+  lowongan) tidak cukup untuk perbandingan tingkat sumber. Mengeluarkan Stapply mengubah
+  komposisi industri (Teknologi `42,06% → 31,00%`), jadi peringkat menggambarkan sampel
+  terkumpul, bukan pasar kerja global.
+- **Industri diinferensi:** tidak ada portal yang menyediakan industri pemberi kerja;
+  `17,48%` tetap `Other / Unknown` setelah pemetaan empat lapis.
+- **Cakupan mode kerja dan senioritas** terlalu rendah untuk klaim populasi.
+- **Gaji** dikecualikan dari analisis (cakupan `11,29%`, mata uang berbeda); hanya tampil
+  sebagai cek kelengkapan.
+- **Tidak ada klaim kausal.** Semua temuan adalah asosiasi deskriptif dalam sampel
+  terkumpul.
+- **Tautan deployment** belum aktif: repositori sudah di-commit lokal dan siap untuk
+  Streamlit Community Cloud setelah remote GitHub terhubung.
 
-## Data ethics
+## Etika data
 
-- Only sources whose `robots.txt` / terms allow access are used; Remotive is
-  excluded and LinkedIn/Indeed/JobStreet/Glints are not scraped automatically.
-- Personal data (recruiter emails/phone numbers) is redacted during normalisation.
-- Requests are rate-limited, identify the project honestly, and honour
+- Hanya sumber yang `robots.txt`/ketentuannya mengizinkan akses yang dipakai; Remotive
+  dikecualikan dan LinkedIn/Indeed/JobStreet/Glints tidak di-scrape otomatis.
+- Data pribadi (email/nomor telepon recruiter) diredaksi saat normalisasi.
+- Request dibatasi lajunya, mengidentifikasi proyek secara jujur, dan mematuhi
   `Crawl-delay` / `Retry-After`.
-- Raw payloads are kept local and gitignored; only redacted samples and the clean
-  analysis snapshot are committed.
+- Payload mentah disimpan lokal dan di-gitignore; hanya sampel yang sudah diredaksi dan
+  snapshot analisis bersih yang di-commit.
 
-## Attribution
+## Atribusi
 
-Job data from **Himalayas** (https://himalayas.app), **Arbeitnow**
+Data lowongan dari **Himalayas** (https://himalayas.app), **Arbeitnow**
 (https://www.arbeitnow.com), **Jobicy** (https://jobicy.com), **Remote OK**
-(https://remoteok.com), and **Stapply** (https://data.stapply.ai, CC0 1.0).
-Source links are preserved on every posting and repeated in the dashboard. No portal
-logos are used.
+(https://remoteok.com), dan **Stapply** (https://data.stapply.ai, CC0 1.0). Tautan
+sumber dipertahankan di setiap lowongan dan diulang di dashboard. Tidak ada logo portal
+yang dipakai.
 
-## License
+## Lisensi
 
-Code and documentation: [MIT](LICENSE). Source data remains subject to each source's
-terms and attribution requirements listed above.
+Kode dan dokumentasi: [MIT](LICENSE). Data sumber tetap mengikuti ketentuan dan
+persyaratan atribusi masing-masing sumber di atas.
